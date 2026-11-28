@@ -1281,11 +1281,11 @@
   "org": "Computational Complexity Conference",
   "start_date": "2027-07-19",
   "end_date": "2027-07-22",
-  "date": null,
+  "date": "2027-02-05",
   "abstract_deadline": null,
   "registration_deadline": null,
-  "content": "Computational Complexity Conference",
-  "url": "https://computationalcomplexity.org/",
+  "content": "Computational Complexity Conference · 투고 마감 2027-02-05",
+  "url": "https://computationalcomplexity.org/Archive/2027/cfp.html",
   "tags": "해외,이론,CCF-B",
   "location": "Seattle, Washington, USA",
   "source": "ccfddl",
@@ -1739,7 +1739,7 @@
   "title": "PODS 2027",
   "org": "ACM Symposium on Principles of Database Systems",
   "start_date": "2027-06-13",
-  "end_date": "2027-06-19",
+  "end_date": "2027-06-18",
   "date": "2026-12-10",
   "abstract_deadline": "2026-12-03",
   "registration_deadline": null,
@@ -1824,7 +1824,7 @@
   "title": "SIGMOD 2027",
   "org": "ACM Conference on Management of Data",
   "start_date": "2027-06-13",
-  "end_date": "2027-06-19",
+  "end_date": "2027-06-18",
   "date": "2026-10-17",
   "abstract_deadline": "2026-10-10",
   "registration_deadline": null,
@@ -5084,40 +5084,6 @@
  },
  {
   "type": "conf",
-  "field": "cs",
-  "title": "한국정보기술학회 2026 추계종합학술대회",
-  "org": "한국정보기술학회",
-  "start_date": "2026-11-26",
-  "end_date": "2026-11-28",
-  "date": null,
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "content": "한국정보기술학회 · 프로그래밍, 프로그램, 데이터",
-  "url": "https://ki-it.or.kr/conference/fallconf26",
-  "tags": "국내개최,프로그래밍",
-  "location": "제주",
-  "source": "rink",
-  "external_id": "rink:13762"
- },
- {
-  "type": "conf",
-  "field": "cs",
-  "title": "한국지능시스템학회 2026 추계학술대회",
-  "org": "한국지능시스템학회",
-  "start_date": "2026-11-26",
-  "end_date": "2026-11-28",
-  "date": null,
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "content": "한국지능시스템학회 · 프로그래밍, 프로그램, 데이터",
-  "url": "https://kiis.or.kr/conf/2026f/sub05_1.asp",
-  "tags": "국내개최,프로그래밍",
-  "location": "김포대학교",
-  "source": "rink",
-  "external_id": "rink:13763"
- },
- {
-  "type": "conf",
   "field": "eng",
   "title": "APIEMS 2026",
   "org": "대한산업공학회",
@@ -6412,6 +6378,8 @@
   "location": "Guangzhou, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204561",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6428,6 +6396,8 @@
   "location": "Yinchuan, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204559",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6750,6 +6720,8 @@
   "location": "Laguna Hills, CA",
   "source": "wikicfp",
   "external_id": "wikicfp:204577",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7540,6 +7512,8 @@
   "location": "Laguna Hills, CA",
   "source": "wikicfp",
   "external_id": "wikicfp:204574",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7556,6 +7530,8 @@
   "location": "Nanjing, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204567",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7572,6 +7548,8 @@
   "location": "Shanghai, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204563",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8830,6 +8808,8 @@
   "location": "Guangzhou, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204562",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8846,6 +8826,8 @@
   "location": "Yinchuan, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204560",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9060,6 +9042,8 @@
   "location": "Nanjing, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204568",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9076,6 +9060,8 @@
   "location": "Shanghai, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204564",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9974,6 +9960,8 @@
   "location": "Harbin, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204551",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
