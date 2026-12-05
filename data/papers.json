@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:47+09:00",
+ "updated": "2026-12-05T10:09+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8143",
@@ -11,8 +11,8 @@
   "Science": {
    "url": "https://www.science.org/toc/science/current",
    "volume": "394",
-   "issue": "6827",
-   "date": "2026-11-26"
+   "issue": "6828",
+   "date": "2026-12-03"
   }
  },
  "papers": [
@@ -27,6 +27,215 @@
    "date": "2026-12-03",
    "external_id": "paper:d1ad16e81b672dd5e90e",
    "image": ""
+  },
+  {
+   "journal": "Science",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "A trove of antiviral TRIM family E3 ligases in reptiles",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.adz8341",
+   "doi": "10.1126/science.adz8341",
+   "date": "2026-12-03",
+   "external_id": "paper:15502e5d2f0102044ac9"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aeb5120",
+   "doi": "10.1126/science.aeb5120",
+   "date": "2026-12-03",
+   "external_id": "paper:b6ab1b182493dc782bb6"
+  },
+  {
+   "journal": "Science",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "A universal platform for semiconducting hydrogels and circuits",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aec6049",
+   "doi": "10.1126/science.aec6049",
+   "date": "2026-12-03",
+   "external_id": "paper:bc396a5c5fdbcd9cf194"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aee5904",
+   "doi": "10.1126/science.aee5904",
+   "date": "2026-12-03",
+   "external_id": "paper:6727bcd9c4efc78d1436"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aee8374",
+   "doi": "10.1126/science.aee8374",
+   "date": "2026-12-03",
+   "external_id": "paper:5ef1c62f6d756ca1dd50"
+  },
+  {
+   "journal": "Science",
+   "field": "quantum",
+   "tag": "양자/물리",
+   "title": "Electronic DNA functions in electrochemical transistors",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aef6372",
+   "doi": "10.1126/science.aef6372",
+   "date": "2026-12-03",
+   "external_id": "paper:0b57f5ca9451edf136cf"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Deliberate translocation of two wallaby species to Wallacea 42,000 years ago",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aeh5214",
+   "doi": "10.1126/science.aeh5214",
+   "date": "2026-12-03",
+   "external_id": "paper:346ca47a73aa04c066f9"
+  },
+  {
+   "journal": "Science",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Chiral tertiary alcohols and epoxides from asymmetric C–H activation of α-oxy amides",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aeh7574",
+   "doi": "10.1126/science.aeh7574",
+   "date": "2026-12-03",
+   "external_id": "paper:439d1c9be1f225fae8fa"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aei0263",
+   "doi": "10.1126/science.aei0263",
+   "date": "2026-12-03",
+   "external_id": "paper:382a645b07febca07f0f"
+  },
+  {
+   "journal": "Science",
+   "field": "eng",
+   "tag": "소재/화학",
+   "title": "Practical synthesis of chetomin-type alkaloids",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aei2385",
+   "doi": "10.1126/science.aei2385",
+   "date": "2026-12-03",
+   "external_id": "paper:d9900249787ff3c6930b"
+  },
+  {
+   "journal": "Science",
+   "field": "quantum",
+   "tag": "양자/물리",
+   "title": "Surface-code logical operations on a superconducting quantum processor",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aek2102",
+   "doi": "10.1126/science.aek2102",
+   "date": "2026-12-03",
+   "external_id": "paper:fd62629173dee6091938"
+  },
+  {
+   "journal": "Science",
+   "field": "energy",
+   "tag": "에너지",
+   "title": "A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aei8355",
+   "doi": "10.1126/science.aei8355",
+   "date": "2026-12-03",
+   "external_id": "paper:e075193a9068f9a48d4a"
+  },
+  {
+   "journal": "Science",
+   "field": "cs",
+   "tag": "AI/컴퓨터",
+   "title": "Compute-in-physics with a memristor dynamic system for combinatorial optimization",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aec3435",
+   "doi": "10.1126/science.aec3435",
+   "date": "2026-12-03",
+   "external_id": "paper:918f327ccbc164f01fe7"
+  },
+  {
+   "journal": "Science",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "A corticostriatal circuit updates subjective beliefs about latent task states",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aeh1762",
+   "doi": "10.1126/science.aeh1762",
+   "date": "2026-12-03",
+   "external_id": "paper:a0f8bfc47ca3d231003d"
+  },
+  {
+   "journal": "Science",
+   "field": "space",
+   "tag": "우주",
+   "title": "Mars’ dynamic habitability, past and present",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.adp0865",
+   "doi": "10.1126/science.adp0865",
+   "date": "2026-12-03",
+   "external_id": "paper:584abcbe86b2c24d551d"
+  },
+  {
+   "journal": "Science",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Engineered protein circuits for cancer therapy",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.ady7257",
+   "doi": "10.1126/science.ady7257",
+   "date": "2026-12-03",
+   "external_id": "paper:1fdededa7f22bab2d9ef"
+  },
+  {
+   "journal": "Science",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Petroseismic evidence for eruptible magma underneath Toba",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aeg9760",
+   "doi": "10.1126/science.aeg9760",
+   "date": "2026-12-03",
+   "external_id": "paper:1af4562e13f8e17e96c6"
+  },
+  {
+   "journal": "Science",
+   "field": "eng",
+   "tag": "소재/화학",
+   "title": "Cooperative nickel catalysis as a unifying strategy for C(sp2)-C(sp3) cross-electrophile coupling",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aei5400",
+   "doi": "10.1126/science.aei5400",
+   "date": "2026-12-03",
+   "external_id": "paper:fc6a94e1eef739d0a243"
+  },
+  {
+   "journal": "Science",
+   "field": "quantum",
+   "tag": "양자/물리",
+   "title": "About time: Observation of time reflection at optical frequencies",
+   "summary": "",
+   "url": "https://www.science.org/doi/10.1126/science.aek6411",
+   "doi": "10.1126/science.aek6411",
+   "date": "2026-12-03",
+   "external_id": "paper:3895c50e145dedead864"
   },
   {
    "journal": "Nature",
@@ -380,138 +589,6 @@
    "journal": "Science",
    "field": "bio",
    "tag": "생명/의학",
-   "title": "Priming of AGO2 by type I interferons balances inflammation and antiviral immunity",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.adx9551",
-   "doi": "10.1126/science.adx9551",
-   "date": "2026-11-26",
-   "external_id": "paper:dcf0be27c6c4246cb25b"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Mitochondrial profiling links tumor genotype to metabolic and immune vulnerabilities in liver cancer",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aeb7608",
-   "doi": "10.1126/science.aeb7608",
-   "date": "2026-11-26",
-   "external_id": "paper:da25066568738acba241"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Shared patterns of human milk composition link mammary gland function to infant growth",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aee7240",
-   "doi": "10.1126/science.aee7240",
-   "date": "2026-11-26",
-   "external_id": "paper:63df2820f35c416f8d24"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Nutritional interventions’ impacts on human milk: Three trials in low-resource settings",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aee9284",
-   "doi": "10.1126/science.aee9284",
-   "date": "2026-11-26",
-   "external_id": "paper:0aabfdbcc4d3db6d08d9"
-  },
-  {
-   "journal": "Science",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Counter-ion confinement reverses ion selectivity in subnanometer channels",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aef1323",
-   "doi": "10.1126/science.aef1323",
-   "date": "2026-11-26",
-   "external_id": "paper:05c7c53ab668a9ae824b"
-  },
-  {
-   "journal": "Science",
-   "field": "earth",
-   "tag": "지구/환경",
-   "title": "Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aef2089",
-   "doi": "10.1126/science.aef2089",
-   "date": "2026-11-26",
-   "external_id": "paper:6b315dc865d661e37ad6"
-  },
-  {
-   "journal": "Science",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "An engineered cohesion system reduces errors in aged mammalian eggs",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aei5852",
-   "doi": "10.1126/science.aei5852",
-   "date": "2026-11-26",
-   "external_id": "paper:e3f400ffa6b16400dd0b"
-  },
-  {
-   "journal": "Science",
-   "field": "eng",
-   "tag": "소재/화학",
-   "title": "A tryptophan cation radical determines radical transfer kinetics and catalytic rate in a ribonucleotide reductase",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aei8950",
-   "doi": "10.1126/science.aei8950",
-   "date": "2026-11-26",
-   "external_id": "paper:db7706dafd5a478c89db"
-  },
-  {
-   "journal": "Science",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Millisecond-scale imaging of fragmented earthquake rupture by near-source fiber-optic sensing",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aei0507",
-   "doi": "10.1126/science.aei0507",
-   "date": "2026-11-26",
-   "external_id": "paper:351e4861ef3de56bf689"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Atomic functional site scaffolding in biopolymers with RFdiffusion3",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aeh2982",
-   "doi": "10.1126/science.aeh2982",
-   "date": "2026-11-26",
-   "external_id": "paper:81c8f46fd969d04861a4"
-  },
-  {
-   "journal": "Science",
-   "field": "earth",
-   "tag": "지구/환경",
-   "title": "Abrupt surface water decline during 2023–2024 record warming",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aei2575",
-   "doi": "10.1126/science.aei2575",
-   "date": "2026-11-26",
-   "external_id": "paper:8f6bb4722a3147f71906"
-  },
-  {
-   "journal": "Science",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Integrating established and emerging tools to assess wildlife condition from the ground, up",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aed3374",
-   "doi": "10.1126/science.aed3374",
-   "date": "2026-11-26",
-   "external_id": "paper:6a814e72f83a5df82ea1"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
    "title": "Binding kinetics enable tumor-selective MAPK and growth suppression by a Type 1 RAF inhibitor",
    "summary": "",
    "url": "https://www.science.org/doi/10.1126/science.aed6493",
@@ -628,50 +705,6 @@
    "doi": "10.1126/science.aef5636",
    "date": "2026-11-12",
    "external_id": "paper:9df94f21a81ba7d707b7"
-  },
-  {
-   "journal": "Science",
-   "field": "earth",
-   "tag": "지구/환경",
-   "title": "Melting and resistivity of iron at Earth core conditions using pulsed Joule heating",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aeh5267",
-   "doi": "10.1126/science.aeh5267",
-   "date": "2026-11-09",
-   "external_id": "paper:372f7dc4c422d2eed399"
-  },
-  {
-   "journal": "Science",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Quantum gases below 10 picokelvin in space",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aea5324",
-   "doi": "10.1126/science.aea5324",
-   "date": "2026-11-05",
-   "external_id": "paper:b70a079eaf2fee0b447f"
-  },
-  {
-   "journal": "Science",
-   "field": "space",
-   "tag": "우주",
-   "title": "A Martian meteorite that formed ≳4.1 billion years ago samples Mars’ early crust and mantle",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.adz5646",
-   "doi": "10.1126/science.adz5646",
-   "date": "2026-10-29",
-   "external_id": "paper:9c8210ba8680b6c4a3fa"
-  },
-  {
-   "journal": "Science",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Emergence of Chern metal in a moiré Kondo lattice",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.adv9181",
-   "doi": "10.1126/science.adv9181",
-   "date": "2026-10-29",
-   "external_id": "paper:f2f3b621a3a9394a8908"
   }
  ]
 }
