@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:10+09:00",
+ "updated": "2026-12-09T12:51+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8143",
@@ -16,6 +16,30 @@
   }
  },
  "papers": [
+  {
+   "journal": "Nature",
+   "field": "eng",
+   "tag": "소재/화학",
+   "title": "One-step azetidine synthesis by C(sp 3 )–H amination of free amines",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11516-1",
+   "doi": "10.1038/s41586-026-11516-1",
+   "date": "2026-12-08",
+   "external_id": "paper:e3a6a49a8758f400cc03",
+   "image": ""
+  },
+  {
+   "journal": "Nature",
+   "field": "cs",
+   "tag": "AI/컴퓨터",
+   "title": "A universal log for medical AI",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11510-7",
+   "doi": "10.1038/s41586-026-11510-7",
+   "date": "2026-12-08",
+   "external_id": "paper:dd93a2c4fae600806b8d",
+   "image": ""
+  },
   {
    "journal": "Nature",
    "field": "etc",
@@ -265,68 +289,20 @@
    "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
-   "title": "Pangenome filtering and Asgard contributions to eukaryotes",
+   "title": "Activation of sleep’s ultradian oscillator by melatonin",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11261-5",
-   "doi": "10.1038/s41586-026-11261-5",
+   "url": "https://www.nature.com/articles/s41586-026-11363-0",
+   "doi": "10.1038/s41586-026-11363-0",
    "date": "2026-12-02",
-   "external_id": "paper:60068e1b8ee17cfd52e5",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11261-5/MediaObjects/41586_2026_11261_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Reply to: Pangenome filtering and Asgard contributions to eukaryotes",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11260-6",
-   "doi": "10.1038/s41586-026-11260-6",
-   "date": "2026-12-02",
-   "external_id": "paper:263fc837e63c05ad11b6",
-   "image": ""
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Prion strain evolution across a species barrier viewed at molecular scale",
-   "summary": "Prions constitute an ensemble and novel folds can be generated on crossing a species transmission barrier.",
-   "url": "https://www.nature.com/articles/s41586-026-11392-9",
-   "doi": "10.1038/s41586-026-11392-9",
-   "date": "2026-12-02",
-   "external_id": "paper:80593ec89a76fb2075f0",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11392-9/MediaObjects/41586_2026_11392_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Wafer-scale III–V-on-silicon nitride quantum photonic platform",
-   "summary": "A wafer-scale III–V-on-SiN quantum photonic platform that integrates III–V materials with foundry-fabricated ultralow-optical-loss SiN circuits addresses longstanding challenges to realizing…",
-   "url": "https://www.nature.com/articles/s41586-026-11355-0",
-   "doi": "10.1038/s41586-026-11355-0",
-   "date": "2026-12-02",
-   "external_id": "paper:8a49711724c7aaec1c0b",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11355-0/MediaObjects/41586_2026_11355_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Topologically selective deconstruction of polymers",
-   "summary": "An analysis of polymer topology shows that polymer networks are disassembled by enzymes in a topology-dependent manner; their mechanism informs mimicry in synthetically catalysed systems.",
-   "url": "https://www.nature.com/articles/s41586-026-11343-4",
-   "doi": "10.1038/s41586-026-11343-4",
-   "date": "2026-12-02",
-   "external_id": "paper:cee95dc8172c8d8e37fc",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11343-4/MediaObjects/41586_2026_11343_Fig1_HTML.png"
+   "external_id": "paper:fcd0f60fae7561e9a581",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11363-0/MediaObjects/41586_2026_11363_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
    "field": "quantum",
    "tag": "양자/물리",
    "title": "Autonomous liquid-cell electron tomography for 4D nanoparticle reactions",
-   "summary": "A new autonomous method combining closed-loop acquisition with liquid-cell transmission electron microscopy is described for generating 4D datasets of nanoparticle transformations at subnanometre…",
+   "summary": "",
    "url": "https://www.nature.com/articles/s41586-026-11291-z",
    "doi": "10.1038/s41586-026-11291-z",
    "date": "2026-12-02",
@@ -335,15 +311,15 @@
   },
   {
    "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Activation of sleep’s ultradian oscillator by melatonin",
+   "field": "space",
+   "tag": "우주",
+   "title": "Evidence of abiotic phosphorylation in samples from asteroid Bennu",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11363-0",
-   "doi": "10.1038/s41586-026-11363-0",
+   "url": "https://www.nature.com/articles/s41586-026-11329-2",
+   "doi": "10.1038/s41586-026-11329-2",
    "date": "2026-12-02",
-   "external_id": "paper:fcd0f60fae7561e9a581",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11363-0/MediaObjects/41586_2026_11363_Fig1_HTML.png"
+   "external_id": "paper:75b369ed8f6bc47bd6f1",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11329-2/MediaObjects/41586_2026_11329_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -368,18 +344,6 @@
    "date": "2026-12-02",
    "external_id": "paper:992dd43ed1d9b7ca9013",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11346-1/MediaObjects/41586_2026_11346_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "space",
-   "tag": "우주",
-   "title": "Evidence of abiotic phosphorylation in samples from asteroid Bennu",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11329-2",
-   "doi": "10.1038/s41586-026-11329-2",
-   "date": "2026-12-02",
-   "external_id": "paper:75b369ed8f6bc47bd6f1",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11329-2/MediaObjects/41586_2026_11329_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -421,13 +385,13 @@
    "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
-   "title": "Generation and measurement of rarefaction shock waves in dense vapours",
+   "title": "Pangenome filtering and Asgard contributions to eukaryotes",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11310-z",
-   "doi": "10.1038/s41586-026-11310-z",
+   "url": "https://www.nature.com/articles/s41586-026-11261-5",
+   "doi": "10.1038/s41586-026-11261-5",
    "date": "2026-12-02",
-   "external_id": "paper:628a5fcc5d3f1e8170a2",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11310-z/MediaObjects/41586_2026_11310_Fig1_HTML.png"
+   "external_id": "paper:60068e1b8ee17cfd52e5",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11261-5/MediaObjects/41586_2026_11261_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -443,6 +407,18 @@
   },
   {
    "journal": "Nature",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Generation and measurement of rarefaction shock waves in dense vapours",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11310-z",
+   "doi": "10.1038/s41586-026-11310-z",
+   "date": "2026-12-02",
+   "external_id": "paper:628a5fcc5d3f1e8170a2",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11310-z/MediaObjects/41586_2026_11310_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
    "field": "bio",
    "tag": "생명/의학",
    "title": "The strong but breakable biomechanical design of the avian eggshell",
@@ -452,18 +428,6 @@
    "date": "2026-12-02",
    "external_id": "paper:01c848efaad0d4be6f1c",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11323-8/MediaObjects/41586_2026_11323_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "A general framework for modelling realistic protein evolution in time",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11370-1",
-   "doi": "10.1038/s41586-026-11370-1",
-   "date": "2026-12-02",
-   "external_id": "paper:ede6a81db42582001060",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11370-1/MediaObjects/41586_2026_11370_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -481,6 +445,18 @@
    "journal": "Nature",
    "field": "bio",
    "tag": "생명/의학",
+   "title": "A general framework for modelling realistic protein evolution in time",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11370-1",
+   "doi": "10.1038/s41586-026-11370-1",
+   "date": "2026-12-02",
+   "external_id": "paper:ede6a81db42582001060",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11370-1/MediaObjects/41586_2026_11370_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "bio",
+   "tag": "생명/의학",
    "title": "Fungal–bacterial cooperation secures plant growth under nitrogen limitation",
    "summary": "",
    "url": "https://www.nature.com/articles/s41586-026-11358-x",
@@ -488,6 +464,30 @@
    "date": "2026-12-02",
    "external_id": "paper:b707a2d1cb0e83639a18",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11358-x/MediaObjects/41586_2026_11358_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "quantum",
+   "tag": "양자/물리",
+   "title": "Topologically selective deconstruction of polymers",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11343-4",
+   "doi": "10.1038/s41586-026-11343-4",
+   "date": "2026-12-02",
+   "external_id": "paper:cee95dc8172c8d8e37fc",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11343-4/MediaObjects/41586_2026_11343_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Prion strain evolution across a species barrier viewed at molecular scale",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11392-9",
+   "doi": "10.1038/s41586-026-11392-9",
+   "date": "2026-12-02",
+   "external_id": "paper:80593ec89a76fb2075f0",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11392-9/MediaObjects/41586_2026_11392_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -515,6 +515,18 @@
   },
   {
    "journal": "Nature",
+   "field": "quantum",
+   "tag": "양자/물리",
+   "title": "Wafer-scale III–V-on-silicon nitride quantum photonic platform",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11355-0",
+   "doi": "10.1038/s41586-026-11355-0",
+   "date": "2026-12-02",
+   "external_id": "paper:8a49711724c7aaec1c0b",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11355-0/MediaObjects/41586_2026_11355_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
    "field": "bio",
    "tag": "생명/의학",
    "title": "The dynamic genomic prehistory of glacial western Europe",
@@ -524,6 +536,30 @@
    "date": "2026-12-02",
    "external_id": "paper:3faf93b4ac75750af19b",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11193-0/MediaObjects/41586_2026_11193_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Reply to: Pangenome filtering and Asgard contributions to eukaryotes",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11260-6",
+   "doi": "10.1038/s41586-026-11260-6",
+   "date": "2026-12-02",
+   "external_id": "paper:263fc837e63c05ad11b6",
+   "image": ""
+  },
+  {
+   "journal": "Nature",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Global inequalities in clinical trial participation",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11334-5",
+   "doi": "10.1038/s41586-026-11334-5",
+   "date": "2026-12-02",
+   "external_id": "paper:62f80e253eb8069e1304",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11334-5/MediaObjects/41586_2026_11334_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -548,42 +584,6 @@
    "date": "2026-12-02",
    "external_id": "paper:40d0082e33800e98c8d5",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11396-5/MediaObjects/41586_2026_11396_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Global inequalities in clinical trial participation",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11334-5",
-   "doi": "10.1038/s41586-026-11334-5",
-   "date": "2026-12-02",
-   "external_id": "paper:62f80e253eb8069e1304",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11334-5/MediaObjects/41586_2026_11334_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "A cortical basis for perception of internal gut sensations",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11340-7",
-   "doi": "10.1038/s41586-026-11340-7",
-   "date": "2026-12-02",
-   "external_id": "paper:3f446d2e739f5f9742d1",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11340-7/MediaObjects/41586_2026_11340_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Dopamine reward transients calibrate movement timing via next-trial updates",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11286-w",
-   "doi": "10.1038/s41586-026-11286-w",
-   "date": "2026-12-02",
-   "external_id": "paper:0812b43eba0debf2b153",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11286-w/MediaObjects/41586_2026_11286_Fig1_HTML.png"
   },
   {
    "journal": "Science",
