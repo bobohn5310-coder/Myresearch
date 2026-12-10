@@ -1345,23 +1345,6 @@
  {
   "type": "conf",
   "field": "cs",
-  "title": "ISAAC 2026",
-  "org": "International Symposium on Algorithms and Computation",
-  "start_date": "2026-12-07",
-  "end_date": "2026-12-09",
-  "date": "2026-06-29",
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "content": "International Symposium on Algorithms and Computation",
-  "url": "https://www.algo-door.com/isaac2026/index.html",
-  "tags": "해외,이론,CCF-C,CORE-B",
-  "location": "Hangzhou, China",
-  "source": "ccfddl",
-  "external_id": "ccfddl:isaac26"
- },
- {
-  "type": "conf",
-  "field": "cs",
   "title": "ISIT 2027",
   "org": "IEEE International Symposium on Information Theory",
   "start_date": "2027-06-27",
@@ -5731,6 +5714,23 @@
  {
   "type": "conf",
   "field": "cs",
+  "title": "한국인공지능교육학회 2027 동계학술대회",
+  "org": "한국인공지능교육학회",
+  "start_date": "2027-01-09",
+  "end_date": "2027-01-09",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "한국인공지능교육학회 · 프로그래밍, 프로그램, 데이터",
+  "url": "http://aied.or.kr/sub_notice/view.php?idx=1512&board_name=notice",
+  "tags": "국내개최,프로그래밍",
+  "location": "한양사이버대학교",
+  "source": "rink",
+  "external_id": "rink:14615"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
   "title": "International Workshop on Advanced Image Technology 2027",
   "org": "프로그래밍, 프로그램, 데이터",
   "start_date": "2027-01-10",
@@ -5799,6 +5799,23 @@
  {
   "type": "conf",
   "field": "eng",
+  "title": "한국진공학회 2027 동계정기학술대회",
+  "org": "한국진공학회",
+  "start_date": "2027-01-17",
+  "end_date": "2027-01-20",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "한국진공학회 · 전자공학",
+  "url": "https://www.kofst.or.kr/portal/bbs/B0000041/view.do?menuSn=58&pageIndex=1&pstSn=7008&searchWrd=2027",
+  "tags": "국내개최,전자공학",
+  "location": "홍천",
+  "source": "rink",
+  "external_id": "rink:14621"
+ },
+ {
+  "type": "conf",
+  "field": "eng",
   "title": "KMiD 2027",
   "org": "한국정보디스플레이학회",
   "start_date": "2027-01-18",
@@ -5812,6 +5829,23 @@
   "location": "여수",
   "source": "rink",
   "external_id": "rink:14562"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "한국정보과학회 2027 컴퓨터시스템 소사이어티 동계학술대회",
+  "org": "한국정보과학회",
+  "start_date": "2027-01-18",
+  "end_date": "2027-01-20",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "한국정보과학회 · 프로그래밍, 프로그램, 데이터",
+  "url": "https://css.or.kr/csc2027/",
+  "tags": "국내개최,프로그래밍",
+  "location": "평창",
+  "source": "rink",
+  "external_id": "rink:14616"
  },
  {
   "type": "conf",
@@ -6043,8 +6077,8 @@
   "field": "cs",
   "title": "ISPR 2027",
   "org": "13th International Conference on Image and Signal Processing",
-  "start_date": "2027-01-30",
-  "end_date": "2027-01-31",
+  "start_date": "2027-06-26",
+  "end_date": "2027-06-27",
   "date": "2026-10-31",
   "content": "13th International Conference on Image and Signal Processing",
   "url": "https://ccsit2026.org/sipp/index",
@@ -6113,6 +6147,22 @@
  {
   "type": "conf",
   "field": "cs",
+  "title": "AISIS 2027",
+  "org": "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
+  "start_date": "2027-01-29",
+  "end_date": "2027-01-31",
+  "date": "2026-12-18",
+  "content": "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
+  "url": "https://www.aischolar.com/u/yye2um",
+  "tags": "해외",
+  "location": "Harbin, China",
+  "source": "wikicfp",
+  "external_id": "wikicfp:204805",
+  "wikicfp_checked": true
+ },
+ {
+  "type": "conf",
+  "field": "cs",
   "title": "PRAI--EI 2027",
   "org": "2027 10th International Conference on Pattern Recognition and Artificial Intelligence (PRAI 2027)",
   "start_date": "2027-08-06",
@@ -6124,6 +6174,8 @@
   "location": "Chongqing, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204782",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6140,6 +6192,8 @@
   "location": "Yangzhou, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204777",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6156,6 +6210,8 @@
   "location": "Venice, Italy",
   "source": "wikicfp",
   "external_id": "wikicfp:204770",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6172,6 +6228,8 @@
   "location": "Qingdao, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204762",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6404,24 +6462,6 @@
   "location": "Urumqi, China",
   "source": "wikicfp",
   "external_id": "wikicfp:203823",
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "wikicfp_checked": true
- },
- {
-  "type": "conf",
-  "field": "eng",
-  "title": "ACIRS 2027",
-  "org": "2027 12th Asia-Pacific Conference on Intelligent Robot Systems (ACIRS 2027)",
-  "start_date": "2027-07-23",
-  "end_date": "2027-07-25",
-  "date": "2027-03-10",
-  "content": "2027 12th Asia-Pacific Conference on Intelligent Robot Systems (ACIRS 2027)",
-  "url": "http://www.acirs.org/",
-  "tags": "해외,로봇",
-  "location": "Hong kong, China",
-  "source": "wikicfp",
-  "external_id": "wikicfp:203777",
   "abstract_deadline": null,
   "registration_deadline": null,
   "wikicfp_checked": true
@@ -7214,6 +7254,8 @@
   "location": "Singapore",
   "source": "wikicfp",
   "external_id": "wikicfp:204774",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7230,6 +7272,8 @@
   "location": "Singapore",
   "source": "wikicfp",
   "external_id": "wikicfp:204773",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8488,6 +8532,8 @@
   "location": "Qingdao, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204763",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8738,6 +8784,8 @@
   "location": "Yangzhou, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204776",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8754,6 +8802,8 @@
   "location": "Singapore",
   "source": "wikicfp",
   "external_id": "wikicfp:204775",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9202,6 +9252,8 @@
   "location": "Xi'an, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204783",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9344,6 +9396,8 @@
   "location": "Xi'an, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204784",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9684,6 +9738,8 @@
   "location": "Paris Cité University, Paris, France",
   "source": "wikicfp",
   "external_id": "wikicfp:204767",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -9700,6 +9756,8 @@
   "location": "Paris Cité University, Paris, France",
   "source": "wikicfp",
   "external_id": "wikicfp:204764",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -10169,6 +10227,21 @@
   "location": "Oxford, UK PSCO 2027 is an international conference on perovskite solar cells and optoelectronics. The program will incl",
   "source": "metalgrass",
   "external_id": "metalgrass:https-www-perovskite-info-com-psco-27"
+ },
+ {
+  "type": "conf",
+  "field": "energy",
+  "title": "Intersolar Europe 2027",
+  "org": "Intersolar Europe 2027",
+  "start_date": "2027-06-07",
+  "end_date": "2027-06-10",
+  "date": null,
+  "content": "Intersolar Europe 2027",
+  "url": "https://www.perovskite-info.com/intersolar-europe-2027",
+  "tags": "해외,재료,신재생에너지",
+  "location": "Munich, Germany Intersolar is a leading exhibition for the solar industry, providing networking opportunities for the ke",
+  "source": "metalgrass",
+  "external_id": "metalgrass:https-www-perovskite-info-com-intersolar-europe-2027"
  },
  {
   "type": "conf",
