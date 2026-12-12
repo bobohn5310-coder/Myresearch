@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:20+09:00",
+ "updated": "2026-12-12T18:50+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8144",
@@ -560,18 +560,6 @@
    "doi": "10.1038/s41586-026-11516-1",
    "date": "2026-12-08",
    "external_id": "paper:e3a6a49a8758f400cc03",
-   "image": ""
-  },
-  {
-   "journal": "Nature",
-   "field": "cs",
-   "tag": "AI/컴퓨터",
-   "title": "A universal log for medical AI",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11510-7",
-   "doi": "10.1038/s41586-026-11510-7",
-   "date": "2026-12-08",
-   "external_id": "paper:dd93a2c4fae600806b8d",
    "image": ""
   },
   {
