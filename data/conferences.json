@@ -176,10 +176,10 @@
   "org": "Computer Vision Conference",
   "start_date": "2027-04-15",
   "end_date": "2027-04-16",
-  "date": "2026-12-15",
+  "date": "2027-01-15",
   "abstract_deadline": null,
   "registration_deadline": null,
-  "content": "Computer Vision Conference",
+  "content": "Computer Vision Conference · 투고 마감 2027-01-15",
   "url": "https://saiconference.com/CVC",
   "tags": "해외,인공지능",
   "location": "Amsterdam, Netherlands",
@@ -5818,8 +5818,9 @@
   "location": "Hangzhou, China",
   "source": "wikicfp",
   "external_id": "wikicfp:199708",
-  "wikicfp_checked": true,
-  "abstract_deadline": "2027-05-10"
+  "abstract_deadline": "2027-05-10",
+  "registration_deadline": null,
+  "wikicfp_checked": true
  },
  {
   "type": "conf",
@@ -5835,8 +5836,9 @@
   "location": "Le Harve and Online",
   "source": "wikicfp",
   "external_id": "wikicfp:204895",
-  "wikicfp_checked": true,
-  "abstract_deadline": "2027-05-12"
+  "abstract_deadline": "2027-05-12",
+  "registration_deadline": null,
+  "wikicfp_checked": true
  },
  {
   "type": "conf",
@@ -5852,6 +5854,8 @@
   "location": "Istanbul",
   "source": "wikicfp",
   "external_id": "wikicfp:204882",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6039,8 +6043,8 @@
   "field": "eng",
   "title": "ICDMA 2027",
   "org": "2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027)",
-  "start_date": "2027-05-14",
-  "end_date": "2027-05-16",
+  "start_date": "2027-10-29",
+  "end_date": "2027-10-31",
   "date": "2026-12-15",
   "content": "2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027)",
   "url": "https://www.icdma.org/",
@@ -7027,15 +7031,15 @@
  {
   "type": "conf",
   "field": "eng",
-  "title": "CSEA 2026",
-  "org": "12th International Conference on Computer Science, Engineering and Applications",
-  "start_date": "2026-12-19",
-  "end_date": "2026-12-20",
+  "title": "SE 2027",
+  "org": "15th International Conference on Software Engineering & Trends",
+  "start_date": "2027-02-27",
+  "end_date": "2027-02-28",
   "date": "2026-11-21",
-  "content": "12th International Conference on Computer Science, Engineering and Applications",
+  "content": "15th International Conference on Software Engineering & Trends",
   "url": "https://csea2026.org/",
   "tags": "해외,공학",
-  "location": "Sydney, Australia",
+  "location": "Vancouver, Canada",
   "source": "wikicfp",
   "external_id": "wikicfp:204283",
   "abstract_deadline": null,
@@ -7506,6 +7510,8 @@
   "location": "Lijiang, China",
   "source": "wikicfp",
   "external_id": "wikicfp:204915",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7900,6 +7906,8 @@
   "location": "Sapporo, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:204917",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8168,6 +8176,8 @@
   "location": "Lijiang,China",
   "source": "wikicfp",
   "external_id": "wikicfp:204916",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8301,8 +8311,8 @@
   "field": "eng",
   "title": "IEEE ICDMA 2027",
   "org": "2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027)",
-  "start_date": "2027-05-14",
-  "end_date": "2027-05-16",
+  "start_date": "2027-10-29",
+  "end_date": "2027-10-31",
   "date": "2026-12-15",
   "content": "2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027)",
   "url": "https://www.icdma.org/",
