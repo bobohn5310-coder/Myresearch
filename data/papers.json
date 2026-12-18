@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:21+09:00",
+ "updated": "2026-12-19T07:15+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8145",
@@ -535,66 +535,6 @@
    "date": "2026-12-16",
    "external_id": "paper:6c3dc189dcf0df2248eb",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11425-3/MediaObjects/41586_2026_11425_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
-   "summary": "A single proteolysis-targeting chimera eliminates all common TREX1 variants causing retinal vasculopathy with cerebral leukoencephalopathy while sparing membrane-anchored wild-type TREX1.",
-   "url": "https://www.nature.com/articles/s41586-026-11373-y",
-   "doi": "10.1038/s41586-026-11373-y",
-   "date": "2026-12-16",
-   "external_id": "paper:f5858889e9f7b2a988b1",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11373-y/MediaObjects/41586_2026_11373_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "eng",
-   "tag": "소재/화학",
-   "title": "Site-specific micro- and mesostructure control in metal 3D printing",
-   "summary": "This Perspective summarizes recent advances in site-specific micro- and mesostructure control of metals produced by 3D printing and considers how to define the ideal architectures to access new and…",
-   "url": "https://www.nature.com/articles/s41586-026-11378-7",
-   "doi": "10.1038/s41586-026-11378-7",
-   "date": "2026-12-16",
-   "external_id": "paper:9cd87e22c75470942da3",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11378-7/MediaObjects/41586_2026_11378_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "CAR-DC1s drive polyclonal neoantigen-specific immunity",
-   "summary": "Nanobody-based chimeric antigen receptors overcome DC1-specific expression constraints, enabling tumour-triggered Toll-like receptor signalling that enhances cross-presentation, induces durable…",
-   "url": "https://www.nature.com/articles/s41586-026-11413-7",
-   "doi": "10.1038/s41586-026-11413-7",
-   "date": "2026-12-16",
-   "external_id": "paper:b1860b19dd1ee431fad7",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11413-7/MediaObjects/41586_2026_11413_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
-   "summary": "A foundry-compatible germanium-on-silicon photodetector achieves data rates up to 520 Gbps, combining exceptional bandwidth, quantum efficiency and optical-power tolerance for next-generation…",
-   "url": "https://www.nature.com/articles/s41586-026-11314-9",
-   "doi": "10.1038/s41586-026-11314-9",
-   "date": "2026-12-16",
-   "external_id": "paper:b9dc3898d1fba34dbd2d",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11314-9/MediaObjects/41586_2026_11314_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
-   "summary": "Species differences in activity-dependent gene expression are frequently driven by human-specific variants in FOS binding sites, leading to changes in neuronal firing and potentially contributing to…",
-   "url": "https://www.nature.com/articles/s41586-026-11432-4",
-   "doi": "10.1038/s41586-026-11432-4",
-   "date": "2026-12-16",
-   "external_id": "paper:24a16b0a01e85f2d2c7c",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11432-4/MediaObjects/41586_2026_11432_Fig1_HTML.png"
   },
   {
    "journal": "Science",
