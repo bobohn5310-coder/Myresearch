@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:15+09:00",
+ "updated": "2026-12-20T06:33+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8145",
@@ -523,18 +523,6 @@
    "date": "2026-12-16",
    "external_id": "paper:a83308aeac452709b03e",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11366-x/MediaObjects/41586_2026_11366_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
-   "summary": "Chromosome-scale genomes for two priapulids are reported and it is shown that they did not experience the accelerated genomic evolution prevalent in other ecdysozoans, suggesting this process…",
-   "url": "https://www.nature.com/articles/s41586-026-11425-3",
-   "doi": "10.1038/s41586-026-11425-3",
-   "date": "2026-12-16",
-   "external_id": "paper:6c3dc189dcf0df2248eb",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11425-3/MediaObjects/41586_2026_11425_Fig1_HTML.png"
   },
   {
    "journal": "Science",
