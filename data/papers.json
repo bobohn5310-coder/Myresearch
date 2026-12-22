@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:49+09:00",
+ "updated": "2026-12-22T09:55+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8145",
@@ -415,114 +415,6 @@
    "date": "2026-12-16",
    "external_id": "paper:d878fd9cbb247d62c973",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11372-z/MediaObjects/41586_2026_11372_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "space",
-   "tag": "우주",
-   "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
-   "summary": "Observations from the new GHOST instrument indicate the discovery of a galaxy containing the most chemically pristine gas ever found, suggesting a top-heavy initial mass function compared with that…",
-   "url": "https://www.nature.com/articles/s41586-026-11349-y",
-   "doi": "10.1038/s41586-026-11349-y",
-   "date": "2026-12-16",
-   "external_id": "paper:2f6d49942db3f228799e",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11349-y/MediaObjects/41586_2026_11349_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Genome-wide association study of child health and development in Japan",
-   "summary": "A nationwide prospective birth cohort of more than 80,000 children is used to conduct a large-scale population-based genetic study of 1,255 traits using biannual questionnaire surveys and biological…",
-   "url": "https://www.nature.com/articles/s41586-026-11450-2",
-   "doi": "10.1038/s41586-026-11450-2",
-   "date": "2026-12-16",
-   "external_id": "paper:82c04cdae3af92b44532",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11450-2/MediaObjects/41586_2026_11450_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Spatial single-cell transcriptome–translatome co-profiling in the ageing brain",
-   "summary": "A spatial multi-omic approach, qRIBOmap—enabling detection of translating mRNAs and direct quantification of translation efficiency in situ—identifies widespread transcription–translation shifts…",
-   "url": "https://www.nature.com/articles/s41586-026-11434-2",
-   "doi": "10.1038/s41586-026-11434-2",
-   "date": "2026-12-16",
-   "external_id": "paper:38b5233c9d912bf579b0",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11434-2/MediaObjects/41586_2026_11434_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "quantum",
-   "tag": "양자/물리",
-   "title": "Evidence for quadruple spin-texture locking in a 2D d -wave altermagnet",
-   "summary": "Spin-resolved microscopy demonstrates four interconnected forms of spin-texture locking in the d-wave altermagnet RbV2Se2O, showing new interactions between magnetic order and electronic structure.",
-   "url": "https://www.nature.com/articles/s41586-026-11382-x",
-   "doi": "10.1038/s41586-026-11382-x",
-   "date": "2026-12-16",
-   "external_id": "paper:ea368a5dc8bcfefd679e",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11382-x/MediaObjects/41586_2026_11382_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
-   "summary": "Saskemycin is a mycobacteria-selective natural antibiotic that targets a previously unexploited ribosomal site, disrupts translation, exploits the absence of specific ribosomal RNA…",
-   "url": "https://www.nature.com/articles/s41586-026-11422-6",
-   "doi": "10.1038/s41586-026-11422-6",
-   "date": "2026-12-16",
-   "external_id": "paper:b22ca557abe96beb42a7",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11422-6/MediaObjects/41586_2026_11422_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer’s disease via mis-splicing",
-   "summary": "TDP-43 pathology promotes widespread splicing defects in AD through cytoplasmic sequestration of splicing regulators, driving APP isoform dysregulation and linking Alzheimer’s disease, amyotrophic…",
-   "url": "https://www.nature.com/articles/s41586-026-11394-7",
-   "doi": "10.1038/s41586-026-11394-7",
-   "date": "2026-12-16",
-   "external_id": "paper:0d46685ec82c820542a9",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11394-7/MediaObjects/41586_2026_11394_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Cohesion establishment by CTCF and MCM3",
-   "summary": "CTCF and MCM3 promote sister chromatid cohesion by binding cohesin and preventing WAPL-mediated release through a shared YxF motif, thereby enabling sister chromatid alignment and replication stress…",
-   "url": "https://www.nature.com/articles/s41586-026-11418-2",
-   "doi": "10.1038/s41586-026-11418-2",
-   "date": "2026-12-16",
-   "external_id": "paper:8e7b84aac85d73460b86",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11418-2/MediaObjects/41586_2026_11418_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
-   "summary": "Simulations show that most of the projected weakening of the Atlantic Meridional Overturning Circulation is associated with numerical mixing rather than physical mixing, suggesting that numerical…",
-   "url": "https://www.nature.com/articles/s41586-026-11446-y",
-   "doi": "10.1038/s41586-026-11446-y",
-   "date": "2026-12-16",
-   "external_id": "paper:5c9b61ced959fcdeef6b",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11446-y/MediaObjects/41586_2026_11446_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "From neuron morphology and projection maps to whole-brain circuit neuroscience",
-   "summary": "Integration of large-scale connectivity, transcriptomic and single-neuron reconstruction datasets have revealed cellular foundations of mouse brain circuitry and refined maps of circuit organization…",
-   "url": "https://www.nature.com/articles/s41586-026-11366-x",
-   "doi": "10.1038/s41586-026-11366-x",
-   "date": "2026-12-16",
-   "external_id": "paper:a83308aeac452709b03e",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11366-x/MediaObjects/41586_2026_11366_Fig1_HTML.png"
   },
   {
    "journal": "Science",
