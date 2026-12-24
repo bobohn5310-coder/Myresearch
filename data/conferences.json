@@ -111,7 +111,7 @@
   "date": "2026-12-23",
   "abstract_deadline": null,
   "registration_deadline": null,
-  "content": "International Conference on Computational Linguistics · 투고 마감 2026-12-23",
+  "content": "International Conference on Computational Linguistics",
   "url": "https://2027.coling-iccl.org/",
   "tags": "해외,인공지능,CCF-B,CORE-B",
   "location": "Macau SAR, China / Online",
@@ -621,7 +621,7 @@
   "date": "2026-12-23",
   "abstract_deadline": null,
   "registration_deadline": null,
-  "content": "The Annual Conference of the North American Chapter of the Association for Computational Linguistics · 투고 마감 2026-12-23",
+  "content": "The Annual Conference of the North American Chapter of the Association for Computational Linguistics",
   "url": "https://2027.naacl.org/",
   "tags": "해외,인공지능,CCF-B,CORE-A",
   "location": "San Francisco, California, USA",
@@ -1466,12 +1466,12 @@
   "field": "cs",
   "title": "CLEF 2027",
   "org": "Conference and Labs of the Evaluation Forum",
-  "start_date": "2027-09-14",
-  "end_date": "2027-09-17",
-  "date": null,
+  "start_date": "2027-09-07",
+  "end_date": "2027-09-10",
+  "date": "2027-05-18",
   "abstract_deadline": null,
   "registration_deadline": null,
-  "content": "Conference and Labs of the Evaluation Forum",
+  "content": "Conference and Labs of the Evaluation Forum · 투고 마감 2027-05-18",
   "url": "https://clef2027.clef-initiative.eu/",
   "tags": "해외,데이터베이스·데이터마이닝",
   "location": "Bucharest, Romania",
@@ -1528,6 +1528,23 @@
   "location": "Lille, France",
   "source": "ccfddl",
   "external_id": "ccfddl:edbt27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "ER 2027",
+  "org": "International Conference on Conceptual Modeling",
+  "start_date": "2027-10-19",
+  "end_date": "2027-10-22",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "International Conference on Conceptual Modeling",
+  "url": "https://er2027.dsi.uminho.pt/",
+  "tags": "해외,데이터베이스·데이터마이닝,CCF-C",
+  "location": "Guimarães, Portugal",
+  "source": "ccfddl",
+  "external_id": "ccfddl:er27"
  },
  {
   "type": "conf",
@@ -1994,7 +2011,7 @@
   "title": "EuroSys 2027",
   "org": "European Conference on Computer Systems",
   "start_date": "2027-04-19",
-  "end_date": "2027-04-23",
+  "end_date": "2027-04-22",
   "date": "2026-09-24",
   "abstract_deadline": "2026-09-17",
   "registration_deadline": null,
@@ -4761,23 +4778,6 @@
  },
  {
   "type": "conf",
-  "field": "cs",
-  "title": "ICIARE 2026",
-  "org": "프로그래밍, 프로그램, 데이터",
-  "start_date": "2026-12-20",
-  "end_date": "2026-12-24",
-  "date": null,
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "content": "프로그래밍, 프로그램, 데이터",
-  "url": "https://ire-asia.org/ire/iciare/index.php/iciare2026/",
-  "tags": "국내개최,프로그래밍",
-  "location": "제주",
-  "source": "rink",
-  "external_id": "rink:14217"
- },
- {
-  "type": "conf",
   "field": "eng",
   "title": "2026 Symposium in Algebraic Geometry 대수기하 심포지엄",
   "org": "자연과학",
@@ -7498,6 +7498,8 @@
   "location": "Ningbo University, Ningbo, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205054",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7583,7 +7585,7 @@
   "content": "2027 9th International Conference on Functional Materials and Chemical Engineering",
   "url": "http://www.icfmce.org",
   "tags": "해외,화학,재료",
-  "location": "China",
+  "location": "Xining, Qinghai, China",
   "source": "wikicfp",
   "external_id": "wikicfp:203346",
   "abstract_deadline": null,
@@ -8432,6 +8434,8 @@
   "location": "Ningbo University, Ningbo, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205053",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8880,6 +8884,8 @@
   "location": "Seoul, Korea",
   "source": "wikicfp",
   "external_id": "wikicfp:205055",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8896,6 +8902,8 @@
   "location": "Taiyuan, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205050",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8912,6 +8920,8 @@
   "location": "Nanjing, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205041",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
