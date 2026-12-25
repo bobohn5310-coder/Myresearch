@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:08+09:00",
+ "updated": "2026-12-26T08:06+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8146",
@@ -338,18 +338,6 @@
   },
   {
    "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Conformational ensemble prediction for multidomain proteins and complexes",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11440-4",
-   "doi": "10.1038/s41586-026-11440-4",
-   "date": "2026-12-16",
-   "external_id": "paper:013eb9e510e9a8940769",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11440-4/MediaObjects/41586_2026_11440_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
    "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
@@ -362,15 +350,15 @@
   },
   {
    "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Conformational ensemble prediction for multidomain proteins and complexes",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11446-y",
-   "doi": "10.1038/s41586-026-11446-y",
+   "url": "https://www.nature.com/articles/s41586-026-11440-4",
+   "doi": "10.1038/s41586-026-11440-4",
    "date": "2026-12-16",
-   "external_id": "paper:5c9b61ced959fcdeef6b",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11446-y/MediaObjects/41586_2026_11446_Fig1_HTML.png"
+   "external_id": "paper:013eb9e510e9a8940769",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11440-4/MediaObjects/41586_2026_11440_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -383,6 +371,18 @@
    "date": "2026-12-16",
    "external_id": "paper:9280f158011456bb2c0d",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11405-7/MediaObjects/41586_2026_11405_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11446-y",
+   "doi": "10.1038/s41586-026-11446-y",
+   "date": "2026-12-16",
+   "external_id": "paper:5c9b61ced959fcdeef6b",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11446-y/MediaObjects/41586_2026_11446_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
