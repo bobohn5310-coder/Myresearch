@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T08:06+09:00",
+ "updated": "2026-12-27T07:13+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8146",
@@ -338,18 +338,6 @@
   },
   {
    "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11424-4",
-   "doi": "10.1038/s41586-026-11424-4",
-   "date": "2026-12-16",
-   "external_id": "paper:77f564fd0951a124be1a",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11424-4/MediaObjects/41586_2026_11424_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
    "field": "bio",
    "tag": "생명/의학",
    "title": "Conformational ensemble prediction for multidomain proteins and complexes",
@@ -359,6 +347,18 @@
    "date": "2026-12-16",
    "external_id": "paper:013eb9e510e9a8940769",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11440-4/MediaObjects/41586_2026_11440_Fig1_HTML.png"
+  },
+  {
+   "journal": "Nature",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11424-4",
+   "doi": "10.1038/s41586-026-11424-4",
+   "date": "2026-12-16",
+   "external_id": "paper:77f564fd0951a124be1a",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11424-4/MediaObjects/41586_2026_11424_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -506,18 +506,6 @@
   },
   {
    "journal": "Nature",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11416-4",
-   "doi": "10.1038/s41586-026-11416-4",
-   "date": "2026-12-16",
-   "external_id": "paper:9c44585b86dd6eb4d77a",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11416-4/MediaObjects/41586_2026_11416_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
    "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
@@ -527,6 +515,18 @@
    "date": "2026-12-16",
    "external_id": "paper:b9dc3898d1fba34dbd2d",
    "image": ""
+  },
+  {
+   "journal": "Nature",
+   "field": "bio",
+   "tag": "생명/의학",
+   "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11416-4",
+   "doi": "10.1038/s41586-026-11416-4",
+   "date": "2026-12-16",
+   "external_id": "paper:9c44585b86dd6eb4d77a",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11416-4/MediaObjects/41586_2026_11416_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
