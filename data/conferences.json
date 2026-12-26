@@ -87,6 +87,23 @@
  {
   "type": "conf",
   "field": "cs",
+  "title": "BMVC 2027",
+  "org": "British Machine Vision Conference",
+  "start_date": "2027-09-13",
+  "end_date": "2027-09-16",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "British Machine Vision Conference",
+  "url": "https://bmvc2027.bmva.org/",
+  "tags": "해외,인공지능,CCF-C,CORE-A",
+  "location": "Bath, UK",
+  "source": "ccfddl",
+  "external_id": "ccfddl:bmvc27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
   "title": "IEEE CEC 2027",
   "org": "IEEE Congress on Evolutionary Computation",
   "start_date": "2027-07-25",
@@ -134,6 +151,23 @@
   "location": "Tokyo, Japan",
   "source": "ccfddl",
   "external_id": "ccfddl:colt27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "CoNLL 2027",
+  "org": "Conference on Computational Natural Language Learning",
+  "start_date": "2027-08-18",
+  "end_date": "2027-08-19",
+  "date": "2027-03-18",
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "Conference on Computational Natural Language Learning · 투고 마감 2027-03-18",
+  "url": "https://www.conll.org/2027",
+  "tags": "해외,인공지능,CCF-C,CORE-B",
+  "location": "Kyoto, Japan",
+  "source": "ccfddl",
+  "external_id": "ccfddl:conll27"
  },
  {
   "type": "conf",
@@ -236,6 +270,23 @@
   "location": "Athens, Greece",
   "source": "ccfddl",
   "external_id": "ccfddl:ecai27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "EMNLP 2027",
+  "org": "The annual Conference on Empirical Methods in Natural Language Processing",
+  "start_date": "2027-11-02",
+  "end_date": "2027-11-07",
+  "date": "2027-04-05",
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "The annual Conference on Empirical Methods in Natural Language Processing · 투고 마감 2027-04-05",
+  "url": "https://2027.emnlp.org/",
+  "tags": "해외,인공지능,CCF-B,CORE-A*",
+  "location": "Barceló Maya Riviera, Mexico",
+  "source": "ccfddl",
+  "external_id": "ccfddl:emnlp27"
  },
  {
   "type": "conf",
@@ -992,10 +1043,10 @@
   "org": "International Symposium on Mixed and Augmented Reality",
   "start_date": "2027-10-11",
   "end_date": "2027-10-15",
-  "date": null,
-  "abstract_deadline": null,
+  "date": "2027-03-15",
+  "abstract_deadline": "2027-03-08",
   "registration_deadline": null,
-  "content": "International Symposium on Mixed and Augmented Reality",
+  "content": "International Symposium on Mixed and Augmented Reality · 투고 마감 2027-03-15",
   "url": "https://www.ieeeismar.net/2027/",
   "tags": "해외,그래픽스·멀티미디어,CCF-B,CORE-A*",
   "location": "Kobe, Japan",
@@ -1868,6 +1919,23 @@
   "location": "Athens, Greece",
   "source": "ccfddl",
   "external_id": "ccfddl:vldb27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "VLDB 2028",
+  "org": "International Conference on Very Large Data Bases",
+  "start_date": "2028-08-28",
+  "end_date": "2028-09-01",
+  "date": null,
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "International Conference on Very Large Data Bases",
+  "url": "https://www.vldb.org/2028/",
+  "tags": "해외,데이터베이스·데이터마이닝,CCF-A,CORE-A*",
+  "location": "Marrakech, Morocco",
+  "source": "ccfddl",
+  "external_id": "ccfddl:vldb28"
  },
  {
   "type": "conf",
@@ -5324,6 +5392,22 @@
  {
   "type": "conf",
   "field": "eng",
+  "title": "AISC 2027",
+  "org": "AI in The New Era Semiconductors 2027",
+  "start_date": "2027-02-15",
+  "end_date": "2027-02-15",
+  "date": "2027-01-31",
+  "content": "AI in The New Era Semiconductors 2027",
+  "url": "https://aiinthenewera.com/events/semiconductors-2027",
+  "tags": "해외,반도체",
+  "location": "Virtual",
+  "source": "wikicfp",
+  "external_id": "wikicfp:205040",
+  "wikicfp_checked": true
+ },
+ {
+  "type": "conf",
+  "field": "eng",
   "title": "CISC 2027",
   "org": "International Conference on Innovation in Open-Source Circuits",
   "start_date": "2027-01-28",
@@ -5445,6 +5529,22 @@
   "external_id": "wikicfp:191434",
   "abstract_deadline": null,
   "registration_deadline": null,
+  "wikicfp_checked": true
+ },
+ {
+  "type": "conf",
+  "field": "energy",
+  "title": "AEMST 2027",
+  "org": "The 3rd International Symposium on Advanced Energy Materials and Next-Generation Storage Technologies (AEMST 2027)",
+  "start_date": "2027-04-15",
+  "end_date": "2027-04-17",
+  "date": "2027-01-25",
+  "content": "The 3rd International Symposium on Advanced Energy Materials and Next-Generation Storage Technologies (AEMST 2027)",
+  "url": "https://www.aemst.org/",
+  "tags": "해외,재료",
+  "location": "Bangkok, Thailand",
+  "source": "wikicfp",
+  "external_id": "wikicfp:205067",
   "wikicfp_checked": true
  },
  {
@@ -6019,6 +6119,8 @@
   "location": "Chongqing, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205075",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6181,6 +6283,22 @@
   "external_id": "wikicfp:199499",
   "abstract_deadline": null,
   "registration_deadline": null,
+  "wikicfp_checked": true
+ },
+ {
+  "type": "conf",
+  "field": "cs",
+  "title": "CERC 2027",
+  "org": "The 11th Collaborative European Research Conference: Responsible AI Collaboration Across Disciplines",
+  "start_date": "2027-06-10",
+  "end_date": "2027-06-11",
+  "date": "2027-02-15",
+  "content": "The 11th Collaborative European Research Conference: Responsible AI Collaboration Across Disciplines",
+  "url": "https://cerc2027.ingenieriainformatica.uniovi.es/",
+  "tags": "해외",
+  "location": "Oviedo, Spain",
+  "source": "wikicfp",
+  "external_id": "wikicfp:205025",
   "wikicfp_checked": true
  },
  {
@@ -8501,6 +8619,8 @@
   "location": "Kunming, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205076",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
