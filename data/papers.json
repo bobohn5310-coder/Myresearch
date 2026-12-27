@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:13+09:00",
+ "updated": "2026-12-28T07:33+09:00",
  "issues": {
   "Nature": {
    "url": "https://www.nature.com/nature/volumes/660/issues/8146",
@@ -302,6 +302,18 @@
   },
   {
    "journal": "Nature",
+   "field": "eng",
+   "tag": "소재/화학",
+   "title": "Site-specific micro- and mesostructure control in metal 3D printing",
+   "summary": "",
+   "url": "https://www.nature.com/articles/s41586-026-11378-7",
+   "doi": "10.1038/s41586-026-11378-7",
+   "date": "2026-12-16",
+   "external_id": "paper:9cd87e22c75470942da3",
+   "image": ""
+  },
+  {
+   "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
    "title": "O-Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
@@ -326,15 +338,15 @@
   },
   {
    "journal": "Nature",
-   "field": "eng",
-   "tag": "소재/화학",
-   "title": "Site-specific micro- and mesostructure control in metal 3D printing",
+   "field": "etc",
+   "tag": "기초과학",
+   "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11378-7",
-   "doi": "10.1038/s41586-026-11378-7",
+   "url": "https://www.nature.com/articles/s41586-026-11424-4",
+   "doi": "10.1038/s41586-026-11424-4",
    "date": "2026-12-16",
-   "external_id": "paper:9cd87e22c75470942da3",
-   "image": ""
+   "external_id": "paper:77f564fd0951a124be1a",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11424-4/MediaObjects/41586_2026_11424_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -352,13 +364,13 @@
    "journal": "Nature",
    "field": "etc",
    "tag": "기초과학",
-   "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
+   "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
    "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11424-4",
-   "doi": "10.1038/s41586-026-11424-4",
+   "url": "https://www.nature.com/articles/s41586-026-11446-y",
+   "doi": "10.1038/s41586-026-11446-y",
    "date": "2026-12-16",
-   "external_id": "paper:77f564fd0951a124be1a",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11424-4/MediaObjects/41586_2026_11424_Fig1_HTML.png"
+   "external_id": "paper:5c9b61ced959fcdeef6b",
+   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11446-y/MediaObjects/41586_2026_11446_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -371,18 +383,6 @@
    "date": "2026-12-16",
    "external_id": "paper:9280f158011456bb2c0d",
    "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11405-7/MediaObjects/41586_2026_11405_Fig1_HTML.png"
-  },
-  {
-   "journal": "Nature",
-   "field": "etc",
-   "tag": "기초과학",
-   "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
-   "summary": "",
-   "url": "https://www.nature.com/articles/s41586-026-11446-y",
-   "doi": "10.1038/s41586-026-11446-y",
-   "date": "2026-12-16",
-   "external_id": "paper:5c9b61ced959fcdeef6b",
-   "image": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41586-026-11446-y/MediaObjects/41586_2026_11446_Fig1_HTML.png"
   },
   {
    "journal": "Nature",
@@ -683,28 +683,6 @@
    "doi": "10.1126/science.aei2041",
    "date": "2026-11-19",
    "external_id": "paper:a0b6a50fc8552da47dbd"
-  },
-  {
-   "journal": "Science",
-   "field": "bio",
-   "tag": "생명/의학",
-   "title": "Long-term local circulation of an Andes virus lineage in northern Patagonia is linked to the M/V Hondius outbreak",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aej1679",
-   "doi": "10.1126/science.aej1679",
-   "date": "2026-11-12",
-   "external_id": "paper:b2c384b85a73dc151811"
-  },
-  {
-   "journal": "Science",
-   "field": "space",
-   "tag": "우주",
-   "title": "The cryosphere beyond a planetary safe operating space",
-   "summary": "",
-   "url": "https://www.science.org/doi/10.1126/science.aef5636",
-   "doi": "10.1126/science.aef5636",
-   "date": "2026-11-12",
-   "external_id": "paper:9df94f21a81ba7d707b7"
   }
  ]
 }
