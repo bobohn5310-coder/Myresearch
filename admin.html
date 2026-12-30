@@ -2361,17 +2361,20 @@ async function loadVerifications(status = 'pending') {
           ${req.reject_reason ? `<div style="font-size:12px;background:#fef2f2;color:#dc2626;padding:8px 12px;border-radius:8px;border:1px solid #fecaca;">반려 사유: ${esc(req.reject_reason)}</div>` : ''}
           ${req.status === 'pending' ? `
           <div style="display:flex;gap:8px;margin-top:auto;">
-            <button onclick="approveVerification('${esc(req.id)}','${esc(req.user_id)}','${esc(req.grade||'')}',${Number(req.grad_year) || 'null'})"
+            <button data-vf="approve"
               style="flex:1;padding:9px;background:#2563eb;color:white;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
               ✅ 승인
             </button>
-            <button onclick="rejectVerification('${esc(req.id)}')"
+            <button data-vf="reject"
               style="flex:1;padding:9px;background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
               ❌ 반려
             </button>
           </div>` : ''}
         </div>
       </div>`;
+    // 신청자가 적은 값(과정 등)을 onclick 글자 안에 넣으면 코드로 실행될 수 있어, 값은 여기서 직접 넘긴다
+    card.querySelector('[data-vf="approve"]')?.addEventListener('click', () => approveVerification(req.id, req.user_id, req.grade || '', Number(req.grad_year) || null));
+    card.querySelector('[data-vf="reject"]')?.addEventListener('click', () => rejectVerification(req.id));
     el.appendChild(card);
   });
 }
