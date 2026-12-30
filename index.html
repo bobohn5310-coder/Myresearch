@@ -2142,6 +2142,7 @@ a { text-decoration: none; color: inherit; }
 .lp-l{display:flex;flex-direction:column;gap:10px}.lp-l .lp-card{padding:16px 20px}
 .lp-l .t{font-weight:700;font-size:15px;line-height:1.5}.lp-l .m{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.6}
 .lp-seg{display:flex;gap:6px;margin-bottom:12px}
+.lp-lock{background:linear-gradient(135deg,#dcfce7,#f0fdf4 60%,#fff);border:1px solid #bbf7d0;border-radius:22px;padding:44px 22px;text-align:center}.lp-lock h1{font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.4;margin:12px 0 8px}.lp-lock p{font-size:14.5px;line-height:1.7;color:var(--text-sub);margin:0 0 20px}.lp-lock .lp-cta{justify-content:center;max-width:340px;margin:0 auto 14px}
 .lp-wait{background:#fff;border:1px dashed var(--border);border-radius:16px;padding:26px 20px;text-align:center;font-size:13.5px;color:var(--text-muted);line-height:1.7}.lp-wait b{color:var(--text)}
 .lp-ft{margin-top:30px;font-size:12.5px;color:var(--text-muted);line-height:1.7;border:1px dashed var(--border);border-radius:12px;padding:13px 16px;background:#fff}
 .lp-ft .clv-report{font-size:12.5px}
@@ -3295,7 +3296,7 @@ body:not(.cm-closed) #home-lights { display:none; }
       <svg class="clv-mascot" viewBox="0 0 100 100"><use href="#clv-bug"/></svg>
     </section>
     <div class="clv-tools">
-      <input class="clv-search" id="clv-search" placeholder="🔍 학교, 학과, 연구 분야로 찾기" oninput="CLV.more={};clvRender()">
+      <input class="clv-search" id="clv-search" placeholder="🔍 학교, 학과, 연구 분야로 찾기" oninput="clvSearch(this)">
       <div class="clv-chips">
         <button class="clv-chip on" data-f="all" onclick="clvFilter(this)">전체 <span data-n="all"></span></button>
         <button class="clv-chip" data-f="open" onclick="clvFilter(this)">🍀 클로버 공개 <span data-n="open"></span></button>
@@ -6535,17 +6536,44 @@ function labToggleSave(){
   try { localStorage.setItem('clv_saved_labs', JSON.stringify(a)); } catch(e) {}
   clvRender();
 }
+// 로그인하지 않으면 연구실은 처음 연 한 곳만 볼 수 있다. 그 뒤 다른 연구실을 열거나 검색하면 로그인을 안내한다
+// (이 브라우저에 기록하는 가벼운 안내용 제한이다. 여기 나오는 정보는 원래 공개 정보라 서버에서 막지는 않는다)
+let _labFree = null;
+function labFreeId(){ try { return Number(localStorage.getItem('clv_free_lab')) || _labFree; } catch(e) { return _labFree; } }
+function labUseFree(id){ _labFree = id; try { localStorage.setItem('clv_free_lab', id); } catch(e) {} }
+async function labSignedIn(){
+  if(currentUser) return true;
+  try { return !!(await sbClient.auth.getSession()).data.session; } catch(e) { return false; }
+}
+async function clvSearch(el){
+  if(el.value && labFreeId() && !currentUser && !(await labSignedIn())){
+    el.value = '';
+    el.blur();
+    openAuth('login');
+    showAuthMessage('다른 연구실을 검색하려면 로그인해 주세요. 가입은 무료예요 🍀');
+  }
+  CLV.more = {};
+  clvRender();
+}
+// 로그인하면 막혀 있던 연구실을 바로 열어 준다
+sbClient.auth.onAuthStateChange((event, session) => {
+  if(session && LAB.state === 'lock') setTimeout(() => { if(LAB.state === 'lock') labShow(LAB.id); }, 0);
+});
 function clvOpenLab(id){ labShow(id); showPage('lab'); setNavByName('lab'); }
 async function labShow(id){
   if(LAB.id === id && LAB.state === 'ok') return labRender();
   Object.assign(LAB, { id, d: null, r: null, state: 'load', tab: 'top' });
   labRender();
   if(!CLV.loaded) clvLoad();
+  const member = await labSignedIn();
+  if(LAB.id !== id) return;
+  if(!member && labFreeId() && labFreeId() !== id){ LAB.state = 'lock'; return labRender(); }
   const [det, res] = await Promise.all([sbClient.rpc('clover_lab_detail', { p_lab: id }), labResearch(id)]);
   if(LAB.id !== id) return;
   LAB.d = (!det.error && det.data && det.data[0]) || null;
   LAB.r = LAB.d && LAB.d.source === 'admin' ? res : null;
   LAB.state = LAB.d ? 'ok' : det.error ? 'err' : 'none';
+  if(LAB.d && !member) labUseFree(id);
   labRender();
 }
 function labGo(k){ document.getElementById('lab-s-' + k)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -6596,6 +6624,13 @@ function labIntro(d, r){
 }
 function labHtml(){
   const back = `<div class="lp-bc"><button onclick="goClover()">🍀 클로버 지수</button>`;
+  if(LAB.state === 'lock'){
+    const l = CLV.labs.find(x => x.id === LAB.id);
+    return back + `</div><div class="lp-lock">${clvClover(4, 60)}<h1>다른 연구실도 보려면 로그인해 주세요</h1>
+      <p>${l ? `<b>${escHtml([l.univ, l.name || l.dept].join(' '))}</b>의 정보가 기다리고 있어요.<br>` : ''}로그인 없이는 연구실 한 곳만 볼 수 있어요. 가입은 무료예요.</p>
+      <div class="lp-cta"><button onclick="openAuth('login')">로그인</button><button class="sub" onclick="openAuth('signup')">무료로 가입하기</button></div>
+      <button class="clv-report" onclick="clvOpenLab(${labFreeId()})">처음 본 연구실 다시 보기</button></div>`;
+  }
   if(LAB.state !== 'ok') return back + '</div><div class="lp-wait">' + ({ load: '연구실 정보를 불러오는 중이에요…', err: '연구실 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' }[LAB.state] || '<b>찾는 연구실이 없어요.</b><br>삭제됐거나 아직 공개되지 않은 연구실이에요.') + '</div>';
   const d = LAB.d, r = LAB.r, admin = d.source === 'admin', name = d.name || d.dept;
   const total = d.total != null ? Number(d.total) : null, home = clvSafeUrl(d.homepage);
