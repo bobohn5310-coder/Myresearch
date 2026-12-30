@@ -28,10 +28,10 @@ TODAY = dt.datetime.now(KST).date()
 
 NAV = [
     ("home", "", "홈"),
-    ("conferences", "conferences.html", "학회 일정표"),
+    ("conferences", "conferences", "학회 일정표"),
     ("guide", "guide/", "연구 가이드"),
-    ("about", "about.html", "소개"),
-    ("contact", "contact.html", "문의"),
+    ("about", "about", "소개"),
+    ("contact", "contact", "문의"),
 ]
 FIELD_LABEL = {"cs": "AI·컴퓨터", "eng": "공학·반도체·재료", "bio": "생명·의학", "energy": "에너지·이차전지", "quantum": "양자·통신"}
 FIELD_ORDER = ["cs", "eng", "bio", "energy", "quantum"]
@@ -57,11 +57,18 @@ def read_source(path):
     return meta
 
 
+def public_path(out_path):
+    """사이트에서 실제로 열리는 주소. Cloudflare 가 .html 을 뺀 주소로 넘기므로 대표 주소·사이트맵도 똑같이 맞춘다."""
+    if out_path.endswith("index.html"):
+        return out_path[:-len("index.html")]
+    return out_path[:-len(".html")] if out_path.endswith(".html") else out_path
+
+
 def page(out_path, *, title, description, body, nav, updated=None, crumb=None, article=False):
     """공통 머리·메뉴·바닥을 씌워 out_path(사이트 루트 기준)에 쓴다."""
     depth = out_path.count("/")
     up = "../" * depth
-    url = SITE + "/" + (out_path[:-10] if out_path.endswith("index.html") else out_path)
+    url = SITE + "/" + public_path(out_path)
     nav_html = "".join(
         f'<a href="{up}{href}"{" class=\"on\"" if key == nav else ""}>{label}</a>' for key, href, label in NAV if key != "home"
     )
@@ -105,7 +112,7 @@ def page(out_path, *, title, description, body, nav, updated=None, crumb=None, a
 {crumb_html}<h1>{esc(title)}</h1>
 {meta_line}{body}
 </div></main>
-<footer><a href="{up or './'}">홈</a> · <a href="{up}conferences.html">학회 일정표</a> · <a href="{up}guide/">연구 가이드</a> · <a href="{up}about.html">소개</a> · <a href="{up}contact.html">문의</a> · <a href="{up}terms.html">이용약관</a> · <a href="{up}privacy.html">개인정보처리방침</a><br>© {TODAY.year} My Research Calendar</footer>
+<footer><a href="{up or './'}">홈</a> · <a href="{up}conferences">학회 일정표</a> · <a href="{up}guide/">연구 가이드</a> · <a href="{up}about">소개</a> · <a href="{up}contact">문의</a> · <a href="{up}terms">이용약관</a> · <a href="{up}privacy">개인정보처리방침</a><br>© {TODAY.year} My Research Calendar</footer>
 </body>
 </html>
 """
@@ -142,17 +149,17 @@ def build_guides():
     for g in guides:
         others = [o for o in guides if o is not g][:4]
         related = '<div class="related"><h2>함께 읽으면 좋은 글</h2><div class="cards">' + "".join(
-            f'<a href="{o["slug"]}.html"><div class="t">{esc(o["title"])}</div><div class="d">{esc(o["description"])}</div></a>' for o in others
-        ) + '</div><p><a class="cta" href="../conferences.html">다가오는 학회 마감 보기 →</a></p></div>'
+            f'<a href="{o["slug"]}"><div class="t">{esc(o["title"])}</div><div class="d">{esc(o["description"])}</div></a>' for o in others
+        ) + '</div><p><a class="cta" href="../conferences">다가오는 학회 마감 보기 →</a></p></div>'
         out.append((page(f"guide/{g['slug']}.html", title=g["title"], description=g["description"], body=g["body"] + related,
                          nav="guide", updated=g.get("updated"), crumb=[("홈", ""), ("연구 가이드", "guide/"), (g["title"], None)],
                          article=True), g.get("updated")))
     cards = '<div class="cards">' + "".join(
-        f'<a href="{g["slug"]}.html"><div class="t">{esc(g["title"])}</div><div class="d">{esc(g["description"])}</div></a>' for g in guides
+        f'<a href="{g["slug"]}"><div class="t">{esc(g["title"])}</div><div class="d">{esc(g["description"])}</div></a>' for g in guides
     ) + "</div>"
     body = ('<div class="lead">학회 마감을 놓치지 않는 법부터 첫 해외 학회 준비, 연구실 고르기까지. '
             '대학원 생활에서 자주 묻는 질문을 마이리서치캘린더가 정리했어요. 글은 계속 늘려 갈게요.</div>' + cards +
-            '<p class="muted">다뤘으면 하는 주제가 있으면 <a href="../contact.html">문의</a>로 알려 주세요.</p>')
+            '<p class="muted">다뤘으면 하는 주제가 있으면 <a href="../contact">문의</a>로 알려 주세요.</p>')
     newest = max((g.get("updated", "") for g in guides), default=None)
     out.append((page("guide/index.html", title="대학원생 연구 가이드", nav="guide", updated=newest, body=body,
                      description="학회 초록 마감 시간 계산, 학회 등급 읽는 법, 첫 해외 학회 준비, 연구실 고르는 법 등 대학원생을 위한 실전 가이드 모음."),
@@ -220,12 +227,12 @@ def build_conferences():
         f'매일 새벽 자동으로 갱신되며, 지금 목록은 <b>{TODAY.year}년 {TODAY.month}월 {TODAY.day}일</b> 기준 다가오는 학회 {len(confs)}개예요.</div>',
         '<div class="tip"><p><b>마감 날짜 읽는 법</b> — 해외 학회 마감은 대부분 현지 시간이나 AoE(지구 마지막 시간대) 기준이라, '
         '한국 시간으로는 하루 늦게 끝나는 경우가 많아요. 자세한 계산법은 '
-        '<a href="guide/conference-deadline-timezone.html">학회 마감 시간, 한국 시간으로 언제일까?</a>에 정리했어요.</p>'
+        '<a href="guide/conference-deadline-timezone">학회 마감 시간, 한국 시간으로 언제일까?</a>에 정리했어요.</p>'
         '<p>마감과 일정은 학회 사정으로 바뀔 수 있으니, 제출 전에는 꼭 학회 공식 사이트(학회 이름 링크)에서 확인하세요.</p></div>',
         '<p>필요한 분야로 바로 가기: ' + " · ".join(f'<a href="#f-{f}">{FIELD_LABEL[f]} ({len(by_field[f])})</a>' for f in FIELD_ORDER) + "</p>",
         f'<h2 id="soon">✍️ 120일 안에 마감되는 학회 ({len(soon)})</h2>',
         "<p>초록 마감과 논문 투고 마감 중 더 빠른 날짜 순서예요. 학회 이름 옆 CCF·CORE 표시는 컴퓨터 분야 학회 등급이에요"
-        ' (<a href="guide/conference-rankings.html">등급 읽는 법</a>).</p>',
+        ' (<a href="guide/conference-rankings">등급 읽는 법</a>).</p>',
         '<div class="tbl"><table><tr><th>다음 마감</th><th>학회</th><th>분야</th><th>개최</th></tr>' + soon_rows + "</table></div>",
     ]
     for f in FIELD_ORDER:
@@ -240,7 +247,7 @@ def build_conferences():
         '<h2>이 일정표는 어떻게 만들어지나요?</h2>'
         '<p>컴퓨터·AI 분야는 연구자들이 함께 관리하는 공개 마감 목록(ccf-deadlines), 그 밖의 분야는 WikiCFP 등 공개 학술행사 공지에서 매일 모으고, '
         '국내 학회와 빠진 학회는 운영자가 직접 확인해 넣어요. 끝난 학회는 자동으로 빠져요. '
-        '빠진 학회나 틀린 날짜를 발견하면 <a href="contact.html">문의</a>나 홈의 “빠진 학회 알려 주기”로 알려 주세요.</p>'
+        '빠진 학회나 틀린 날짜를 발견하면 <a href="contact">문의</a>나 홈의 “빠진 학회 알려 주기”로 알려 주세요.</p>'
         '<p><a class="cta" href="./">내 분야 학회만 모아 보고 D-day 알림 받기 →</a></p>')
     return [(page("conferences.html", title=f"{TODAY.year}~{TODAY.year + 1} 학회 일정·초록 마감 총정리", nav="conferences",
                   updated=TODAY.isoformat(), body="\n".join(parts),
@@ -250,8 +257,8 @@ def build_conferences():
 
 def write_sitemap(pages):
     urls = [("", TODAY.isoformat(), "daily")] + [
-        (p[:-10] if p.endswith("index.html") else p, lm, "daily" if p == "conferences.html" else "monthly") for p, lm in pages
-    ] + [("terms.html", None, "yearly"), ("privacy.html", None, "yearly")]
+        (public_path(p), lm, "daily" if p == "conferences.html" else "monthly") for p, lm in pages
+    ] + [("terms", None, "yearly"), ("privacy", None, "yearly")]
     body = "".join(
         f"  <url><loc>{SITE}/{u}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}<changefreq>{cf}</changefreq></url>\n" for u, lm, cf in urls)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
