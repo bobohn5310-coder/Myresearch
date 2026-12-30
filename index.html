@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://ryikaxrcgfrgaczmmgnh.supabase.co">
 <link rel="preload" as="script" href="/vendor/supabase-js-2.117.3.js">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f8fafc;
@@ -2617,6 +2617,103 @@ body:not(.cm-closed) #home-lights { display:none; }
   .ltb-actions { flex-direction:column; }
   .ltb-go, .ltb-map { width:100%; }
 }
+
+/* ══════════════════════════
+   홈 디자인: 캐릭터 톤 (로고의 초록·남색·노랑, 둥근 제목 글씨)
+   색·글꼴·카드 모양만 바꾼다. 이 묶음을 지우면 예전 디자인으로 돌아간다.
+══════════════════════════ */
+#page-home{--ink:#1f2d4d;--g:#24804e;--gd:#1f7a4a}
+body:has(#page-home.active) .navbar{background:#fff!important;border-bottom:2px solid #1f2d4d!important;box-shadow:none!important}
+body:has(#page-home.active) .nav-link.active{background:#dff3e6!important;color:#1f7a4a!important;border-radius:999px}
+body:has(#page-home.active) .btn-cta{background:#24804e!important;box-shadow:none!important;border-radius:999px!important}
+body:has(#page-home.active) .btn-login{border-radius:999px!important}
+.hero-wrapper.hero-dark{background:#dff3e6!important;border-bottom:2px solid var(--ink)!important}
+.hero-dark::after,.hero-dark .hero-visual::before{display:none!important}
+.hero-map .hm-land{fill:#c4e6d0!important;stroke:#dff3e6!important}
+.hero-map .hm-dot{fill:#ffc93c!important;stroke:#1f2d4d;stroke-width:.8}
+.hero-map .hm-ring{stroke:#8fcfa8!important}
+.hero-map .hm-dot.kr{fill:#ef6f6c!important;stroke:#1f2d4d!important}
+#page-home .hero-title,#page-home .section-title,#page-home .hcl-h,#page-home .ltb-kicker,#page-home .lt-band h2,#page-home .hp-h{font-family:'Jua','Noto Sans KR',sans-serif!important;font-weight:400!important;letter-spacing:-.5px!important}
+#page-home .hero-title{color:var(--ink)!important;line-height:1.16!important;font-size:68px}
+.hero-dark .hero-title .accent{color:#1f7a4a!important;-webkit-text-fill-color:#1f7a4a!important;box-shadow:inset 0 -.28em 0 #ffdf7e}
+.hero-dark .hero-eyebrow{background:#fff!important;border:2px solid var(--ink)!important;color:var(--ink)!important;letter-spacing:0}
+.hero-dark .hero-desc{color:#35466b!important}
+#page-home .btn-hero-primary{background:#24804e!important;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)!important;border-radius:16px}
+#page-home .btn-hero-secondary{background:#fff!important;border:2px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink);border-radius:16px;color:var(--ink)!important}
+.hero-dark .hero-stats{background:#fff!important;border:2px solid var(--ink)!important;border-radius:20px}
+.hero-dark .hero-stat-item{border-color:#dbe3ea!important}
+.hero-dark .hero-stat-value{background:none!important;-webkit-text-fill-color:#1f7a4a;color:#1f7a4a!important;font-family:'Jua'!important;font-size:30px}
+.hero-dark .hero-stat-label{color:#5a6785!important}
+.hero-dark .hero-card{background:#fff!important;border:2px solid var(--ink)!important;border-radius:26px!important;box-shadow:0 6px 0 var(--ink)!important;backdrop-filter:none!important}
+#page-home .hcd{background:#1f2d4d!important;box-shadow:none;border-radius:18px}
+#page-home .hcd-unit{background:#33456f;border-radius:12px}
+#page-home .hcd-unit b{color:#ffdf7e;font-family:'Jua';font-weight:400;font-size:30px}
+#page-home .hcd-unit span,#page-home .hcd-meta{color:#d5def2}
+#page-home .mini-info-item{background:#f2faf5;border-color:#d6ecde;border-radius:12px}
+.hero-dark .mini-badge{background:#fff!important;color:#1f7a4a!important;border-color:#b9dfc7!important}
+#page-home .hero-clv-peek,#page-home .hero-fc{border:2px solid var(--ink)!important;border-radius:20px;box-shadow:none}
+#page-home .hero-fc{background:#fff3cd!important}
+#page-home .hfc-go{background:#1f2d4d!important;box-shadow:none!important}
+#page-home .cfp-ticker{border:0;border-bottom:2px solid var(--ink);background:#ffdf7e}
+#page-home .cfp-ticker::before{background:linear-gradient(90deg,#ffdf7e,transparent)}
+#page-home .cfp-ticker::after{background:linear-gradient(-90deg,#ffdf7e,transparent)}
+#page-home .cfp-item{background:#fff;border-color:#fff}
+#page-home .cfp-item b{color:#b45309}
+#page-home .cfp-item b.hot{color:#c81e1e}
+#page-home .cfp-label{color:#1f2d4d}
+#page-home .lt-band{background:#fffdf6;padding-top:48px;padding-bottom:48px}
+#page-home .lt-band-card{background:#1f2d4d!important;border-radius:32px;box-shadow:none!important}
+#page-home .lt-band-card::before{opacity:.35}
+#page-home .ltb-go{background:#ffc93c!important;box-shadow:none!important;border-radius:16px;color:#1f2d4d!important}
+#page-home .ltb-map{border-radius:16px}
+#page-home .lt-band h2 em{color:#ffdf7e}
+#page-home .hc-section{background:#fffdf6;border:0}
+#page-home .section-title{font-size:30px;color:var(--ink)}
+#page-home .section-sub{color:#5a6785}
+#page-home .see-all{color:#1f7a4a}
+#page-home .hc-tile{border-radius:20px;border:2px solid #e7e3d4;background:#fff}
+#page-home .hc-tile.on{border-color:var(--ink);background:#dff3e6;box-shadow:none}
+#page-home .hc-tile-ico{font-size:28px}
+#page-home .cf-card{border-radius:22px;border:2px solid #e7e3d4;background:#fff}
+#page-home .cf-date{border-radius:16px}
+#page-home .cf-date-d{font-family:'Jua';font-weight:400;font-size:32px}
+#page-home .cf-title{color:var(--ink)}
+#page-home .hc-more button{background:#1f2d4d;border-radius:999px}
+#page-home .hcl-section{background:#dff3e6;border:0}
+#page-home .hcl-h{font-size:44px;color:var(--ink);line-height:1.25}
+#page-home .hcl-items li{border:0;border-radius:18px;background:#fff}
+#page-home .hcl-btn{background:#24804e;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:16px}
+#page-home .hcl-board{border:2px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink)}
+#page-home .hn-section{background:#fffdf6}
+#page-home .hn-card{border:2px solid #e7e3d4;border-radius:22px}
+#page-home .hn-card.big{background:#24804e!important;border:0}
+#page-home .hn-card.big::after{opacity:.35}
+#page-home .hn-card.big .hn-title{font-size:23px}
+#page-home .hp-section{background:#fff3cd;border:0}
+#page-home .hp-h{font-size:32px;color:var(--ink)}
+#page-home .hp-head{border-color:var(--ink)}
+#page-home .hp-cover{border-radius:10px}
+#page-home .hp-t{font-family:'Noto Sans KR',sans-serif;font-weight:600;font-size:14.5px;color:var(--ink)}
+#page-home .hp-item,#page-home .hp-toc-label{border-color:#ead9a0}
+#page-home :is(.hp-m,.hp-note,.hp-kicker,.hp-toc-label span,.hp-updated,.hp-n,.hp-cover-cap,.hp-s){color:#665a35}
+#page-home .footer{background:#1f2d4d}
+#page-home :is(.footer-brand-desc,.footer-copy,.footer-badge){color:#a9b5d0}
+#page-home .footer-col-title{color:#ffdf7e}
+#page-home .footer-link{color:#d5def2}
+@media(max-width:768px){#page-home .hero-title{font-size:40px!important}
+#page-home .section-title{font-size:23px}
+#page-home .hcl-h{font-size:32px}
+#page-home .hero-stat-value{font-size:23px}
+#page-home .hp-h{font-size:25px}
+#page-home .hcd-unit b{font-size:25px}
+#page-home .cf-date-d{font-size:27px}}
+#page-home #lt-home-map path{fill:#35486f!important;stroke:#4d6291!important}
+#page-home #lt-home-map circle[fill="#2b3650"]{fill:#7587b3;stroke:none}
+#page-home :is(.btn-hero-primary,.btn-hero-secondary,.hcl-btn):hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)!important}
+#page-home .hcl-btn:hover{background:#1f7a4a}
+#page-home :is(.hero-clv-peek,.hero-fc):hover{border-color:var(--ink)!important;box-shadow:0 3px 0 var(--ink)}
+#page-home :is(.cf-card,.hn-card,.hc-tile):hover{border-color:var(--ink);box-shadow:none}
+#page-home .hn-card.big:hover{box-shadow:0 5px 0 var(--ink)}
 </style>
 <!-- 구글 애드센스 (광고) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8855158825430155" crossorigin="anonymous"></script>
