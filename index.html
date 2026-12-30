@@ -2094,22 +2094,59 @@ a { text-decoration: none; color: inherit; }
 .clv-click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .clv-click:hover{border-color:#86efac;box-shadow:0 6px 18px rgba(22,163,74,.08)}
 .clv-src{display:inline-block;font-size:10.5px;font-weight:500;color:var(--text-light);border:1px solid var(--border);border-radius:999px;padding:2px 7px;background:#fff;vertical-align:middle}
-.clv-lab-box{max-width:640px;padding:26px}
-.clv-lab-name{font-size:22px!important;margin:4px 0 4px!important;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.clv-lab-meta{display:grid;grid-template-columns:76px 1fr;gap:8px 12px;font-size:13.5px;margin:16px 0 4px;padding:14px 16px;background:var(--bg);border-radius:12px;color:var(--text)}
-.clv-lab-meta b{color:var(--text-muted);font-weight:500}
-.clv-lab-meta a{color:#15803d;text-decoration:underline;word-break:break-all}
-.clv-lab-h{font-weight:700;font-size:14px;color:var(--text);margin:20px 0 8px}
-.clv-papers{padding-left:18px;margin:0;font-size:13.5px;line-height:1.5;color:var(--text)}
-.clv-papers li{margin-bottom:8px}
-.clv-papers small{display:block;color:var(--text-muted);font-size:12px}
-.clv-papers a{color:#15803d}
 .clv-lab-grow{display:flex;gap:14px;align-items:center;background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 10px,#f1f5f9 10px,#f1f5f9 20px);border-radius:12px;padding:16px;font-size:12.5px;color:var(--text-muted)}
 .clv-lab-grow b{display:block;color:var(--text-sub);font-size:14px}
-.clv-lab-ft{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-light);margin-top:14px}
 .clv-picked{border:1.5px solid #16a34a;background:#f0fdf4;border-radius:12px;padding:10px 14px;font-size:12px;color:#15803d;line-height:1.6;margin-top:6px}
 .clv-picked b{display:block;font-size:15px;color:var(--text)}
 .clv-picked small{color:var(--text-muted);font-size:12px}
+/* ── 🔬 연구실 페이지 (#lab-번호) ── */
+.lp{max-width:1080px;margin:0 auto;padding:22px 20px 80px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.lp-bc{font-size:12.5px;color:var(--text-muted);margin-bottom:14px}
+.lp-bc button{background:none;border:0;padding:0;font:inherit;color:#15803d;font-weight:600;cursor:pointer}
+.lp-hero{background:linear-gradient(135deg,#dcfce7,#f0fdf4 60%,#fff);border:1px solid #bbf7d0;border-radius:22px;padding:36px;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center}
+.lp-hero h1{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.3;margin:6px 0 8px}
+.lp-hero .u{font-size:14.5px;color:var(--text-sub)}
+.lp-tags{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 20px}
+.lp-tags span,.lp-tg span{background:#fff;border:1px solid #bbf7d0;color:#166534;font-weight:600;font-size:13px;border-radius:999px;padding:5px 13px}
+.lp-tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.lp-tg span{font-size:11.5px;padding:2px 9px;background:#f0fdf4}
+.lp-cta{display:flex;gap:8px;flex-wrap:wrap}
+.lp-cta button{border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;font-family:inherit;border:1.5px solid #16a34a;background:#16a34a;color:#fff;cursor:pointer}
+.lp-cta button.sub{background:#fff;color:#15803d;border-color:#bbf7d0}.lp-cta button.sub.on{background:#dcfce7;border-color:#16a34a}
+.lp-cta .st{align-self:center;font-size:13.5px;font-weight:600;color:#15803d}
+.lp-clv{background:#fff;border:1px solid #bbf7d0;border-radius:18px;padding:20px;text-align:center}
+.lp-clv b{display:block;font-size:15.5px;margin:10px 0 4px}.lp-clv b.n{font-family:'Montserrat',sans-serif;font-size:26px;color:#15803d;margin:4px 0 0}
+.lp-clv span{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.lp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:22px 0 0;overflow-x:auto;scrollbar-width:none}.lp-tabs::-webkit-scrollbar{display:none}
+.lp-tabs button{background:none;border:0;border-bottom:2.5px solid transparent;padding:12px 16px;font-size:14.5px;font-weight:600;font-family:inherit;color:var(--text-muted);white-space:nowrap;cursor:pointer}
+.lp-tabs button:hover,.lp-tabs button.on{color:#15803d}.lp-tabs button.on{border-color:#16a34a}
+.lp-s{padding-top:30px;scroll-margin-top:60px}
+.lp-s h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:0 0 4px}
+.lp-s .sub{font-size:13px;color:var(--text-muted);margin:0 0 14px;line-height:1.6}
+.lp-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;min-width:0}
+.lp-in{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:12px}.lp-in p{font-size:14.5px;line-height:1.8;margin:0}
+.lp-kv{display:grid;grid-template-columns:70px 1fr;gap:9px 10px;font-size:13.5px;align-content:start}.lp-kv b{color:var(--text-muted);font-weight:500}
+.lp a{color:#15803d;font-weight:600}
+.lp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lp-3 h3{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.45}.lp-3 .n{font-size:12.5px;color:#15803d;font-weight:600}
+.lp-3 p{font-size:13px;line-height:1.6;color:var(--text-sub);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--border)}.lp-3 p small{display:block;color:var(--text-muted);font-size:11.5px}
+.lp-2{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.lp-ct{font-weight:700;font-size:14px;margin-bottom:10px}
+.lt-r{display:grid;grid-template-columns:150px 1fr 40px 104px;gap:10px;align-items:center;font-size:13px;padding:7px 0}
+.lt-r.nc{grid-template-columns:150px 1fr 48px}
+.lt-b{height:9px;border-radius:9px;background:#f1f5f9;overflow:hidden}.lt-b i{display:block;height:100%;border-radius:9px;background:#22c55e}
+.lt-r b{text-align:right}.lt-c{font-size:11.5px;font-weight:600;color:var(--text-muted);white-space:nowrap}.lt-c.up{color:#15803d}
+.lt-n{font-size:11.5px;color:var(--text-muted);line-height:1.6;margin-top:8px}
+.lp-bars{display:flex;align-items:flex-end;gap:14px;height:150px;border-bottom:1px solid var(--border);padding:0 6px}
+.lp-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px;font-weight:700;gap:5px}
+.lp-bars i{display:block;width:24px;background:#22c55e;border-radius:4px 4px 0 0}
+.lp-x{display:flex;gap:14px;padding:6px 6px 0;font-size:12px;color:var(--text-muted)}.lp-x span{flex:1;text-align:center}
+.lp-l{display:flex;flex-direction:column;gap:10px}.lp-l .lp-card{padding:16px 20px}
+.lp-l .t{font-weight:700;font-size:15px;line-height:1.5}.lp-l .m{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.6}
+.lp-seg{display:flex;gap:6px;margin-bottom:12px}
+.lp-wait{background:#fff;border:1px dashed var(--border);border-radius:16px;padding:26px 20px;text-align:center;font-size:13.5px;color:var(--text-muted);line-height:1.7}.lp-wait b{color:var(--text)}
+.lp-ft{margin-top:30px;font-size:12.5px;color:var(--text-muted);line-height:1.7;border:1px dashed var(--border);border-radius:12px;padding:13px 16px;background:#fff}
+.lp-ft .clv-report{font-size:12.5px}
+.clv-pk-r{border-top:1px dashed #bbf7d0;margin-top:9px;padding-top:9px}.clv-pk-r .lp-tg{margin-top:5px}.clv-pk-r .lp-tg span{background:#fff}
+@media(max-width:760px){.lp{padding:14px 16px 60px}.lp-hero{grid-template-columns:1fr;padding:24px 20px;gap:20px}.lp-hero h1{font-size:25px}.lp-in,.lp-3,.lp-2{grid-template-columns:minmax(0,1fr)}.lp-tabs{margin-right:-16px}.lp-tabs button{padding:11px 12px;font-size:14px}.lp-cta button{flex:1;padding:12px 8px;white-space:nowrap}.lt-r{grid-template-columns:104px 1fr 34px 96px;gap:6px;font-size:12.5px}.lt-r.nc{grid-template-columns:120px 1fr 44px}}
 /* 작은 카드 목록 (연구실이 많아져도 한눈에 보이게) */
 .clv-chips{display:flex;gap:8px;align-items:center}
 .clv-chip span{opacity:.75;font-weight:700}
@@ -3263,22 +3300,18 @@ body:not(.cm-closed) #home-lights { display:none; }
         <button class="clv-chip on" data-f="all" onclick="clvFilter(this)">전체 <span data-n="all"></span></button>
         <button class="clv-chip" data-f="open" onclick="clvFilter(this)">🍀 클로버 공개 <span data-n="open"></span></button>
         <button class="clv-chip" data-f="grow" onclick="clvFilter(this)">🌱 자라는 중 <span data-n="grow"></span></button>
+        <button class="clv-chip" data-f="saved" onclick="clvFilter(this)">🔖 저장 <span data-n="saved"></span></button>
       </div>
       <button class="clv-btn" onclick="clvOpenVote()">🍀 클로버 남기기</button>
     </div>
     <div class="clv-schools" id="clv-schools" aria-label="학교 고르기"></div>
     <div class="clv-list" id="clv-grid"></div>
-    <div class="clv-note">🐞 클로버 지수는 연구실 구성원들이 남긴 <b>주관적인 의견을 모은 참고 정보</b>이며, My Research Calendar의 의견이 아니에요. 응답이 n명 이상 모인 연구실만 공개되고, 문제가 있는 내용은 연구실 정보 창의 '신고·삭제 요청'으로 알려 주시면 바로 가린 뒤 검토해요.</div>
+    <div class="clv-note">🐞 클로버 지수는 연구실 구성원들이 남긴 <b>주관적인 의견을 모은 참고 정보</b>이며, My Research Calendar의 의견이 아니에요. 응답이 n명 이상 모인 연구실만 공개되고, 문제가 있는 내용은 연구실 페이지의 '신고·삭제 요청'으로 알려 주시면 바로 가린 뒤 검토해요.</div>
   </div>
 </div>
 
-<!-- 🔬 연구실 정보 창 -->
-<div class="clv-modal" id="clv-lab-modal" onclick="if(event.target===this)clvClose('clv-lab-modal')">
-  <div class="clv-box clv-lab-box">
-    <button class="clv-x" onclick="clvClose('clv-lab-modal')">×</button>
-    <div id="clv-lab-body"></div>
-  </div>
-</div>
+<!-- 🔬 연구실 페이지 (주소: #lab-연구실번호) -->
+<div class="page" id="page-lab"><div class="lp" id="lab-body"></div></div>
 
 <!-- 🍀 클로버 남기기 창 -->
 <div class="clv-modal" id="clv-vote-modal" onclick="if(event.target===this)clvClose('clv-vote-modal')">
@@ -3600,7 +3633,7 @@ const _mailChangeHash = decodeURIComponent((location.hash || '').replace(/\+/g, 
 
 function setNavByName(name){
   document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
-  const map={'home':0,'community':1,'lights':1,'info':2,'news':4,'clover':5};
+  const map={'home':0,'community':1,'lights':1,'info':2,'news':4,'clover':5,'lab':5};
   const links=document.querySelectorAll('.nav-link');
   if(map[name]!==undefined && links[map[name]]) links[map[name]].classList.add('active');
 }
@@ -3610,9 +3643,9 @@ function showPage(name, fromHistory){
   if(name === 'community' && COMMUNITY_CLOSED) name = 'lights';
   const pg = document.getElementById('page-'+name);
   if(!pg) return;
-  const changed = name !== _navCur;
+  const changed = name !== _navCur || (name === 'lab' && navUrl('lab', LAB.id) !== location.hash);
   // 뒤로가기로 돌아올 때를 위해 지금 보던 위치를 기록해 두고, 새 화면을 브라우저 기록에 남긴다
-  if(!fromHistory && changed) navPush({ page: name, news: name==='news-detail' ? _newsIdx : null, from: _navCur });
+  if(!fromHistory && changed) navPush({ page: name, news: name==='news-detail' ? _newsIdx : null, lab: name==='lab' ? LAB.id : null, from: _navCur });
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   pg.classList.add('active');
   _navCur = name;
@@ -6139,9 +6172,11 @@ async function clvLoad(force){
     admin: x.source === 'admin', homepage: x.homepage || null, papers: x.papers || 0 }));
   CLV.sum = {};
   rows.forEach(x => CLV.sum[x.id] = { cnt:x.cnt||0, pay:x.pay, guide:x.guide, mood:x.mood, balance:x.balance, total:x.total });
-  CLV.comments = {};
   const cm = await sbClient.rpc('clover_comments_public');
-  if(!cm.error) (cm.data || []).forEach(c => (CLV.comments[c.lab_id] = CLV.comments[c.lab_id] || []).push(c));
+  // 두 화면이 동시에 불러와도 한줄평이 두 번 쌓이지 않게 다 받은 뒤 한 번에 바꾼다
+  const cms = {};
+  if(!cm.error) (cm.data || []).forEach(c => (cms[c.lab_id] = cms[c.lab_id] || []).push(c));
+  CLV.comments = cms;
   CLV.mine = new Map(); CLV.myLab = null;
   if(currentUser){
     // status 칸(관리자 승인)이 아직 없는 예전 설정이면 lab_id 만 받아 온다
@@ -6165,6 +6200,7 @@ function clvFilter(el){
 
 function clvRender(){
   renderHomeClover();
+  if(_navCur === 'lab') labRender();
   const lg = document.getElementById('clv-legend');
   if(lg && !lg.innerHTML) lg.innerHTML = [1,2,3,4].map(n => `<div>${clvClover(n,22)}${['한잎','두잎','세잎','네잎 🍀'][n-1]}</div>`).join('');
   const grid = document.getElementById('clv-grid');
@@ -6176,7 +6212,8 @@ function clvRender(){
   const q = (document.getElementById('clv-search')?.value || '').trim().toLowerCase();
   const isOpen = l => CLV.sum[l.id]?.total != null;
   const hit = l => !q || [l.univ,l.dept,l.name,l.topic].filter(Boolean).join(' ').toLowerCase().includes(q);
-  const passF = l => CLV.filter === 'all' || (CLV.filter === 'open') === isOpen(l);
+  const saved = labSaved();
+  const passF = l => CLV.filter === 'all' || (CLV.filter === 'saved' ? saved.includes(l.id) : (CLV.filter === 'open') === isOpen(l));
   const myUnivs = CLV.myUnivs || CLV.myLab?.my_univs || [];
   // 학교 칩: 검색·공개 상태에 맞는 연구실 수 (내 학교 → 연구실 많은 학교 순)
   const sc = {}; CLV.labs.forEach(l => { if(hit(l) && passF(l)) sc[l.univ] = (sc[l.univ] || 0) + 1; });
@@ -6194,11 +6231,13 @@ function clvRender(){
       + (all ? '' : `<button class="clv-sc more" onclick="CLV.allSchools=true;clvRender()">+ 학교 ${univs.length - SHOW}곳 더</button>`);
   }
   const base = CLV.labs.filter(l => (!univ || l.univ === univ) && hit(l));
-  const counts = { all: base.length, open: base.filter(isOpen).length, grow: base.filter(l => !isOpen(l)).length };
+  const counts = { all: base.length, open: base.filter(isOpen).length, grow: base.filter(l => !isOpen(l)).length, saved: base.filter(l => saved.includes(l.id)).length };
   document.querySelectorAll('.clv-chip span[data-n]').forEach(x => x.textContent = counts[x.dataset.n]);
   const list = base.filter(passF);
   if(!list.length){
-    grid.innerHTML = CLV.filter === 'open' && !q && !univ
+    grid.innerHTML = CLV.filter === 'saved' && !q && !univ
+      ? '<div class="clv-empty">아직 저장한 연구실이 없어요.<br>연구실 페이지에서 🔖 연구실 저장을 누르면 여기에 모여요.</div>'
+      : CLV.filter === 'open' && !q && !univ
       ? `<div class="clv-empty-open">${clvClover(2, 34)}<div><b>아직 ${CLV_MIN_LABEL}이 모인 연구실이 없어요.</b><br>내 연구실의 첫 클로버를 남기면 공개가 빨라져요.</div></div>`
       : `<div class="clv-empty">${CLV.labs.length ? '찾는 연구실이 아직 없어요.' : '아직 등록된 연구실이 없어요.'}<br>내 연구실의 첫 클로버를 남겨 주세요 🍀<br><br><button class="clv-btn" onclick="clvOpenVote()">🍀 클로버 남기기</button></div>`;
     return;
@@ -6390,9 +6429,15 @@ function clvRenderLabPick(){
     return;
   }
   if(CLV.pickId){
-    el.innerHTML = `<div class="clv-picked">🔬 고른 연구실<b>${escHtml(l.name||'')}</b><small>${escHtml(l.univ||'')} ${escHtml(l.dept||'')}${l.topic ? ' · ' + escHtml(l.topic) : ''}</small></div>
+    el.innerHTML = `<div class="clv-picked">🔬 고른 연구실<b>${escHtml(l.name||'')}</b><small>${escHtml(l.univ||'')} ${escHtml(l.dept||'')}${l.topic ? ' · ' + escHtml(l.topic) : ''}</small><div id="clv-pk-research"></div></div>
       <button class="clv-report" style="margin-top:6px;font-size:12px" onclick="CLV.pickId=null;CLV.lab={univ:CLV.lab.univ};clvRenderLabPick()">내 연구실이 아니에요 · 직접 적기</button>
       <div class="hn" style="margin-top:4px">공개 정보로 미리 등록된 연구실이라 교수님 성함을 다시 적지 않아도 돼요.</div>`;
+    const pid = CLV.pickId;
+    labResearch(pid).then(r => {
+      const box = document.getElementById('clv-pk-research');
+      if(!box || CLV.pickId !== pid || !r || !r.topics.length) return;
+      box.innerHTML = `<div class="clv-pk-r">📈 ${labSpan(r.span)} 논문에 많이 나온 주제<div class="lp-tg">${r.topics.slice(0,4).map(t => `<span>${escHtml(t.name)}</span>`).join('')}</div><a class="clv-link" style="display:inline-block;margin-top:8px" href="#lab-${pid}" target="_blank" rel="noopener">연구실 페이지에서 자세히 보기 ↗</a></div>`;
+    });
     return;
   }
   el.innerHTML = `
@@ -6473,47 +6518,112 @@ function clvCommentProblem(t){
   if(/(\d{2,3}[-\s]?\d{3,4}[-\s]?\d{4}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/)/.test(t)) return '한줄평에는 연락처나 링크를 적을 수 없어요.';
   return '';
 }
-// ── 연구실 정보 화면: 카드를 누르면 열림 → 여기서 클로버 남기기 ──
+// ── 연구실 페이지(#lab-번호): 카드를 누르면 열림 → 여기서 클로버 남기기 ──
+// 연구실 정보·클로버는 clover_lab_detail, 논문 경향은 data/lab-research/번호.json (매주 자동 수집) 에서 읽는다
 function clvSafeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
-async function clvOpenLab(id){
-  const l = CLV.labs.find(x => x.id === id); if(!l) return;
-  const body = document.getElementById('clv-lab-body');
-  clvShow('clv-lab-modal');
-  body.innerHTML = clvLabHtml(l, null);
-  const r = await sbClient.rpc('clover_lab_detail', { p_lab: id });
-  if(!r.error && r.data && r.data[0] && document.getElementById('clv-lab-modal').classList.contains('open')) body.innerHTML = clvLabHtml(l, r.data[0]);
+const LAB = { id: null, d: null, r: null, state: 'load', tab: 'top' };
+const LAB_RESEARCH = {};
+function labResearch(id){
+  return LAB_RESEARCH[id] = LAB_RESEARCH[id] || fetch('data/lab-research/' + id + '.json')
+    .then(r => r.ok ? r.json() : null).then(j => j && j.id === id ? j : null).catch(() => null);
 }
-function clvLabHtml(l, d){
-  const s = CLV.sum[l.id] || {};
-  const name = d?.name || l.name, topic = d?.topic || l.topic;
-  const home = clvSafeUrl(d?.homepage || l.homepage);
-  const papers = d?.papers || [];
-  const row = (k, v) => v ? `<b>${k}</b><span>${v}</span>` : '';
-  const total = s.total != null ? Number(s.total) : null;
-  const clover = total != null
-    ? `<div class="clv-total">${clvClover(Math.round(total), 40)}<div><b>${total.toFixed(1)}</b><span style="color:var(--text-muted);font-size:13px"> / 4</span><small>클로버 지수</small></div></div>
-       ${CLV_ITEMS.map(it => `<div class="clv-row"><span>${it.label}</span>${clvClover(Math.round(Number(s[it.k])), 20)}</div>`).join('')}
-       ${clvCommentsHtml(l.id)}`
-    : `<div class="clv-lab-grow">${clvClover(2, 44)}<div><b>클로버가 자라는 중이에요</b><span>${CLV_MIN_LABEL}이 모이면 인건비·지도·분위기·워라밸 평균이 공개돼요</span></div></div>`;
-  const mine = CLV.mine.get(l.id);
-  const lockedElsewhere = CLV.myLab?.lab_id && CLV.myLab.lab_id !== l.id;
-  const cta = mine === 'pending' ? '<div class="clv-info clv-warn" style="margin-top:16px">⏳ 내 클로버를 운영자가 확인하고 있어요</div>'
-    : mine === 'approved' ? '<div class="clv-info" style="margin-top:16px">✓ 이 연구실에 내 클로버를 남겼어요</div>'
-    : lockedElsewhere ? '<div class="clv-rules">클로버는 내 연구실 한 곳에만 남길 수 있어요.</div>'
-    : `<button class="clv-btn" onclick="clvClose('clv-lab-modal');clvOpenVote(${l.id})">🍀 이 연구실에 클로버 남기기</button>`;
+// 저장한 연구실은 이 브라우저에만 남는다
+function labSaved(){ try { const a = JSON.parse(localStorage.getItem('clv_saved_labs') || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
+function labToggleSave(){
+  const a = labSaved(), i = a.indexOf(LAB.id);
+  if(i < 0) a.push(LAB.id); else a.splice(i, 1);
+  try { localStorage.setItem('clv_saved_labs', JSON.stringify(a)); } catch(e) {}
+  clvRender();
+}
+function clvOpenLab(id){ labShow(id); showPage('lab'); setNavByName('lab'); }
+async function labShow(id){
+  if(LAB.id === id && LAB.state === 'ok') return labRender();
+  Object.assign(LAB, { id, d: null, r: null, state: 'load', tab: 'top' });
+  labRender();
+  if(!CLV.loaded) clvLoad();
+  const [det, res] = await Promise.all([sbClient.rpc('clover_lab_detail', { p_lab: id }), labResearch(id)]);
+  if(LAB.id !== id) return;
+  LAB.d = (!det.error && det.data && det.data[0]) || null;
+  LAB.r = LAB.d && LAB.d.source === 'admin' ? res : null;
+  LAB.state = LAB.d ? 'ok' : det.error ? 'err' : 'none';
+  labRender();
+}
+function labGo(k){ document.getElementById('lab-s-' + k)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function labTab(t){ LAB.tab = t; labRender(); }
+function labRender(){
+  const el = document.getElementById('lab-body');
+  if(el) el.innerHTML = labHtml();
+}
+function labPaper(p){
+  const u = clvSafeUrl(p.url), dt = (p.date || '').split('-');
+  return `<div class="lp-card"><div class="t">${escHtml(p.title)}</div>
+    <div class="m">${[p.venue ? escHtml(p.venue) : '', dt.length > 1 ? `${escHtml(dt[0])}.${Number(dt[1])}` : '', p.cited ? `인용 ${Number(p.cited)}회` : ''].filter(Boolean).join(' · ')}${u ? ` · <a href="${escHtml(u)}" target="_blank" rel="noopener">논문 보기 ↗</a>` : ''}</div>
+    ${p.topics && p.topics.length ? `<div class="lp-tg">${p.topics.slice(0,4).map(t => `<span>${escHtml(t)}</span>`).join('')}</div>` : ''}</div>`;
+}
+// 비중이 5%p 이상 달라졌을 때만 늘었다·줄었다고 말한다
+function labDiff(t){ const d = t.pct - t.before; return d >= 5 ? 1 : d <= -5 ? -1 : 0; }
+function labSpan(a){ return a[0] === a[1] ? `${a[0]}년` : `${a[0]}~${String(a[1]).slice(2)}년`; }
+function labResearchHtml(r){
+  const tp = r.topics || [], cmp = !!r.span_before, span = labSpan(r.span);
+  const max = Math.max(1, ...r.years.map(y => y[1]));
+  const list = LAB.tab === 'new' ? r.latest : r.top;
   return `
-    <div class="clv-dept" style="padding-right:30px">${escHtml(l.univ)} · ${escHtml(l.dept)}</div>
-    <h2 class="clv-lab-name">${escHtml(name || l.dept)}${l.admin ? '<span class="clv-src">공개 정보로 등록</span>' : ''}</h2>
-    ${name ? (topic ? `<div class="clv-topic" style="font-size:13px">${escHtml(topic)}</div>` : '') : `<div class="clv-topic" style="font-size:13px">🔒 연구실 이름은 ${CLV_MIN_LABEL}이 모이면 공개돼요</div>`}
-    ${l.admin ? `<div class="clv-lab-meta">${row('학교', escHtml(l.univ))}${row('학과', escHtml(l.dept))}${row('지도교수', d?.prof ? escHtml(d.prof) + ' 교수' : '')}${row('연구 분야', escHtml(topic || ''))}${home ? row('홈페이지', `<a href="${escHtml(home)}" target="_blank" rel="noopener">${escHtml(home.replace(/^https?:\/\//i,'').replace(/\/$/,''))}</a>`) : ''}</div>` : ''}
-    ${l.admin ? `<div class="clv-lab-h">📄 대표 논문</div>${papers.length
-      ? `<ol class="clv-papers">${papers.map(p => `<li>${escHtml(p.title)}<small>${escHtml(p.venue || '')}${p.year ? ' · ' + p.year : ''}${clvSafeUrl(p.url) ? ` · <a href="${escHtml(p.url)}" target="_blank" rel="noopener">논문 보기 ↗</a>` : ''}</small></li>`).join('')}</ol>`
-      : `<div class="clv-topic">${d ? '아직 확인된 대표 논문이 없어요' : '불러오는 중…'}</div>`}` : ''}
-    <div class="clv-lab-h">🍀 클로버 지수</div>
-    ${clover}
-    ${cta}
-    <div class="clv-lab-ft"><span>${l.admin ? '학과·연구실 홈페이지의 공개 정보로 등록했어요' : '연구실 구성원이 남긴 클로버로 만들어졌어요'}</span>
-      <button class="clv-report" onclick="clvClose('clv-lab-modal');clvOpenReport(${l.id})">${l.admin ? '정보 수정·삭제 요청' : '신고·삭제 요청'}</button></div>`;
+    ${tp.length ? `<section class="lp-s" id="lab-s-field"><h2>대표 연구 분야</h2><p class="sub">${span} 논문 ${r.recent_count}편에서 많이 나온 주제예요</p><div class="lp-3">
+      ${tp.slice(0,3).map(t => `<div class="lp-card"><h3>${escHtml(t.name)}</h3><span class="n">논문 ${t.n}편</span>
+        <p><small>많이 인용된 논문</small>${escHtml(t.example)}</p></div>`).join('')}</div></section>` : ''}
+    <section class="lp-s" id="lab-s-trend"><h2>논문 경향</h2><p class="sub">${cmp ? `${labSpan(r.span_before)}과 ${span}을 비교했어요` : `${span} 논문 기준이에요`}</p><div class="lp-2">
+      <div class="lp-card"><div class="lp-ct">주제별 비중</div>
+        ${tp.length ? tp.map(t => { const d = cmp ? labDiff(t) : 0; return `<div class="lt-r${cmp ? '' : ' nc'}"><span>${escHtml(t.name)}</span><div class="lt-b"><i style="width:${Math.min(100, t.pct)}%"></i></div>${cmp
+          ? `<b>${t.pct}%</b><span class="lt-c${d > 0 ? ' up' : ''}">${d > 0 ? '▲ 늘었어요' : d < 0 ? '▼ 줄었어요' : '비슷해요'} (${t.before}%)</span>` : `<b>${t.n}편</b>`}</div>`; }).join('')
+          : '<div class="lt-n">아직 두 편 이상 겹치는 주제가 없어요.</div>'}
+        <div class="lt-n">${cmp ? `괄호 안은 ${labSpan(r.span_before)} 비중이에요. ` : ''}논문 제목과 키워드로 자동 분류했고, 한 논문이 여러 주제에 들어갈 수 있어요.</div></div>
+      <div class="lp-card"><div class="lp-ct">연도별 논문 수 (편)</div>
+        <div class="lp-bars">${r.years.map(y => `<div>${y[1]}<i style="height:${Math.round(y[1] / max * 118)}px"></i></div>`).join('')}</div>
+        <div class="lp-x">${r.years.map(y => `<span>${y[0]}</span>`).join('')}</div>
+        <div class="lt-n">이 학교 소속으로 교수님이 교신저자이거나 마지막 저자인 논문만 셌어요. 최근 논문은 늦게 집계될 수 있어요.</div></div></div></section>
+    <section class="lp-s" id="lab-s-paper"><h2>논문</h2><p class="sub">${LAB.tab === 'new' ? '최근에 나온 순서예요' : `${span} 논문 중 많이 인용된 순서예요`}</p>
+      <div class="lp-seg"><button class="clv-chip${LAB.tab === 'new' ? '' : ' on'}" onclick="labTab('top')">많이 인용된 논문</button><button class="clv-chip${LAB.tab === 'new' ? ' on' : ''}" onclick="labTab('new')">최신 논문</button></div>
+      <div class="lp-l">${list.map(labPaper).join('')}</div></section>
+    <section class="lp-s" id="lab-s-grant"><h2>연구 과제</h2><p class="sub">${span} 논문에 두 번 이상 적힌 국내 지원 과제예요. 과제명은 준비하고 있어요.</p>
+      ${r.grants.length ? `<div class="lp-l">${r.grants.map(g => `<div class="lp-card"><div class="t">${escHtml(g.funders.join(' · '))}</div><div class="m">과제번호 ${escHtml(g.no)} · 논문 ${g.n}편에 표기</div></div>`).join('')}</div>`
+        : '<div class="lp-wait">논문에서 확인된 국내 과제가 아직 없어요.</div>'}</section>`;
+}
+function labIntro(d, r){
+  const topic = d.topic ? `<b>${escHtml(d.topic)}</b> 분야를 연구하는 연구실이에요.` : '';
+  if(!r || !r.topics.length) return topic;
+  const up = r.span_before ? r.topics.filter(t => labDiff(t) > 0).map(t => t.name) : [];
+  return `${topic} ${labSpan(r.span)}에는 <b>${escHtml(r.topics[0].name)}</b> 논문이 가장 많았${up.length ? `고, ${labSpan(r.span_before)}보다 비중이 늘어난 주제는 <b>${up.slice(0,2).map(escHtml).join('</b>, <b>')}</b>` + '이에요.' : '어요.'}`;
+}
+function labHtml(){
+  const back = `<div class="lp-bc"><button onclick="goClover()">🍀 클로버 지수</button>`;
+  if(LAB.state !== 'ok') return back + '</div><div class="lp-wait">' + ({ load: '연구실 정보를 불러오는 중이에요…', err: '연구실 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' }[LAB.state] || '<b>찾는 연구실이 없어요.</b><br>삭제됐거나 아직 공개되지 않은 연구실이에요.') + '</div>';
+  const d = LAB.d, r = LAB.r, admin = d.source === 'admin', name = d.name || d.dept;
+  const total = d.total != null ? Number(d.total) : null, home = clvSafeUrl(d.homepage);
+  const mine = CLV.mine.get(d.id), elsewhere = CLV.myLab?.lab_id && CLV.myLab.lab_id !== d.id;
+  const cta = mine === 'pending' ? '<span class="st">⏳ 내 클로버를 확인하고 있어요</span>' : mine === 'approved' ? '<span class="st">✓ 내 클로버를 남겼어요</span>'
+    : elsewhere ? '' : `<button onclick="clvOpenVote(${d.id})">🍀 클로버 남기기</button>`;
+  const on = labSaved().includes(d.id);
+  const tabs = [['intro','소개'], ...(r ? [...(r.topics.length ? [['field','연구 분야']] : []), ['trend','논문 경향'], ['paper','논문'], ['grant','연구 과제']] : []), ['clover','클로버·한줄평']];
+  const row = (k, v) => v ? `<b>${k}</b><span>${v}</span>` : '';
+  const src = clvSafeUrl(d.source_url);
+  // 수집 자료가 없는 연구실은 미리 확인해 둔 대표 논문이라도 보여 준다
+  const old = (d.papers || []).map(p => ({ title: p.title, venue: p.venue, date: p.year ? p.year + '' : '', url: p.url }));
+  return `${back} › ${escHtml(d.univ)} › ${escHtml(d.dept)}</div>
+    <section class="lp-hero"><div><div class="u">${escHtml(d.univ)} ${escHtml(d.dept)}${d.prof ? ` · ${escHtml(d.prof)} 교수` : ''}</div><h1>${escHtml(name)}</h1>
+      ${d.name ? '' : `<div class="u">🔒 연구실 이름은 ${CLV_MIN_LABEL}이 모이면 공개돼요</div>`}
+      <div class="lp-tags">${(r && r.topics.length ? r.topics.slice(0,4).map(t => t.name) : d.topic ? [d.topic] : []).map(t => `<span>${escHtml(t)}</span>`).join('')}</div>
+      <div class="lp-cta">${cta}<button class="sub${on ? ' on' : ''}" aria-pressed="${on}" onclick="labToggleSave()">🔖 ${on ? '저장했어요' : '연구실 저장'}</button></div></div>
+      <div class="lp-clv">${clvClover(total != null ? Math.round(total) : 2, 56)}${total != null ? `<b class="n">${total.toFixed(1)}</b><span>클로버 지수 (4점 만점)</span>` : `<b>클로버가 자라는 중이에요</b><span>${CLV_MIN_LABEL}이 모이면 인건비·지도·분위기·워라밸 평균이 공개돼요</span>`}</div></section>
+    <nav class="lp-tabs" aria-label="연구실 페이지 안에서 이동">${tabs.map(([k, t], i) => `<button${i ? '' : ' class="on"'} onclick="this.parentNode.querySelector('.on')?.classList.remove('on');this.classList.add('on');labGo('${k}')">${t}</button>`).join('')}</nav>
+    <section class="lp-s" id="lab-s-intro"><h2>연구실 소개</h2><div class="lp-in"${admin ? '' : ' style="grid-template-columns:1fr"'}><div class="lp-card"><p>${labIntro(d, r) || '아직 등록된 소개가 없어요.'}</p></div>
+      ${admin ? `<div class="lp-card lp-kv">${row('지도교수', d.prof ? escHtml(d.prof) + ' 교수' : '')}${row('학과', escHtml(d.dept))}${row('홈페이지', home ? `<a href="${escHtml(home)}" target="_blank" rel="noopener">${escHtml(home.replace(/^https?:\/\//i,'').replace(/\/$/,''))}</a>` : '')}${row('등록 출처', src ? `<a href="${escHtml(src)}" target="_blank" rel="noopener">학과 페이지 ↗</a>` : '')}</div>` : ''}</div></section>
+    ${r ? labResearchHtml(r) : admin ? `<section class="lp-s" id="lab-s-paper"><h2>논문</h2><p class="sub">${old.length ? '미리 확인해 둔 대표 논문이에요' : ''}</p>${old.length ? `<div class="lp-l">${old.map(labPaper).join('')}</div>`
+      : '<div class="lp-wait"><b>논문 정보를 정리하고 있어요.</b><br>교수님의 논문이 맞는지 확인된 연구실부터 보여 드려요.</div>'}</section>` : ''}
+    <section class="lp-s" id="lab-s-clover"><h2>클로버·한줄평</h2><p class="sub">연구실을 겪어 본 사람들이 남긴 이야기예요</p>
+      ${total != null ? `<div class="lp-card">${CLV_ITEMS.map(it => `<div class="clv-row"><span>${it.label}</span>${clvClover(Math.round(Number(d[it.k])), 20)}</div>`).join('')}${clvCommentsHtml(d.id)}</div>`
+        : `<div class="clv-lab-grow">${clvClover(2, 44)}<div><b>아직 공개 전이에요</b><span>${CLV_MIN_LABEL}이 모이면 클로버 평균과 한줄평이 여기에 보여요</span></div></div>`}</section>
+    <div class="lp-ft">${admin ? `학과·연구실 홈페이지의 공개 정보로 등록했어요.${r ? ` 논문·과제번호는 <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> 공개 논문 정보에서 매주 자동으로 모아요 (${escHtml(r.updated)} 기준). 빠지거나 잘못 분류된 내용이 있을 수 있어요.` : ''}` : '연구실 구성원이 남긴 클로버로 만들어졌어요.'}
+      <button class="clv-report" onclick="clvOpenReport(${d.id})">${admin ? '정보 수정·삭제 요청' : '신고·삭제 요청'}</button></div>`;
 }
 
 function clvCommentsHtml(labId){
@@ -6565,7 +6675,8 @@ async function clvSubmitReport(){
 var _navCur = 'home', _newsIdx = null, _navSilent = false, _navClosing = false;
 try { history.scrollRestoration = 'manual'; } catch(e) {}
 
-function navUrl(page){
+function navUrl(page, lab){
+  if(page === 'lab') return lab ? '#lab-' + lab : '#clover';
   return page === 'home' || !page ? location.pathname + location.search : '#' + page;
 }
 function navPush(st){
@@ -6573,10 +6684,10 @@ function navPush(st){
     const cur = history.state || { page: _navCur };
     if(cur.ov){
       // 메뉴 같은 창에서 다른 화면으로 넘어가면 그 창 기록 자리에 새 화면을 넣는다
-      history.replaceState(st, '', navUrl(st.page));
+      history.replaceState(st, '', navUrl(st.page, st.lab));
     } else {
       history.replaceState(Object.assign({}, cur, { y: window.scrollY }), '', location.href);
-      history.pushState(st, '', navUrl(st.page));
+      history.pushState(st, '', navUrl(st.page, st.lab));
     }
   } catch(e) {}
 }
@@ -6588,7 +6699,6 @@ const NAV_OVERLAYS = [
   { isOpen: () => document.getElementById('conf-review-modal')?.style.display === 'flex', close: () => closeConfReviews() },
   { isOpen: () => document.getElementById('post-modal')?.style.display === 'flex', close: () => closePostModal() },
   { isOpen: () => document.getElementById('clv-vote-modal')?.classList.contains('open'), close: () => clvClose('clv-vote-modal') },
-  { isOpen: () => document.getElementById('clv-lab-modal')?.classList.contains('open'), close: () => clvClose('clv-lab-modal') },
   { isOpen: () => document.getElementById('clv-report-modal')?.classList.contains('open'), close: () => clvClose('clv-report-modal') },
 ];
 function navAnyOverlay(){ return NAV_OVERLAYS.some(o => o.isOpen()); }
@@ -6624,6 +6734,8 @@ function navFromHash(){
   const h = location.hash.replace('#', '');
   if(h.startsWith('post-')) return { page: 'community' };
   if(h === 'news-detail') return { page: 'news' };
+  const lab = /^lab-(\d{1,9})$/.exec(h);
+  if(lab) return { page: 'lab', lab: Number(lab[1]) };
   return { page: ['community', 'lights', 'info', 'news', 'clover'].includes(h) ? h : 'home' };
 }
 
@@ -7234,6 +7346,7 @@ function navRender(st){
     if(st.news != null && NEWS[st.news]){ _newsIdx = st.news; openNews(st.news, true); }
     else page = 'news';
   }
+  if(page === 'lab'){ if(st.lab) labShow(st.lab); else page = 'clover'; }
   showPage(page, true);
   try { setNavByName(page); } catch(e) {}
   document.querySelectorAll('.nav-drawer-link').forEach(n => n.classList.toggle('active', (n.getAttribute('onclick') || '').includes("showPage('" + page + "')")));
@@ -7247,7 +7360,7 @@ window.addEventListener('popstate', e => {
   _navClosing = true;
   NAV_OVERLAYS.forEach(o => { if(o.isOpen()) o.close(); });
   _navClosing = false;
-  if(st.ov){ try { const c = Object.assign({}, st); delete c.ov; delete c.post; history.replaceState(c, '', navUrl(c.page)); } catch(e) {} }
+  if(st.ov){ try { const c = Object.assign({}, st); delete c.ov; delete c.post; history.replaceState(c, '', navUrl(c.page, c.lab)); } catch(e) {} }
   navRender(st);
 });
 // ══ 🕯️ 불빛 지도 (supabase/school_lights.sql) ══
@@ -7652,7 +7765,7 @@ if('requestIdleCallback' in window) requestIdleCallback(() => ltHomeLoad(), { ti
 // 주소에 #info 처럼 화면 이름이 있으면 그 화면으로 시작
 (function(){
   const st = navFromHash();
-  try { history.replaceState(st, '', location.hash.startsWith('#post-') ? navUrl('community') : navUrl(st.page)); } catch(e) {}
+  try { history.replaceState(st, '', location.hash.startsWith('#post-') ? navUrl('community') : navUrl(st.page, st.lab)); } catch(e) {}
   if(st.page !== 'home') navRender(st);
 })();
 </script>

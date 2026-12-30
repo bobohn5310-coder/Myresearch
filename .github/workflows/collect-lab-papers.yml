@@ -1,0 +1,47 @@
+name: 클로버 연구실 논문 경향 자동 수집
+
+# 매주 월요일 OpenAlex(공개 논문 정보)에서 연구실별 최근 논문을 모아 data/lab-research/ 로 커밋한다.
+# 웹사이트가 이 파일을 직접 읽으므로 Supabase 나 GitHub 비밀값 설정이 필요 없다.
+
+on:
+  schedule:
+    - cron: "0 19 * * 0"   # 매주 월요일 한국시간 새벽 4시
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/collect_lab_papers.py
+      - scripts/lab_topics.py
+      - data/clover-labs/openalex-authors.json
+      - .github/workflows/collect-lab-papers.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-lab-papers
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 연구실 논문 수집
+        run: python scripts/collect_lab_papers.py
+      - name: 바뀐 내용이 있으면 커밋 (main 에서만)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lab-research
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "클로버 연구실 논문 경향 자동 갱신 ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
+            git push
+          fi
