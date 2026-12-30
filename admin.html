@@ -1529,9 +1529,18 @@ async function resolveReport(i, action) {
 let _labs = [];
 async function loadCloverAdmin() {
   const body = document.getElementById('clover-table-body');
-  const { data, error } = await sbClient.rpc('admin_clover_labs');
+  // 한 번에 받을 수 있는 줄 수(보통 1,000줄)를 넘어도 모두 받는다
+  const data = []; let error = null;
+  for(let total = null; total == null || data.length < total; ) {
+    const r = await sbClient.rpc('admin_clover_labs', {}, total == null ? { count: 'exact' } : {}).order('id').range(data.length, data.length + 999);
+    if(r.error) { error = r.error; break; }
+    if(total == null) total = r.count || 0;
+    if(!r.data?.length) break;
+    data.push(...r.data);
+  }
+  data.sort((a, b) => b.cnt - a.cnt || (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : b.id - a.id));
   if(error) { body.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="emoji">⚠️</div>${rpcErr(error)}</div></td></tr>`; return; }
-  _labs = data || [];
+  _labs = data;
   document.getElementById('cl-stats').innerHTML =
     chip('등록된 연구실', _labs.length) +
     chip('공개됨 (6명+)', _labs.filter(l => l.cnt >= 6).length) +
