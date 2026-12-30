@@ -2714,6 +2714,48 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
 #page-home :is(.hero-clv-peek,.hero-fc):hover{border-color:var(--ink)!important;box-shadow:0 3px 0 var(--ink)}
 #page-home :is(.cf-card,.hn-card,.hc-tile):hover{border-color:var(--ink);box-shadow:none}
 #page-home .hn-card.big:hover{box-shadow:0 5px 0 var(--ink)}
+
+/* ══════════════════════════
+   상단 메뉴: 어떤 창 너비에서도 한 줄로
+   실제 남는 자리를 재서(navFit) 단계별로 줄인다.
+   1 간격 줄임 → 2 배지는 점으로, 로고 아래 문구 숨김 → 3 메뉴를 ☰ 안으로
+══════════════════════════ */
+.navbar{padding-inline:max(48px,calc((100vw - 1440px)/2));gap:20px}
+.navbar .nav-logo,.navbar .nav-links,.navbar .nav-right,.navbar .nav-hamburger{flex-shrink:0}
+.navbar .nav-logo,.navbar .nav-link,.navbar .nav-right{white-space:nowrap}
+.navbar [data-nav-name]{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.navbar:is([data-fit="1"],[data-fit="2"],[data-fit="3"]){padding-inline:24px;gap:12px}
+.navbar:is([data-fit="1"],[data-fit="2"]) .nav-links{gap:0}
+.navbar:is([data-fit="1"],[data-fit="2"]) .nav-link{padding-inline:10px}
+.navbar:is([data-fit="1"],[data-fit="2"]) .nav-right{gap:8px}
+.navbar:is([data-fit="1"],[data-fit="2"]) .nav-right>button{padding-inline:14px}
+.navbar[data-fit="2"]{padding-inline:20px;gap:8px}
+.navbar[data-fit="2"] .nav-logo{gap:6px}
+.navbar[data-fit="2"] .nav-logo-icon{width:38px;height:38px}
+.navbar[data-fit="2"] .nav-logo-text{font-size:16px}
+.navbar[data-fit="2"] .nav-right{gap:6px}
+.navbar[data-fit="2"] .nav-right>button{padding-inline:12px}
+.navbar[data-fit="2"] .nav-logo-text+div{display:none}
+.navbar[data-fit="2"] .nav-link{padding-inline:7px}
+.navbar[data-fit="2"] .nav-badge{width:6px;height:6px;padding:0;margin-left:1px;font-size:0;vertical-align:super}
+.navbar[data-fit="2"] [data-nav-name]{max-width:90px}
+.navbar[data-fit="3"] .nav-links{display:none}
+.navbar[data-fit="3"] .nav-right{margin-left:auto}
+.navbar[data-fit="3"] .nav-hamburger,.navbar[data-fit="3"]~.nav-drawer{display:flex}
+@media (max-width:768px){.navbar,.navbar[data-fit]{padding-inline:20px}}
+/* 열린 ☰ 메뉴의 닫기(✕)가 상단 메뉴에 가려지지 않게 */
+.nav-drawer-overlay{z-index:205}
+.nav-drawer{z-index:210}
+/* 태블릿 너비에서 홈 첫 화면의 제목과 버튼 글씨가 꺾이지 않게 */
+#page-home .btn-hero-primary,#page-home .btn-hero-secondary{white-space:nowrap}
+@media (min-width:769px) and (max-width:1100px){
+  #page-home .hero-title{font-size:clamp(34px,4.4vw,48px)!important}
+  #page-home .btn-hero-primary,#page-home .btn-hero-secondary{padding-inline:16px;font-size:14px}
+  #page-home .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-inline:32px}
+  #page-home .hero>*,#page-home .hero-visual>*{min-width:0;max-width:100%}
+  #page-home .hero{word-break:keep-all}
+  #page-home .hero-stats *{letter-spacing:-.3px}
+}
 </style>
 <!-- 구글 애드센스 (광고) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8855158825430155" crossorigin="anonymous"></script>
@@ -2758,6 +2800,28 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
     <span></span><span></span><span></span>
   </button>
 </nav>
+<script>
+// 상단 메뉴가 한 줄에 들어갈 때까지 단계를 올린다. 로그인 상태나 이름 길이가 바뀌어도 다시 잰다.
+(function(){
+  const nav = document.querySelector('.navbar');
+  function navFit(){
+    let lv = 0;
+    if(innerWidth > 768) for(; lv < 3; lv++){
+      nav.dataset.fit = lv;
+      const last = [...nav.children].filter(e => e.offsetWidth).pop();
+      if(last.getBoundingClientRect().right <= nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) + 0.5) break;
+    }
+    nav.dataset.fit = lv;
+    // ☰ 메뉴를 연 채 창을 넓히면 어두운 배경만 남지 않게 닫는다
+    if(innerWidth > 768 && lv < 3 && document.getElementById('nav-drawer')?.classList.contains('open')) closeDrawer();
+  }
+  navFit();
+  addEventListener('resize', navFit);
+  document.fonts?.ready.then(navFit);
+  document.fonts?.addEventListener?.('loadingdone', navFit);
+  new MutationObserver(navFit).observe(nav.querySelector('.nav-right'), { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+})();
+</script>
 
 <!-- 모바일 드로어 -->
 <div class="nav-drawer-overlay" id="nav-overlay" onclick="closeDrawer()"></div>
