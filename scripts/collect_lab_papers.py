@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -55,7 +56,16 @@ FUNDERS = {
 }
 
 
+class QuotaExceeded(Exception):
+    """오늘 쓸 수 있는 OpenAlex 무료 호출을 다 썼다 (키 없이는 하루 약 1,000번, 한국시간 오전 9시에 초기화)."""
+
+
+STOP = threading.Event()   # 한도에 걸리면 남은 연구실은 부르지 않는다
+
+
 def get(params):
+    if STOP.is_set():
+        raise QuotaExceeded
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     for t in range(5):
         try:
@@ -64,6 +74,10 @@ def get(params):
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
                 raise
+            wait = e.headers.get("Retry-After") or ""
+            if e.code == 429 and (b"daily_budget" in e.read() or (wait.isdigit() and int(wait) > 60)):
+                STOP.set()
+                raise QuotaExceeded
         except OSError:
             pass
         time.sleep(2 + 3 * t)
@@ -165,13 +179,25 @@ def summarize(lab, works):
     }
 
 
+def last_updated(out, lab_id):
+    """파일이 없으면 가장 먼저 모으도록 빈 문자열."""
+    try:
+        with open(os.path.join(out, f"{lab_id}.json"), encoding="utf-8") as f:
+            return json.load(f)["updated"]
+    except (OSError, ValueError, KeyError):
+        return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--authors", default=os.path.join(ROOT, "data/clover-labs/openalex-authors.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "data/lab-research"))
+    ap.add_argument("--limit", type=int, default=0, help="이번에 모을 연구실 수 (0 = 전부). 모은 지 오래된 곳부터 고른다")
     a = ap.parse_args()
     labs = json.load(open(a.authors, encoding="utf-8"))["labs"]
     os.makedirs(a.out, exist_ok=True)
+    if a.limit:
+        labs = sorted(labs, key=lambda l: last_updated(a.out, l["id"]))[:a.limit]
 
     def run(lab):
         try:
@@ -181,7 +207,8 @@ def main():
 
     with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(run, labs))
-    failed = [l["id"] for l, w, e in res if w is None]
+    skipped = sum(isinstance(e, QuotaExceeded) for _, _, e in res)
+    failed = [l["id"] for l, w, e in res if w is None and not isinstance(e, QuotaExceeded)]
     if len(failed) > len(labs) // 4:
         sys.exit(f"실패가 너무 많아 저장하지 않아요: {len(failed)}곳, 예: {[e for _, _, e in res if e][:1]}")
     made = 0
@@ -196,7 +223,7 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             json.dump(summarize(lab, works), f, ensure_ascii=False, separators=(",", ":"))
         made += 1
-    print(f"연구실 {len(labs)}곳 중 {made}곳 저장, 실패 {len(failed)}곳 {failed}")
+    print(f"연구실 {len(labs)}곳 중 {made}곳 저장, 실패 {len(failed)}곳 {failed}, 호출 한도로 다음에 모을 곳 {skipped}곳")
 
 
 if __name__ == "__main__":
