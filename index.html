@@ -3423,7 +3423,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
       <svg class="clv-mascot" viewBox="0 0 100 100"><use href="#clv-bug"/></svg>
     </section>
     <div class="clv-tools">
-      <input class="clv-search" id="clv-search" placeholder="🔍 학교, 학과, 연구 분야로 찾기" oninput="clvSearch(this)">
+      <input class="clv-search" id="clv-search" placeholder="🔍 교수님 이름, 학교, 학과, 분야로 찾기" oninput="clvSearch(this)">
       <div class="clv-chips">
         <button class="clv-chip on" data-f="all" onclick="clvFilter(this)">전체 <span data-n="all"></span></button>
         <button class="clv-chip" data-f="open" onclick="clvFilter(this)">🍀 클로버 공개 <span data-n="open"></span></button>
@@ -6301,6 +6301,16 @@ async function clvBoardAll(){
   return { data: rows };
 }
 
+// 이름이 같은 교수님을 구분하려고 붙여 둔 표시는 뗀다 (김동현A → 김동현, 이종호(B) → 이종호)
+function clvProf(p){ return (p || '').replace(/([가-힣])\s*(\([A-Z]\)|[A-Z])$/, '$1').trim(); }
+// 검색용 글: 띄어쓰기를 없애고, '김마리 교수님'·'김마리연구실'처럼 적어도 찾아지게 한다
+// 교수님 이름은 서버가 운영자 등록 연구실만 보내 준다 (clover_board_prof.sql)
+function clvFindText(x){
+  const p = clvProf(x.prof);
+  return [x.univ, x.dept, x.name, x.topic, p && `${p}교수님연구실`, p && `${p}연구실`]
+    .filter(Boolean).join('|').normalize('NFC').toLowerCase().replace(/\s+/g, '');
+}
+
 async function clvLoad(force){
   if(CLV.loaded && !force) return clvRender();
   const grid = document.getElementById('clv-grid');
@@ -6325,7 +6335,8 @@ async function clvLoad(force){
   }
   CLV.ready = true;
   CLV.labs = rows.map(x => ({ id:x.id, univ:x.univ, dept:x.dept, name:x.name, topic:x.topic, created_at:x.created_at,
-    admin: x.source === 'admin', homepage: x.homepage || null, papers: x.papers || 0 }));
+    admin: x.source === 'admin', homepage: x.homepage || null, papers: x.papers || 0,
+    prof: clvProf(x.prof), find: clvFindText(x) }));
   CLV.sum = {};
   rows.forEach(x => CLV.sum[x.id] = { cnt:x.cnt||0, pay:x.pay, guide:x.guide, mood:x.mood, balance:x.balance, total:x.total });
   const cm = await sbClient.rpc('clover_comments_public');
@@ -6367,7 +6378,8 @@ function clvRender(){
   }
   const q = (document.getElementById('clv-search')?.value || '').trim().toLowerCase();
   const isOpen = l => CLV.sum[l.id]?.total != null;
-  const hit = l => !q || [l.univ,l.dept,l.name,l.topic].filter(Boolean).join(' ').toLowerCase().includes(q);
+  const words = q.normalize('NFC').split(/\s+/).filter(Boolean);
+  const hit = l => words.every(w => l.find.includes(w));
   const saved = labSaved();
   const passF = l => CLV.filter === 'all' || (CLV.filter === 'saved' ? saved.includes(l.id) : (CLV.filter === 'open') === isOpen(l));
   const myUnivs = CLV.myUnivs || CLV.myLab?.my_univs || [];
@@ -6437,7 +6449,7 @@ function clvMiniCard(l){
   const s = CLV.sum[l.id] || { cnt:0 };
   const open = s.total != null, tot = open ? Number(s.total) : 0;
   const four = open && tot >= 3.5;
-  const u = l.name ? escHtml(l.dept) : '🌱 새로 등록된 연구실';
+  const u = l.name ? (l.prof && !l.name.includes(l.prof) ? `${escHtml(l.prof)} 교수 · ` : '') + escHtml(l.dept) : '🌱 새로 등록된 연구실';
   const t = l.name ? escHtml(l.topic || '') : `🔒 ${CLV_MIN_LABEL}이 모이면 이름 공개`;
   const pill = open ? `<span class="clv-pill on">${clvClover(Math.round(tot), 16)}${tot.toFixed(1)}</span>`
     : `<span class="clv-pill">${clvClover(1, 16)}자라는 중</span>`;
@@ -6447,7 +6459,7 @@ function clvMiniCard(l){
     : mine === 'approved' ? '<span style="color:#15803d;font-weight:600;white-space:nowrap">✓ 남겼어요</span>'
     : lockedElsewhere ? '<span class="clv-link">보기 →</span>'
     : `<button class="clv-link" onclick="event.stopPropagation();clvOpenVote(${l.id})">남기기 →</button>`;
-  return `<div class="clv-mc clv-click${four ? ' four' : ''}" onclick="clvOpenLab(${l.id})" title="${escHtml([l.univ, l.dept, l.name, l.topic].filter(Boolean).join(' · '))}">
+  return `<div class="clv-mc clv-click${four ? ' four' : ''}" onclick="clvOpenLab(${l.id})" title="${escHtml([l.univ, l.dept, l.prof && l.prof + ' 교수', l.name, l.topic].filter(Boolean).join(' · '))}">
     ${four ? `<div class="clv-badge">${clvBug(14)}네잎</div>` : ''}
     <span class="clv-mc-u">${u}</span><b class="clv-mc-n">${escHtml(l.name || l.dept)}</b><span class="clv-mc-t">${t}</span>
     <div class="clv-mc-f">${pill}${act}</div></div>`;
