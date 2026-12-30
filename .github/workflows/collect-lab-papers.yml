@@ -1,11 +1,12 @@
 name: 클로버 연구실 논문 경향 자동 수집
 
-# 매주 월요일 OpenAlex(공개 논문 정보)에서 연구실별 최근 논문을 모아 data/lab-research/ 로 커밋한다.
+# OpenAlex(공개 논문 정보)에서 연구실별 최근 논문을 모아 data/lab-research/ 로 커밋한다.
+# 키 없이 부를 수 있는 횟수가 하루 약 1,000번이라, 월·수·금에 오래된 연구실부터 600곳씩 나눠 모은다.
 # 웹사이트가 이 파일을 직접 읽으므로 Supabase 나 GitHub 비밀값 설정이 필요 없다.
 
 on:
   schedule:
-    - cron: "0 19 * * 0"   # 매주 월요일 한국시간 새벽 4시
+    - cron: "0 19 * * 0,2,4"   # 월·수·금 한국시간 새벽 4시
   workflow_dispatch:
   push:
     paths:
@@ -31,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 연구실 논문 수집
-        run: python scripts/collect_lab_papers.py
+        run: python scripts/collect_lab_papers.py --limit 600
       - name: 바뀐 내용이 있으면 커밋 (main 에서만)
         if: github.ref == 'refs/heads/main'
         run: |
