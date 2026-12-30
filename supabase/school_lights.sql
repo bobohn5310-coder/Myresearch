@@ -5,7 +5,7 @@
 --    (클로버에서 쓰는 clover_my_univs() 재사용).
 --  · 글쓴이 번호(user_id)는 표에 있지만 누구도 직접 읽을 수 없다(정책 없음 = 표 직접 접근 불가).
 --    화면은 아래 함수들만 부르고, 함수는 글쓴이 정보를 절대 돌려주지 않는다.
---  · 시간도 '오늘/어제/이번 주/지난주/이번 달'처럼 뭉뚱그려 돌려준다.
+--  · 시간도 '오늘/어제/이번 주/지난주/이번 달/지난달/N달 전'처럼 뭉뚱그려 돌려준다.
 --  · 관리자 화면 '신고' 탭에 불빛 신고도 같이 나온다.
 --  필요 함수: is_admin(), is_suspended(), is_school_member(), clover_my_univs()
 --  Supabase SQL Editor 에서 한 번 실행하면 된다. 여러 번 실행해도 괜찮다.
@@ -64,17 +64,19 @@ returns text language sql stable set search_path = public as $$
     when (t at time zone 'Asia/Seoul')::date = (now() at time zone 'Asia/Seoul')::date - 1 then '어제'
     when t > now() - interval '7 days' then '이번 주'
     when t > now() - interval '14 days' then '지난주'
-    else '이번 달' end
+    when t > now() - interval '30 days' then '이번 달'
+    when t > now() - interval '60 days' then '지난달'
+    else floor(extract(epoch from now() - t) / 86400 / 30)::int || '달 전' end
 $$;
 
--- 5) 지도: 학교별 최근 30일 불빛 수 (로그인 없이도 볼 수 있음)
+-- 5) 지도: 학교별 최근 1년 불빛 수 (로그인 없이도 볼 수 있음)
 create or replace function public.school_light_map()
 returns table (univ text, cnt int, today int)
 language sql stable security definer set search_path = public as $$
   select l.univ, count(*)::int,
          count(*) filter (where (l.created_at at time zone 'Asia/Seoul')::date = (now() at time zone 'Asia/Seoul')::date)::int
     from public.school_lights l
-   where l.status = 'visible' and l.created_at > now() - interval '30 days'
+   where l.status = 'visible' and l.created_at > now() - interval '1 year'
    group by l.univ
 $$;
 grant execute on function public.school_light_map() to anon, authenticated;
@@ -91,7 +93,7 @@ language sql stable security definer set search_path = public as $$
          (auth.uid() is not null and l.user_id = auth.uid())
     from public.school_lights l
    where l.status = 'visible' and l.univ = p_univ
-     and l.created_at > now() - interval '30 days'
+     and l.created_at > now() - interval '1 year'
      and (p_before is null or l.id < p_before)
    order by case when p_sort = 'hot' then (select count(*) from public.school_light_reacts r where r.light_id = l.id) end desc nulls last,
             l.id desc
