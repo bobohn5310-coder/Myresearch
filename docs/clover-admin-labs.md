@@ -13,6 +13,7 @@
 2. `supabase/seed_clover_labs_semiconductor_2026-11.sql` — 반도체 분야 시범 수집분
 3. `supabase/seed_clover_labs_hanyang_battery_display_2026-11.sql` — 한양대 이차전지·디스플레이 13곳 (2026-11-15)
 4. `supabase/seed_clover_labs_seven_schools_2026-12.sql` — 고려대·중앙대·경희대·전북대·제주대·GIST·UNIST 이공계 571곳 (2026-12-30)
+5. `supabase/seed_clover_labs_eight_schools_2026-12.sql` — 서울대·KAIST·연세대·포스텍·성균관대·한양대·서강대·DGIST 이공계 937곳 (2026-12-30). 등록 연구실이 1,000곳을 넘게 되므로, 목록을 나눠 받는 화면 수정이 먼저 배포되어 있어야 함
 
 둘 다 여러 번 실행해도 안전합니다. 되돌리는 방법은 2번 파일 맨 위에 적어 두었어요.
 
@@ -27,3 +28,4 @@
 - `data/clover-labs/semiconductor-pilot-2026-11.json` — 연구실별 출처 페이지·논문·메모
 - `data/clover-labs/hanyang-battery-display-2026-11.json` — 한양대 배터리공학과·디스플레이융합공학과·융합전자공학부 공식 페이지 기준
 - `data/clover-labs/first-seven-schools-2026-12.json` — 1차 7개 학교, 학과 공식 페이지 기준. 제주대는 대부분의 학과 사이트가 자동 수집을 막아 컴퓨터공학과만 있음
+- `data/clover-labs/second-eight-schools-2026-12.json` — 2차 8개 학교, 학과 공식 페이지 기준. DGIST는 페이지의 교수님 순서와 연구실 순서를 맞춰 연결함. 한 분씩 재직 여부를 따로 확인하지는 않음
