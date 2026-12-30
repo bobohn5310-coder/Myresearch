@@ -738,6 +738,36 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid rgba(255,255,255,0.06);
 }
 
+/* ── 홈 소개 팝업 (처음 한 번, 뒤 화면은 그대로 쓸 수 있다. 메뉴·로그인 창보다는 아래) ── */
+.ip{position:fixed;inset:80px 20px 20px;margin:auto;width:460px;max-width:calc(100% - 28px);height:fit-content;max-height:calc(100dvh - 100px);overflow-y:auto;z-index:180;display:none;background:#fff3f5;border:2px solid #1f2d4d;border-radius:28px;box-shadow:0 8px 0 #1f2d4d,0 18px 44px rgba(31,45,77,.28);color:#1f2d4d;word-break:keep-all}
+body:has(#page-home.active) .ip.open{display:block;animation:popIn .3s ease-out}
+.ip-top{background:#ffc3cf;border-bottom:2px solid #1f2d4d;padding:26px 28px 22px;display:flex;align-items:center;gap:16px}
+.ip-top img{width:104px;height:104px;flex:none}
+.ip-top h2{font:400 29px/1.28 'Jua','Noto Sans KR',sans-serif;letter-spacing:-.5px;margin:0}
+.ip-top em{font-style:normal;color:#17653b}
+.ip-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#1f2d4d;display:grid;place-items:center;cursor:pointer}
+.ip-b{padding:20px 24px 14px}
+.ip-r{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid #f6cfd8;border-radius:18px;padding:14px;margin-bottom:10px;font-family:inherit;color:inherit;cursor:pointer}
+.ip-r:hover{border-color:#1f2d4d}
+.ip :is(.ip-x,.ip-r):focus-visible{outline:3px solid #1f7a4a;outline-offset:2px}
+.ip-i{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.ip-r b{display:block;font:400 19px/1.3 'Jua','Noto Sans KR',sans-serif}
+.ip-r small{display:block;font-size:14px;line-height:1.5;color:#4b5876;margin-top:2px}
+.ip-r svg{margin-left:auto;flex:none}
+@media(max-width:600px){
+  .ip{inset:auto 14px 24px;margin:0 auto;border-radius:24px;max-width:none;width:auto}
+  .ip-top{padding:24px 20px 18px;gap:12px}
+  .ip-top img{width:88px;height:88px}
+  .ip-top h2{font-size:25px}
+  .ip-b{padding:12px 12px 3px}
+  .ip-r{gap:10px;padding:12px 10px;margin-bottom:9px}
+  .ip-i{width:40px;height:40px;font-size:20px}
+  .ip-r b{font-size:18px}
+  .ip-r small{font-size:13.5px;letter-spacing:-.2px}
+}
+@media(max-width:350px){.ip-top{padding:16px 16px 14px}.ip-top img{width:60px;height:60px}.ip-top h2{font-size:21px}.ip-i{display:none}}
+@media(prefers-reduced-motion:reduce){body:has(#page-home.active) .ip.open{animation:none}}
+
 /* ── 일주일 출석체크 이벤트 ── */
 .at-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(6px);z-index:610;display:none;align-items:center;justify-content:center;padding:16px}
 .at-overlay.open{display:flex}
@@ -3584,6 +3614,17 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
 
 
 
+<!-- ═══ 홈 소개 팝업 ═══ -->
+<div class="ip" id="intro-pop" role="dialog" aria-labelledby="ip-title">
+  <div class="ip-top"><img src="assets/logo.png" alt="" width="104" height="104" loading="lazy"><h2 id="ip-title">반가워요!<br><em>마리캘</em>, 이렇게 써요</h2></div>
+  <button type="button" class="ip-x" onclick="introClose()" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <div class="ip-b">
+    <button type="button" class="ip-r" onclick="introGo('info')"><span class="ip-i" style="background:#fff3cd" aria-hidden="true">🔍</span><span><b>학회 정보, 검색 한 번이면 끝</b><small>국내외 학회 일정과 마감일을 찾아봐요</small></span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1f2d4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
+    <button type="button" class="ip-r" onclick="introGo('clover')"><span class="ip-i" style="background:#e3e9f7" aria-hidden="true">📈</span><span><b>요즘 이 연구실은 뭘 연구할까?</b><small>논문 경향과 연구 현황을 한눈에 봐요</small></span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1f2d4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
+    <button type="button" class="ip-r" onclick="introGo('vote')"><span class="ip-i" style="background:#dff3e6" aria-hidden="true">🍀</span><span><b>클로버를 남겨 주세요</b><small>많이 모이면 연구실 한줄평이 열려요</small></span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#1f2d4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
+  </div>
+</div>
+
 <!-- ═══ 일주일 출석체크 이벤트 ═══ -->
 <div class="at-overlay" id="attend-modal" role="dialog" aria-modal="true" aria-labelledby="at-title" onclick="if(event.target===this)closeAttend()">
   <div class="at-box">
@@ -3747,6 +3788,7 @@ function showPage(name, fromHistory){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   pg.classList.add('active');
   _navCur = name;
+  if(name !== 'home') introClose();
   if(!fromHistory) window.scrollTo(0,0);
   if(name === 'lights' && typeof ltLoad === 'function') ltLoad();
 }
@@ -7330,6 +7372,28 @@ document.addEventListener('visibilitychange', () => {
 document.addEventListener('visibilitychange', () => { if(!document.hidden) fcRenderWidget(); });
 fcRenderWidget();
 
+// ── 홈 소개 팝업: 이 브라우저에서 처음 한 번만 뜬다 ──
+// 뒤 화면을 가리지 않는 창이라 뒤로가기 기록(NAV_OVERLAYS)에는 넣지 않는다.
+// 내용을 크게 바꿔 모두에게 다시 보여 주려면 INTRO_KEY 끝의 숫자를 올린다.
+const INTRO_KEY = 'mrc_intro_seen_v1';
+function introIsOpen(){ return !!document.getElementById('intro-pop')?.classList.contains('open'); }
+function introClose(){ document.getElementById('intro-pop')?.classList.remove('open'); }
+function introGo(to){
+  introClose();
+  if(to === 'vote'){ clvOpenVote(); return; }
+  showPage(to); setNavByName(to);
+  if(to === 'clover') clvLoad();
+}
+function maybeShowIntro(tries){
+  try{ if(localStorage.getItem(INTRO_KEY)) return; }catch(e){ return; }
+  if(_cameForRecovery || _navCur !== 'home' || navFromHash().page !== 'home') return;
+  if(navAnyOverlay()){ if(tries < 300) setTimeout(() => maybeShowIntro(tries + 1), 1000); return; }
+  document.getElementById('intro-pop').classList.add('open');
+  try{ localStorage.setItem(INTRO_KEY, kstToday()); }catch(e){}
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && introIsOpen() && !navAnyOverlay()) introClose(); });
+setTimeout(() => maybeShowIntro(0), 1000);
+
 // ── 일주일 출석체크 이벤트 (회원 전용, 출석은 회원 계정에 저장) ──
 // 기간·목표 수는 supabase/attendance_event.sql 의 attendance_events 표가 진짜 기준이고(서버가 확인),
 // 여기 값은 화면 표시용이다. 보상 문구는 여기만 바꾸면 된다.
@@ -7436,20 +7500,20 @@ function closeAttend(){
   navOverlayClosed();
 }
 NAV_OVERLAYS.push({ isOpen: () => document.getElementById('attend-modal')?.classList.contains('open'), close: attendHide });
-// 하루 한 번, 홈 화면에서 자동으로 띄운다. 환영 창 같은 다른 창이 떠 있으면 닫힌 뒤에 띄운다.
+// 하루 한 번, 홈 화면에서 자동으로 띄운다. 소개 팝업 같은 다른 창이 떠 있으면 닫힌 뒤에 띄운다.
 async function maybeShowAttend(tries){
   if(!attendActive()) return;
   if(!currentUser){ try{ currentUser = (await sbClient.auth.getSession()).data.session?.user || null; }catch(e){} }
   try{ if(localStorage.getItem('mrc_attend_seen') === attendSeenKey()) return; }catch(e){ return; }
   if(_cameForRecovery || navFromHash().page !== 'home') return;
-  if(navAnyOverlay() || document.getElementById('welcome-modal')?.classList.contains('open')){
+  if(navAnyOverlay() || introIsOpen()){
     if((tries || 0) < 300) setTimeout(() => maybeShowAttend((tries || 0) + 1), 1000);
     return;
   }
   if(!currentUser){ try{ currentUser = (await sbClient.auth.getSession()).data.session?.user || null; }catch(e){} }
   await attendLoad();
   if(currentUser && !_atErr && (_atDays.includes(kstToday()) || _atDays.length >= ATTEND_EVENT.goal)){ attendFab(); return; }
-  setTimeout(() => { if(!navAnyOverlay() && navFromHash().page === 'home') openAttend(); }, (tries ? 500 : 0));
+  setTimeout(() => { if(!navAnyOverlay() && !introIsOpen() && navFromHash().page === 'home') openAttend(); }, (tries ? 500 : 0));
 }
 // 로그인·로그아웃하면 버튼 숫자를 새로 맞추고, 출석하려고 로그인한 경우엔 창을 다시 연다
 sbClient.auth.onAuthStateChange((event, session) => {
