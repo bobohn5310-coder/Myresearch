@@ -3381,7 +3381,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
         <h1 class="lt-h1">어두운 밤,<br> <em>우리 학교에 불</em>을 켜 주세요</h1>
         <p class="lt-sub">고민을 한 줄 남기면 내 학교에 불이 하나 켜져요.<br> 누가 남겼는지는 아무도 몰라요. 고민이 모일수록 학교가 환해져요.</p>
         <div class="lt-stats">
-          <div><b id="lt-st-total">0</b><span>최근 30일 남긴 고민</span></div>
+          <div><b id="lt-st-total">0</b><span>최근 1년 남긴 고민</span></div>
           <div><b id="lt-st-schools">0</b><span>불 켜진 학교</span></div>
           <div><b id="lt-st-today">0</b><span>오늘 켜진 불</span></div>
         </div>
@@ -7561,7 +7561,7 @@ window.addEventListener('popstate', e => {
 });
 // ══ 🕯️ 불빛 지도 (supabase/school_lights.sql) ══
 // 익명 고민 한 줄 → 회원의 학교(학교 메일·학교 인증으로 서버가 정함)에 불이 켜진다.
-// 밝기는 최근 30일 고민 수: 1~2 / 3~5 / 6~14 / 15개 이상
+// 밝기는 최근 1년 고민 수: 1~2 / 3~5 / 6~14 / 15개 이상
 // 학교 위치 [위도, 경도, 지도에 쓰는 짧은 이름]: 전국 4년제 대학·과학기술원·대학원대학 (supabase/school_lights_more_schools.sql 과 같은 목록)
 // 이름은 clover_univ_domains 의 정식 이름과 같아야 한다. 캠퍼스가 여럿이면 본교 위치 하나만 쓴다
 const LT_PLACES = {
@@ -7818,7 +7818,7 @@ function ltRenderPanel(notice){
   const next = L < 4 ? (LT_LV_MIN[L + 1] - v.cnt) + '개 더 모이면 ' + (L + 1) + '단계 ✨' : '가장 환한 학교예요 ✨';
   let h = '';
   if(u){
-    h += '<div class="lt-ph"><div class="lt-bulb l' + L + '"></div><div><h2>' + escHtml(u) + '</h2><p>최근 30일 고민 ' + v.cnt + '개' + (u === LT_MY_UNIV ? ' · 내 학교' : '') + '</p></div></div>'
+    h += '<div class="lt-ph"><div class="lt-bulb l' + L + '"></div><div><h2>' + escHtml(u) + '</h2><p>최근 1년 고민 ' + v.cnt + '개' + (u === LT_MY_UNIV ? ' · 내 학교' : '') + '</p></div></div>'
        + '<div class="lt-lvbar">' + [1, 2, 3, 4].map(i => '<i class="' + (i <= L ? 'on' : '') + '"></i>').join('') + '</div>'
        + '<div class="lt-lvtxt"><span>' + (L ? '불빛 ' + L + '단계 · ' : '') + LT_LV_NAME[L] + '</span><span>' + next + '</span></div>';
   } else {
