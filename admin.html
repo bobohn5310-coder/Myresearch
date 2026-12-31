@@ -948,7 +948,7 @@
           <option value="">(없음)</option><option>예비대학원생</option><option>학부연구생</option><option>석사과정</option>
           <option>박사과정</option><option>석박통합</option><option>박사후연구원</option><option>졸업생</option><option>교수·연구교수</option><option>기업·연구소 연구원</option>
         </select>
-        <input class="form-input" id="mm-grad" type="number" min="1950" max="2100" placeholder="졸업 연도" title="졸업생만: 졸업 연도 (비워 두면 그대로)" style="width:110px;">
+        <input class="form-input" id="mm-grad" type="number" min="1950" max="2100" placeholder="졸업 연도" title="졸업생만: 졸업 연도 (필수)" style="width:110px;">
         <button class="btn btn-primary" onclick="mmSaveType()">유형 저장</button>
       </div>
     </div>
@@ -958,7 +958,7 @@
         <span id="mm-verified" style="font-size:13px;flex:1;min-width:140px;"></span>
         <button class="btn btn-secondary" id="mm-verify-btn" onclick="mmToggleVerified()">인증 처리</button>
       </div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:6px;">졸업생이면 위에서 유형을 '졸업생'으로, 졸업 연도를 함께 저장해 주세요. 서류가 없으면 메일로 학교가 확인되지 않아 클로버 승인함에 '학교 미확인'으로 보여요.</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:6px;">졸업생이면 위에서 유형을 '졸업생'으로 고르고 졸업 연도를 꼭 적어 주세요. 연도가 없으면 인증해도 클로버를 남길 수 없어요. 서류가 없으면 메일로 학교가 확인되지 않아 클로버 승인함에 '학교 미확인'으로 보여요.</div>
     </div>
     <div class="form-group" style="margin-bottom:14px;">
       <label class="form-label">활동 정지 <span style="font-weight:400;color:var(--text-muted)">(정지 중에는 글·댓글·클로버를 남길 수 없어요)</span></label>
@@ -1276,6 +1276,9 @@ async function loadMembers() {
     return;
   }
   _members = data || [];
+  // 졸업생은 졸업 연도가 있어야 클로버가 열린다 → 빠진 회원을 목록에 표시
+  const { data: grads, error: gradErr } = await sbClient.from('profiles').select('id,grad_year').eq('member_type', '졸업생');
+  if(!gradErr) _members.forEach(m => { m.grad_year = (grads || []).find(g => g.id === m.id)?.grad_year ?? null; });
   const n = f => _members.filter(f).length;
   const weekAgo = Date.now() - 7*864e5;
   document.getElementById('mb-stats').innerHTML =
@@ -1306,7 +1309,7 @@ function renderMembers() {
     <td>${m.member_type ? `<span class="badge badge-purple"${m.member_type === '예비대학원생' ? ' style="background:#fff7ed;color:#c2410c;"' : ''}>${esc(m.member_type)}</span>` : no}</td>
     <td style="font-size:12.5px;">${esc(m.school || '-')}${m.dept ? '<br><span style="color:#64748b;">' + esc(m.dept) + '</span>' : ''}</td>
     <td>${m.email_confirmed ? yes : '<span class="badge" style="background:#fff7ed;color:#c2410c;">대기</span>'}</td>
-    <td>${m.is_verified ? yes : no}</td>
+    <td>${m.is_verified ? yes : no}${mbNoGrad(m) ? '<br><span class="badge" style="background:#fff7ed;color:#c2410c;white-space:nowrap;">졸업 연도 필요</span>' : ''}</td>
     <td style="font-size:12.5px;white-space:nowrap;">${mbDate(m.created_at)}</td>
     <td style="font-size:12.5px;white-space:nowrap;">${mbDate(m.last_sign_in_at)}</td>
     <td style="font-size:12px;white-space:nowrap;">${m.is_admin ? '<span class="badge badge-blue">관리자</span>' : ''}${mbSuspended(m) ? `<span class="badge" style="background:#fef2f2;color:#dc2626;">정지 ~${mbDate(m.suspended_until).slice(5)}</span>` : ''}${m.withdraw_at ? '<span class="badge" style="background:#fff7ed;color:#c2410c;">탈퇴 요청</span>' : ''}</td>
@@ -1332,14 +1335,16 @@ function exportMembersExcel() {
 }
 
 const mbSuspended = m => m.suspended_until && new Date(m.suspended_until) > new Date();
+// 인증은 됐는데 졸업 연도가 없어 클로버를 못 남기는 졸업생 (연도를 못 읽었으면 undefined 라 표시하지 않음)
+const mbNoGrad = m => m.is_verified && m.member_type === '졸업생' && m.grad_year === null;
 let _mmId = null;
 function openMemberModal(id) {
   const m = _members.find(x => x.id === id); if(!m) return;
   _mmId = id;
   document.getElementById('mm-who').innerHTML = `<b>${esc(m.name || '(이름 없음)')}</b> · ${esc(m.email || '')}<br><span style="color:#64748b;font-size:13px;">가입 ${mbDate(m.created_at)}${mbSuspended(m) ? ` · <b style="color:#dc2626;">${mbDate(m.suspended_until)}까지 정지</b> (${esc(m.suspend_reason || '사유 없음')})` : ''}</span>`;
   document.getElementById('mm-type').value = m.member_type || '';
-  document.getElementById('mm-grad').value = '';
-  document.getElementById('mm-verified').innerHTML = m.is_verified ? '<b style="color:#059669;">✅ 인증된 회원</b>' : '<span style="color:#64748b;">인증 안 됨</span>';
+  document.getElementById('mm-grad').value = m.grad_year || '';
+  document.getElementById('mm-verified').innerHTML = m.is_verified ? '<b style="color:#059669;">✅ 인증된 회원</b>' + (mbNoGrad(m) ? '<br><b style="color:#c2410c;">졸업 연도가 없어 클로버를 못 남겨요. 위에 연도를 적고 유형 저장을 눌러 주세요.</b>' : '') : '<span style="color:#64748b;">인증 안 됨</span>';
   document.getElementById('mm-verify-btn').textContent = m.is_verified ? '인증 해제' : '✅ 인증 처리';
   document.getElementById('mm-reason').value = '';
   document.getElementById('mm-unsuspend').style.display = mbSuspended(m) ? '' : 'none';
@@ -1377,12 +1382,24 @@ async function mmUpsert(patch, okMsg) {
 function mmToggleVerified() {
   const m = _members.find(x => x.id === _mmId); if(!m) return;
   const on = !m.is_verified;
+  const type = document.getElementById('mm-type').value;
+  const grad = on && type === '졸업생' ? mmGradYear() : null;
+  if(on && type === '졸업생' && !grad) return mmAskGrad();
   if(!confirm(on ? '서류 없이 이 회원을 학교 인증 회원으로 처리할까요?\n직접 소속을 확인한 경우에만 해 주세요.' : '이 회원의 학교 인증을 해제할까요?')) return;
-  mmUpsert({ is_verified: on }, on ? '✅ 학교 인증 회원으로 처리했어요.' : '학교 인증을 해제했어요.');
+  mmUpsert({ is_verified: on, ...(grad ? { member_type: type, grad_year: grad } : {}) }, on ? '✅ 학교 인증 회원으로 처리했어요.' : '학교 인증을 해제했어요.');
+}
+function mmGradYear() {
+  const g = Number(document.getElementById('mm-grad').value || 0);
+  return Number.isInteger(g) && g >= 1950 && g <= 2100 ? g : null;
+}
+function mmAskGrad() {
+  showToast('졸업생은 졸업 연도(예: 2022)를 적어야 클로버를 남길 수 있어요.');
+  document.getElementById('mm-grad').focus();
 }
 function mmSaveType() {
-  const g = Number(document.getElementById('mm-grad').value || 0);
-  mmUpsert({ member_type: document.getElementById('mm-type').value || null, ...(g >= 1950 && g <= 2100 ? { grad_year: g } : {}) }, '✅ 회원 유형을 바꿨어요.');
+  const type = document.getElementById('mm-type').value, g = mmGradYear();
+  if(type === '졸업생' && !g) return mmAskGrad();
+  mmUpsert({ member_type: type || null, ...(g ? { grad_year: g } : {}) }, '✅ 회원 유형을 바꿨어요.');
 }
 function mmSuspend(on) {
   if(!on) return mmUpsert({ suspended_until: null, suspend_reason: null }, '✅ 정지를 풀었어요.');
