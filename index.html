@@ -6531,11 +6531,15 @@ async function clvOpenVote(labId){
     const st = await sbClient.rpc('clover_alumni_status');
     const a = (!st.error && st.data && st.data[0]) || {};
     const yrs = a.years || 10;
-    const why = !a.is_verified || !a.grad_year
+    // 인증은 됐는데 졸업 연도만 없으면 인증 창에는 적을 곳이 없으니 운영자 문의로 안내한다
+    const noYear = a.is_verified && !a.grad_year;
+    const why = noYear
+      ? `학교 인증은 완료됐는데 <b>졸업 연도</b>가 아직 등록되지 않았어요. 운영자에게 졸업 연도를 알려 주시면 바로 열어 드릴게요.`
+      : !a.is_verified
       ? `졸업생은 <b>학교 인증</b>(졸업증명서 또는 학위증명서와 졸업 연도)을 받으면 졸업 후 ${yrs}년 이내의 연구실 경험을 남길 수 있어요.`
       : `졸업 후 ${yrs}년이 지나서(${a.grad_year}년 졸업) 클로버를 남길 수 없어요. 최근 연구실 분위기를 담기 위해서예요.`;
     body.innerHTML = `<div class="clv-info clv-warn"><span>🎓</span><div>${why}</div></div>
-      ${!a.is_verified || !a.grad_year ? `<button class="clv-btn" onclick="clvClose('clv-vote-modal');openVerify()">학교 인증하러 가기</button>` : `<button class="clv-btn" onclick="clvClose('clv-vote-modal')">확인</button>`}`;
+      ${noYear ? `<button class="clv-btn" onclick="location.href='contact.html'">운영자에게 문의하기</button>` : !a.is_verified ? `<button class="clv-btn" onclick="clvClose('clv-vote-modal');openVerify()">학교 인증하러 가기</button>` : `<button class="clv-btn" onclick="clvClose('clv-vote-modal')">확인</button>`}`;
     return;
   }
   if(!ok && STAFF_TYPES.includes(prof?.member_type)){
