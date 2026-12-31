@@ -1614,7 +1614,7 @@ async function loadCloverQueue(status) {
       ${r.verify_school ? `<div style="color:#64748b;">인증 때 적은 소속: ${esc(r.verify_school)}</div>` : ''}
       ${r.other_votes ? `<div style="color:#dc2626;">다른 연구실 클로버 ${r.other_votes}개</div>` : ''}</td>
     <td style="font-size:12.5px;line-height:1.7;white-space:nowrap;">인건비 ${leaf(r.pay)}<br>지도 ${leaf(r.guide)}<br>분위기 ${leaf(r.mood)}<br>워라밸 ${leaf(r.balance)}
-      ${r.comment ? `<div style="white-space:normal;max-width:260px;margin-top:6px;padding:6px 8px;background:#f8fafc;border-radius:6px;color:#0f172a;">💬 ${esc(r.comment)}${r.comment_status === 'rejected' ? ' <span style="color:#dc2626;">(숨김)</span>' : ''}</div>` : ''}</td>
+      ${r.comment ? `<div style="white-space:pre-line;overflow-wrap:anywhere;max-width:260px;margin-top:6px;padding:6px 8px;background:#f8fafc;border-radius:6px;color:#0f172a;">💬 ${esc(r.comment)}${r.comment_status === 'rejected' ? ' <span style="color:#dc2626;">(숨김)</span>' : ''}</div>` : ''}</td>
     <td style="white-space:nowrap;">${r.status === 'pending' ? `
       <button class="btn btn-primary btn-sm" onclick="reviewClover(${i}, 'approve')">승인</button>
       ${r.comment ? `<button class="btn btn-secondary btn-sm" onclick="reviewClover(${i}, 'approve_no_comment')">클로버만 승인</button>` : ''}
