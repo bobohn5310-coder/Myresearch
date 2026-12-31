@@ -2116,7 +2116,7 @@ body:has(#page-home.active) .ip.open{display:block;animation:popIn .3s ease-out}
 .clv-cmts{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:6px}
 .clv-cmts-h{font-size:12px;font-weight:700;color:var(--text-sub)}
 .clv-cmt{font-size:13px;color:var(--text-sub);background:var(--bg);border-radius:10px;padding:7px 10px;line-height:1.5;display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
-.clv-cmt span{word-break:break-all}
+.clv-cmt span{white-space:pre-line;overflow-wrap:anywhere}
 .clv-cmt .clv-cmt-who{display:inline-block;font-size:11px;font-weight:700;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:1px;word-break:keep-all}
 .clv-cmt .clv-report{white-space:nowrap;flex-shrink:0}
 .clv-cnt{font-size:11px;color:var(--text-light);text-align:right;margin-top:2px}
@@ -6580,9 +6580,9 @@ async function clvOpenVote(labId){
     ${CLV_ITEMS.map(it => `<div class="clv-q"><div class="lb">${it.label}</div><div class="hn">${it.q}</div>
       <div class="clv-opts">${[1,2,3,4].map(n => `<button class="clv-opt" data-k="${it.k}" data-n="${n}" onclick="clvPick(this)">${clvClover(n,26)}${CLV_WORDS[n-1]}</button>`).join('')}</div></div>`).join('')}
     <div class="clv-q"><div class="lb">한줄평 <span style="font-weight:400;color:#dc2626;font-size:12px">(필수 · 5자 이상)</span></div>
-      <div class="hn">연구실 생활을 한 줄로 알려 주세요. 예: 실험 장비가 잘 갖춰져 있고 선배들이 친절해요</div>
-      <textarea class="clv-input" id="clv-comment" rows="2" maxlength="80" placeholder="5자 이상 80자 이내로 적어 주세요" oninput="document.getElementById('clv-comment-n').textContent=this.value.length"></textarea>
-      <div class="clv-cnt"><span id="clv-comment-n">0</span>/80</div></div>
+      <div class="hn">연구실 생활을 자유롭게 알려 주세요. 예: 실험 장비가 잘 갖춰져 있고 선배들이 친절해요</div>
+      <textarea class="clv-input" id="clv-comment" rows="5" maxlength="500" placeholder="5자 이상 500자 이내로 적어 주세요" oninput="document.getElementById('clv-comment-n').textContent=this.value.length"></textarea>
+      <div class="clv-cnt"><span id="clv-comment-n">0</span>/500</div></div>
     <div class="clv-rules">🔒 누가 남겼는지는 공개되지 않아요. 클로버와 한줄평은 ${CLV_MIN_LABEL} 이상 모인 뒤에만 보여요.<br>🛡️ 남긴 클로버는 운영자가 소속과 내용을 확인한 뒤에 반영돼요.<br>👤 교수님 성함은 같은 연구실을 묶는 데만 쓰이고 화면에 공개되지 않아요.<br>🙏 한줄평에는 욕설, 확인되지 않은 사실, 다른 사람의 신상을 적지 말아 주세요. 신고된 한줄평은 운영자가 확인한 뒤 가려져요.</div>
     <button class="clv-btn" id="clv-vote-btn" onclick="clvSubmitVote()">클로버 남기기</button>
     <div class="clv-msg" id="clv-vote-msg"></div>`;
