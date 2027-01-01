@@ -552,7 +552,7 @@ def build_labs():
         rated = sorted((l for l in ls if l.get("clv")), key=lambda l: -l["clv"]["total"])
         if rated:
             parts.append(f'<h2 id="review">{esc(short)} 연구실 후기 ({len(rated)})</h2><p>겪어 본 사람들이 남긴 클로버 평균이에요 (4점 만점). 교수님 이름을 누르면 한줄평도 볼 수 있어요.</p>'
-                         '<div class="tbl"><table><tr><th>교수님</th><th>클로버 지수</th>' + "".join(f"<th>{t}</th>" for _, t in CLV_ITEMS) + "</tr>"
+                         '<div class="tbl"><table><tr><th>교수님</th><th>종합</th>' + "".join(f"<th>{t}</th>" for _, t in CLV_ITEMS) + "</tr>"
                          + "".join(f'<tr><td><a href="{l["id"]}#clover">{esc(l["p"])} 교수</a><br><span class="muted">{esc(l["dept"])}</span></td><td><b>{l["clv"]["total"]:.1f}</b></td>'
                                    + "".join(f'<td>{l["clv"][k]:.1f}</td>' for k, _ in CLV_ITEMS) + "</tr>" for l in rated) + "</table></div>")
         for n, (dept, v) in enumerate(depts.items(), 1):
