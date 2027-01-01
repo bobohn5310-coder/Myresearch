@@ -1,0 +1,213 @@
+/* build_pages.py 가 index.html 에서 뽑아 만든 파일이에요. 직접 고치지 마세요. */
+:root {
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #eff6ff;
+  --blue-mid: #bfdbfe;
+  --green: #059669;
+  --green-light: #ecfdf5;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --pink: #db2777;
+
+  --text: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --shadow-xs: 0 1px 2px rgba(15,23,42,0.05);
+  --shadow-sm: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow: 0 4px 16px rgba(15,23,42,0.08);
+  --shadow-lg: 0 20px 60px rgba(15,23,42,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center;
+  padding: 0 48px;
+  justify-content: space-between;
+  box-shadow: var(--shadow-xs);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nav-logo-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+}
+
+.nav-link {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-link:hover { background: #f8fafc; color: #0f172a; }
+.nav-link.active { color: #0f172a; background: #f1f5f9; font-weight:700; }
+
+.nav-badge {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.btn-login {
+  padding: 8px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all 0.15s;
+}
+
+.btn-login:hover { border-color: #0f172a; color: #0f172a; }
+
+.btn-cta {
+  padding: 8px 18px;
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all 0.15s;
+}
+
+.btn-cta:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(5,150,105,0.45); }
+/* ── 🔬 연구실 페이지 (#lab-번호) ── */
+.lp{max-width:1080px;margin:0 auto;padding:22px 20px 80px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.lp-bc{font-size:12.5px;color:var(--text-muted);margin-bottom:14px}
+.lp-bc button{background:none;border:0;padding:0;font:inherit;color:#15803d;font-weight:600;cursor:pointer}
+.lp-hero{background:linear-gradient(135deg,#dcfce7,#f0fdf4 60%,#fff);border:1px solid #bbf7d0;border-radius:22px;padding:36px;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center}
+.lp-hero h1{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.3;margin:6px 0 8px}
+.lp-hero .u{font-size:14.5px;color:var(--text-sub)}
+.lp-tags{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 20px}
+.lp-tags span,.lp-tg span{background:#fff;border:1px solid #bbf7d0;color:#166534;font-weight:600;font-size:13px;border-radius:999px;padding:5px 13px}
+.lp-tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.lp-tg span{font-size:11.5px;padding:2px 9px;background:#f0fdf4}
+.lp-cta{display:flex;gap:8px;flex-wrap:wrap}
+.lp-cta button{border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;font-family:inherit;border:1.5px solid #16a34a;background:#16a34a;color:#fff;cursor:pointer}
+.lp-cta button.sub{background:#fff;color:#15803d;border-color:#bbf7d0}.lp-cta button.sub.on{background:#dcfce7;border-color:#16a34a}
+.lp-cta .st{align-self:center;font-size:13.5px;font-weight:600;color:#15803d}
+.lp-clv{background:#fff;border:1px solid #bbf7d0;border-radius:18px;padding:20px;text-align:center}
+.lp-clv b{display:block;font-size:15.5px;margin:10px 0 4px}.lp-clv b.n{font-family:'Montserrat',sans-serif;font-size:26px;color:#15803d;margin:4px 0 0}
+.lp-clv span{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.lp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:22px 0 0;overflow-x:auto;scrollbar-width:none}.lp-tabs::-webkit-scrollbar{display:none}
+.lp-tabs button{background:none;border:0;border-bottom:2.5px solid transparent;padding:12px 16px;font-size:14.5px;font-weight:600;font-family:inherit;color:var(--text-muted);white-space:nowrap;cursor:pointer}
+.lp-tabs button:hover,.lp-tabs button.on{color:#15803d}.lp-tabs button.on{border-color:#16a34a}
+.lp-s{padding-top:30px;scroll-margin-top:60px}
+.lp-s h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:0 0 4px}
+.lp-s .sub{font-size:13px;color:var(--text-muted);margin:0 0 14px;line-height:1.6}
+.lp-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;min-width:0}
+.lp-in{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:12px}.lp-in p{font-size:14.5px;line-height:1.8;margin:0}
+.lp-kv{display:grid;grid-template-columns:70px 1fr;gap:9px 10px;font-size:13.5px;align-content:start}.lp-kv b{color:var(--text-muted);font-weight:500}
+.lp a{color:#15803d;font-weight:600}
+.lp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lp-3 h3{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.45}.lp-3 .n{font-size:12.5px;color:#15803d;font-weight:600}
+.lp-3 p{font-size:13px;line-height:1.6;color:var(--text-sub);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--border)}.lp-3 p small{display:block;color:var(--text-muted);font-size:11.5px}
+.lp-2{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.lp-ct{font-weight:700;font-size:14px;margin-bottom:10px}
+.lt-r{display:grid;grid-template-columns:150px 1fr 40px 104px;gap:10px;align-items:center;font-size:13px;padding:7px 0}
+.lt-r.nc{grid-template-columns:150px 1fr 48px}
+.lt-b{height:9px;border-radius:9px;background:#f1f5f9;overflow:hidden}.lt-b i{display:block;height:100%;border-radius:9px;background:#22c55e}
+.lt-r b{text-align:right}.lt-c{font-size:11.5px;font-weight:600;color:var(--text-muted);white-space:nowrap}.lt-c.up{color:#15803d}
+.lt-n{font-size:11.5px;color:var(--text-muted);line-height:1.6;margin-top:8px}
+.lp-bars{display:flex;align-items:flex-end;gap:14px;height:150px;border-bottom:1px solid var(--border);padding:0 6px}
+.lp-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px;font-weight:700;gap:5px}
+.lp-bars i{display:block;width:24px;background:#22c55e;border-radius:4px 4px 0 0}
+.lp-x{display:flex;gap:14px;padding:6px 6px 0;font-size:12px;color:var(--text-muted)}.lp-x span{flex:1;text-align:center}
+.lp-l{display:flex;flex-direction:column;gap:10px}.lp-l .lp-card{padding:16px 20px}
+.lp-l .t{font-weight:700;font-size:15px;line-height:1.5}.lp-l .m{font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.6}
+.lp-seg{display:flex;gap:6px;margin-bottom:12px}
+.lp-lock{background:linear-gradient(135deg,#dcfce7,#f0fdf4 60%,#fff);border:1px solid #bbf7d0;border-radius:22px;padding:44px 22px;text-align:center}.lp-lock h1{font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.4;margin:12px 0 8px}.lp-lock p{font-size:14.5px;line-height:1.7;color:var(--text-sub);margin:0 0 20px}.lp-lock .lp-cta{justify-content:center;max-width:340px;margin:0 auto 14px}
+.lp-wait{background:#fff;border:1px dashed var(--border);border-radius:16px;padding:26px 20px;text-align:center;font-size:13.5px;color:var(--text-muted);line-height:1.7}.lp-wait b{color:var(--text)}
+.lp-ft{margin-top:30px;font-size:12.5px;color:var(--text-muted);line-height:1.7;border:1px dashed var(--border);border-radius:12px;padding:13px 16px;background:#fff}
+.lp-ft .clv-report{font-size:12.5px}
+.clv-pk-r{border-top:1px dashed #bbf7d0;margin-top:9px;padding-top:9px}.clv-pk-r .lp-tg{margin-top:5px}.clv-pk-r .lp-tg span{background:#fff}
+@media(max-width:760px){.lp{padding:14px 16px 60px}.lp-hero{grid-template-columns:1fr;padding:24px 20px;gap:20px}.lp-hero h1{font-size:25px}.lp-in,.lp-3,.lp-2{grid-template-columns:minmax(0,1fr)}.lp-tabs{margin-right:-16px}.lp-tabs button{padding:11px 12px;font-size:14px}.lp-cta button{flex:1;padding:12px 8px;white-space:nowrap}.lt-r{grid-template-columns:104px 1fr 34px 96px;gap:6px;font-size:12.5px}.lt-r.nc{grid-template-columns:120px 1fr 44px}}
+.clv-chip{border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;color:var(--text-sub);font-size:13px;cursor:pointer;font-family:inherit}
+.clv-chip.on{background:#16a34a;color:#fff;border-color:#16a34a}
+.clv-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--text-sub)}
+.clv-cmts{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:6px}
+.clv-cmts-h{font-size:12px;font-weight:700;color:var(--text-sub)}
+.clv-cmt{font-size:13px;color:var(--text-sub);background:var(--bg);border-radius:10px;padding:7px 10px;line-height:1.5;display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.clv-cmt span{word-break:break-all}
+.clv-cmt .clv-cmt-who{display:inline-block;font-size:11px;font-weight:700;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:1px;word-break:keep-all}
+.clv-cmt .clv-report{white-space:nowrap;flex-shrink:0}
+.clv-lab-grow{display:flex;gap:14px;align-items:center;background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 10px,#f1f5f9 10px,#f1f5f9 20px);border-radius:12px;padding:16px;font-size:12.5px;color:var(--text-muted)}
+.clv-lab-grow b{display:block;color:var(--text-sub);font-size:14px}
+.clv-chip span{opacity:.75;font-weight:700}
+body{line-height:1.6}
+[hidden]{display:none!important}
+.navbar a{text-decoration:none;white-space:nowrap}
+.lp-bc a{color:#15803d;font-weight:600}
+.lp .lp-cta a,.lp .lp-cta button{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;line-height:1.5;text-align:center;border:1.5px solid #16a34a}
+.lp .lp-cta a{background:#16a34a;color:#fff}
+.lp-tabs a{padding:12px 16px;font-size:14.5px;font-weight:600;color:var(--text-muted);white-space:nowrap;border-bottom:2.5px solid transparent}
+.lp-tabs a:hover,.lp-tabs a:first-child{color:#15803d}.lp-tabs a:first-child{border-color:#16a34a}
+.lp-more{display:block;text-align:center;margin-top:12px;padding:12px;border:1.5px solid #bbf7d0;border-radius:12px;background:#fff}
+.lp a.lp-card{display:block;color:inherit;font-weight:400}.lp a.lp-card:hover{border-color:#16a34a}
+.lab-foot{text-align:center;color:var(--text-muted);font-size:13px;line-height:2;padding:0 16px 40px}.lab-foot a{margin:0 5px}
+@media(max-width:1180px){.navbar{padding:0 20px}.nav-logo-sub,.nav-badge{display:none}.nav-link{padding:7px 9px}}
+@media(max-width:960px){.navbar{height:auto;flex-wrap:wrap;gap:6px 10px;padding:10px 16px 0}.nav-logo-icon{width:34px;height:34px}.nav-logo-text{font-size:16px}
+.nav-links{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-right .btn-cta{display:none}.btn-login{padding:6px 12px;font-size:13px}.nav-link{padding:8px 10px;font-size:13.5px}.lp-s{scroll-margin-top:110px}}
+@media(max-width:760px){.lp .lp-cta a{flex:1;padding:12px 8px;white-space:nowrap}.lp-tabs a{padding:11px 12px;font-size:14px}}
