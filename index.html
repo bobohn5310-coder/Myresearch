@@ -5161,6 +5161,14 @@ sbClient.auth.onAuthStateChange((event, session) => {
   setTimeout(() => updateNavForAuth(session), 0);
   // 마이페이지에서 '학교 인증하러 가기'로 넘어온 경우 (주소 끝 ?verify=1)
   if(event === 'INITIAL_SESSION' && session && /[?&]verify=1/.test(location.search)) setTimeout(openVerify, 300);
+  // 검색용 연구실 페이지(lab/번호)에서 로그인·가입·클로버 남기기를 누르고 넘어온 경우 (주소의 ?open=)
+  const op = event === 'INITIAL_SESSION' && /[?&]open=(login|signup|vote)\b/.exec(location.search);
+  if(op) setTimeout(async () => {
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch(e) {}
+    if(op[1] !== 'vote'){ if(!session) openAuth(op[1]); return; }
+    const lab = navFromHash().lab;
+    if(lab){ await clvLoad(); clvOpenVote(lab); }
+  }, 300);
 });
 
 // Supabase Realtime 구독

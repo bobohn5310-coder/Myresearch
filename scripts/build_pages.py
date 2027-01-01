@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -68,7 +69,7 @@ def public_path(out_path):
     return out_path[:-len(".html")] if out_path.endswith(".html") else out_path
 
 
-def page(out_path, *, title, description, body, nav, updated=None, crumb=None, article=False, ads=True, ld_json=None):
+def page(out_path, *, title, description, body, nav, updated=None, crumb=None, article=False, ads=True):
     """공통 머리·메뉴·바닥을 씌워 out_path(사이트 루트 기준)에 쓴다."""
     depth = out_path.count("/")
     up = "../" * depth
@@ -88,8 +89,6 @@ def page(out_path, *, title, description, body, nav, updated=None, crumb=None, a
             "dateModified": updated, "inLanguage": "ko", "mainEntityOfPage": url,
             "publisher": {"@type": "Organization", "name": "마이리서치캘린더", "url": SITE + "/"},
         }, ensure_ascii=False) + "</script>\n"
-    if ld_json:  # 바깥에서 모은 글이 들어가므로 </script> 로 끊기지 않게 < 를 바꿔 쓴다
-        ld += '<script type="application/ld+json">' + json.dumps(ld_json, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
     ad = "<!-- 구글 애드센스 (광고) -->\n" + ADSENSE + "\n" if ads else ""
     doc = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -309,11 +308,7 @@ def _prof(p):
 
 
 def _span(a):
-    return f"{a[0]}년" if a[0] == a[1] else f"{a[0]}~{a[1]}년"
-
-
-def _short(a):
-    return f"{a[0]}년" if a[0] == a[1] else f"{a[0]}~{a[1] % 100:02d}년"   # 표 머리글용: 휴대폰에서 주제 칸이 좁아지지 않게 짧게
+    return f"{a[0]}년" if a[0] == a[1] else f"{a[0]}~{a[1] % 100:02d}년"
 
 
 def _link(url, text):
@@ -321,69 +316,148 @@ def _link(url, text):
 
 
 def _paper(p):
-    meta = " · ".join(x for x in (esc(p.get("venue") or ""), (p.get("date") or "")[:7].replace("-", "."),
-                                  f"인용 {p['cited']}회" if p.get("cited") else "") if x)
-    return f'<li>{_link(p.get("url"), esc(p["title"]))}<br><span class="muted">{meta}</span></li>'
+    d = (p.get("date") or "").split("-")
+    meta = " · ".join(x for x in (esc(p.get("venue") or ""), f"{d[0]}.{int(d[1])}" if len(d) > 1 else "",
+                                  f"인용 {p['cited']}회" if p.get("cited") else "",
+                                  _link(p["url"], "논문 보기 ↗") if p.get("url") else "") if x)
+    tags = "".join(f"<span>{esc(t)}</span>" for t in p.get("topics", [])[:4])
+    return f'<div class="lp-card"><div class="t">{esc(p["title"])}</div><div class="m">{meta}</div>' + (f'<div class="lp-tg">{tags}</div>' if tags else "") + "</div>"
 
 
-def _trend(t):
+def _diff(t):
     d = t["pct"] - t["before"]
-    return "늘었어요" if d >= 5 else "줄었어요" if d <= -5 else "비슷해요"
+    return 1 if d >= 5 else -1 if d <= -5 else 0
 
 
-def _lab_page(l, r, similar):
-    univ, short, slug, prof = l["univ"], l["short"], l["slug"], l["p"]
+def _clover(n, size):
+    path = "M0 0C-1-2-9-4-9-9C-9-12-5-13-3-12C-1.5-11.3 0-10 0-8.5 0-10 1.5-11.3 3-12 5-13 9-12 9-9 9-4 1-2 0 0Z"
+    return f'<svg width="{size}" height="{size}" viewBox="-14 -14 28 28" aria-hidden="true">' + "".join(
+        f'<path d="{path}" transform="rotate({r})" fill="{"#16a34a" if i < n else "#e2e8f0"}" stroke="#fff" stroke-width=".8"/>'
+        for i, r in enumerate((-45, 45, 135, 225))) + '<circle r="1.8" fill="#14532d"/></svg>'
+
+
+def lab_assets():
+    """연구실 화면 모양은 index.html 의 것을 그대로 가져와, 홈 디자인을 고치면 이 페이지도 따라가게 한다."""
+    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+
+    def cut(start, end):
+        i = src.find(start)
+        j = src.find(end, i + 1)
+        if i < 0 or j < 0:
+            sys.exit(f"index.html 에서 연구실 화면 모양을 찾지 못했어요: {start}")
+        return src[i:j].rstrip() + "\n"
+
+    rules = [l for l in src.splitlines() if re.match(r"\.clv-(row|cmts?|cmts-h|lab-grow|chip)(\.on)?[ {]", l)]
+    css = ("/* build_pages.py 가 index.html 에서 뽑아 만든 파일이에요. 직접 고치지 마세요. */\n"
+           + cut(":root {", "/* ── PAGES ── */") + cut("/* ── 🔬 연구실 페이지", "/* 작은 카드 목록") + "\n".join(rules) + """
+body{line-height:1.6}
+[hidden]{display:none!important}
+.navbar a{text-decoration:none;white-space:nowrap}
+.lp-bc a{color:#15803d;font-weight:600}
+.lp .lp-cta a,.lp .lp-cta button{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;line-height:1.5;text-align:center;border:1.5px solid #16a34a}
+.lp .lp-cta a{background:#16a34a;color:#fff}
+.lp-tabs a{padding:12px 16px;font-size:14.5px;font-weight:600;color:var(--text-muted);white-space:nowrap;border-bottom:2.5px solid transparent}
+.lp-tabs a:hover,.lp-tabs a:first-child{color:#15803d}.lp-tabs a:first-child{border-color:#16a34a}
+.lp-more{display:block;text-align:center;margin-top:12px;padding:12px;border:1.5px solid #bbf7d0;border-radius:12px;background:#fff}
+.lp a.lp-card{display:block;color:inherit;font-weight:400}.lp a.lp-card:hover{border-color:#16a34a}
+.lab-foot{text-align:center;color:var(--text-muted);font-size:13px;line-height:2;padding:0 16px 40px}.lab-foot a{margin:0 5px}
+@media(max-width:1180px){.navbar{padding:0 20px}.nav-logo-sub,.nav-badge{display:none}.nav-link{padding:7px 9px}}
+@media(max-width:960px){.navbar{height:auto;flex-wrap:wrap;gap:6px 10px;padding:10px 16px 0}.nav-logo-icon{width:34px;height:34px}.nav-logo-text{font-size:16px}
+.nav-links{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-right .btn-cta{display:none}.btn-login{padding:6px 12px;font-size:13px}.nav-link{padding:8px 10px;font-size:13.5px}.lp-s{scroll-margin-top:110px}}
+@media(max-width:760px){.lp .lp-cta a{flex:1;padding:12px 8px;white-space:nowrap}.lp-tabs a{padding:11px 12px;font-size:14px}}
+""")
+    with open(os.path.join(ROOT, "assets", "lab.css"), "w", encoding="utf-8") as f:
+        f.write(css)
+    js = open(os.path.join(ROOT, "assets", "lab.js"), encoding="utf-8").read()
+    return tuple(hashlib.sha1(x.encode()).hexdigest()[:8] for x in (css, js))   # 고치면 주소가 바뀌어 바로 반영된다
+
+
+LAB_NAV = """<nav class="navbar"><a class="nav-logo" href="/"><img class="nav-logo-icon" src="/assets/logo-144.png" alt="" width="44" height="44"><span><span class="nav-logo-text" style="font-weight:700;display:block">My Research Calendar</span><span class="nav-logo-sub" style="display:block;font-size:11px;color:var(--text-muted);text-align:center">나만의 연구 캘린더</span></span></a>
+<div class="nav-links"><a class="nav-link" href="/">홈</a><a class="nav-link" href="/#lights">🕯️ 불빛 지도</a><a class="nav-link" href="/#info">학회정보</a><a class="nav-link" href="/#news">국내연구소식</a><a class="nav-link active" href="/#clover">🍀 클로버 지수</a><a class="nav-link" href="/lab/">연구실 찾기</a></div>
+<div class="nav-right lab-nav-right"><a class="btn-login" href="/?open=login">로그인</a><a class="btn-cta" href="/?open=signup">무료로 시작하기 →</a></div></nav>"""
+
+
+def _lab_page(l, r, similar, ver):
+    """홈의 연구실 화면(index.html 의 labHtml)과 같은 모양으로, 내용이 HTML 에 들어 있는 페이지를 만든다."""
+    univ, short, slug, prof, i = l["univ"], l["short"], l["slug"], l["p"], l["id"]
+    tp, span, before = r["topics"], _span(r["span"]), r.get("span_before")
+    named = l.get("name") and l["name"] != f"{l['prof']} 연구실"
     title = f"{prof} 교수 연구실 - {short} {l['dept']}"
-    names = [t["name"] for t in r["topics"]]
-    span, before = _span(r["span"]), r.get("span_before")
-    lead = f"<b>{esc(univ)} {esc(l['dept'])} {esc(prof)} 교수</b>의 연구실 정보예요. "
-    if l.get("topic"):
-        lead += f"연구 분야는 <b>{esc(l['topic'])}</b>예요. "
-    lead += f"{span} 논문 {r['recent_count']}편 가운데 <b>{esc(names[0])}</b> 관련 논문이 가장 많았어요."
-    up = [t["name"] for t in r["topics"] if before and t["pct"] - t["before"] >= 5][:2]
+    desc = (f"{univ}({short}) {l['dept']} {prof} 교수{' ' + l['name'] if named else ' 연구실'}. 주요 연구 주제: {', '.join(t['name'] for t in tp[:3])}. "
+            f"{span} 논문 {r['recent_count']}편의 경향과 대표 논문, 연구 과제, 클로버·한줄평을 볼 수 있어요.")
+    url = f"{SITE}/lab/{i}"
+    intro = f"<b>{esc(univ)} {esc(l['dept'])} {esc(prof)} 교수</b>의 연구실이에요. " + (f"<b>{esc(l['topic'])}</b> 분야를 연구해요. " if l.get("topic") else "")
+    up = [t["name"] for t in tp if before and _diff(t) > 0][:2]
+    intro += f"{span}에는 <b>{esc(tp[0]['name'])}</b> 논문이 가장 많았어요."
     if up:
-        lead += f" {_span(before)}보다 비중이 늘어난 주제: <b>{esc(', '.join(up))}</b>."
-    info = [("지도교수", f"{esc(prof)} 교수"), ("소속", f'<a href="{slug}">{esc(univ)}</a> {esc(l["dept"])}')]
-    if l.get("name") and l["name"] != f"{l['prof']} 연구실":
-        info.insert(0, ("연구실", esc(l["name"])))
-    if l.get("topic"):
-        info.append(("연구 분야", esc(l["topic"])))
-    if re.match(r"https?://", l.get("homepage") or "", re.I):
-        info.append(("홈페이지", _link(l["homepage"], esc(re.sub(r"^https?://|/$", "", l["homepage"])))))
-    topics = "".join(f"<tr><td><b>{esc(t['name'])}</b></td><td>{t['n']}편 ({t['pct']}%)</td>"
-                     + (f"<td>{t['before']}%</td><td>{_trend(t)}</td>" if before else "") + "</tr>" for t in r["topics"])
-    years = r["years"]
-    body = [
-        f'<div class="lead">{lead}</div>',
-        '<div class="tbl"><table>' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in info) + "</table></div>",
-        f'<p><a class="cta" href="../#lab-{l["id"]}">🍀 이 연구실의 클로버·한줄평 보기 →</a></p>',
-        f"<h2>{esc(prof)} 교수 연구실은 요즘 무엇을 연구하나요?</h2>",
-        '<div class="tbl"><table><tr><th>주제</th><th>' + _short(r["span"]) + "</th>"
-        + (f"<th>{_short(before)}</th><th>변화</th>" if before else "") + "</tr>" + topics + "</table></div>",
-        '<p class="muted">괄호와 % 는 그 기간 논문에서 차지하는 비중이에요. 논문 제목과 키워드로 자동 분류했고, 한 논문이 여러 주제에 들어갈 수 있어요.</p>',
-        "<h2>연도별 논문 수</h2>",
-        '<div class="tbl"><table><tr>' + "".join(f"<th>{y}</th>" for y, _ in years) + "</tr><tr>" + "".join(f"<td>{n}편</td>" for _, n in years) + "</tr></table></div>",
-        f'<p class="muted">{esc(univ)} 소속으로 교신저자이거나 마지막 저자인 논문만 셌어요. 최근 논문은 늦게 집계될 수 있어요.</p>',
-        f"<h2>많이 인용된 최근 논문</h2><ul>{''.join(_paper(p) for p in r['top'][:3])}</ul>",
-    ]
-    seen = {p["title"] for p in r["top"][:3]}
-    latest = [p for p in r["latest"] if p["title"] not in seen][:3]
-    if latest:
-        body.append(f"<h2>새로 나온 논문</h2><ul>{''.join(_paper(p) for p in latest)}</ul>")
-    if similar:
-        body.append('<div class="related"><h2>비슷한 주제를 연구하는 연구실</h2><div class="cards">' + "".join(
-            f'<a href="{o["id"]}"><div class="t">{esc(o["p"])} 교수 연구실</div><div class="d">{esc(o["short"])} {esc(o["dept"])}<br>겹치는 주제: {esc(", ".join(c))}</div></a>'
-            for o, c in similar) + "</div></div>")
-    body.append(f'<p class="muted">학과·연구실 홈페이지의 공개 정보와 <a href="https://openalex.org" rel="noopener" target="_blank">OpenAlex</a> 공개 논문 정보로 자동 정리했어요 '
-                f'({r["updated"]} 기준). 빠지거나 잘못 연결된 내용이 있을 수 있어요. 교수님이나 연구실에서 수정·삭제를 원하시면 <a href="../contact">문의</a>로 알려 주세요.</p>')
-    path = f"lab/{l['id']}.html"
-    return page(path, title=title, nav="lab", updated=r["updated"], body="\n".join(body), ads=False,
-                description=f"{univ}({short}) {l['dept']} {prof} 교수 연구실의 연구 분야와 최근 논문 경향. 주요 주제: {', '.join(names[:3])}. {span} 논문 {r['recent_count']}편, 대표 논문과 홈페이지 정리.",
-                crumb=[("홈", ""), ("연구실 찾기", "lab/"), (univ, f"lab/{slug}"), (f"{prof} 교수 연구실", None)],
-                ld_json={"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "연구실 찾기", "item": f"{SITE}/lab/"},
-                    {"@type": "ListItem", "position": 2, "name": univ, "item": f"{SITE}/lab/{slug}"},
-                    {"@type": "ListItem", "position": 3, "name": f"{prof} 교수 연구실"}]}), r["updated"]
+        intro += f" {_span(before)}보다 비중이 늘어난 주제: <b>{esc(', '.join(up))}</b>."
+    home = l.get("homepage") or ""
+    kv = f"<b>지도교수</b><span>{esc(prof)} 교수</span><b>학교</b><span><a href=\"/lab/{slug}\">{esc(univ)}</a></span><b>학과</b><span>{esc(l['dept'])}</span>"
+    if re.match(r"https?://", home, re.I):
+        kv += f"<b>홈페이지</b><span>{_link(home, esc(re.sub(r'^https?://|/$', '', home)))}</span>"
+    bars = ""
+    for t in tp:
+        d = _diff(t) if before else 0
+        bars += f'<div class="lt-r{"" if before else " nc"}"><span>{esc(t["name"])}</span><div class="lt-b"><i style="width:{min(100, t["pct"])}%"></i></div>' + (
+            f'<b>{t["pct"]}%</b><span class="lt-c{" up" if d > 0 else ""}">{"▲ 늘었어요" if d > 0 else "▼ 줄었어요" if d < 0 else "비슷해요"} ({t["before"]}%)</span>' if before else f'<b>{t["n"]}편</b>') + "</div>"
+    top_n = max([1] + [n for _, n in r["years"]])
+    grants = "".join(f'<div class="lp-card"><div class="t">{esc(" · ".join(g["funders"]))}</div><div class="m">과제번호 {esc(g["no"])} · 논문 {g["n"]}편에 표기</div></div>' for g in r["grants"])
+    sim = "".join(f'<a class="lp-card" href="/lab/{o["id"]}"><h3>{esc(o["p"])} 교수 연구실</h3><span class="n">{esc(o["short"])} {esc(o["dept"])}</span><p><small>겹치는 주제</small>{esc(", ".join(c))}</p></a>' for o, c in similar)
+    crumbs = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "연구실 찾기", "item": f"{SITE}/lab/"},
+        {"@type": "ListItem", "position": 2, "name": univ, "item": f"{SITE}/lab/{slug}"},
+        {"@type": "ListItem", "position": 3, "name": f"{prof} 교수 연구실"}]}, ensure_ascii=False).replace("<", "\\u003c")
+    doc = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+{REDIRECT}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)} | 마이리서치캘린더</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마이리서치캘린더">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lab.css?v={ver[0]}">
+<script type="application/ld+json">{crumbs}</script>
+</head>
+<body data-lab="{i}">
+{LAB_NAV}
+<main class="lp">
+<div class="lp-bc"><a href="/#clover">🍀 클로버 지수</a> › <a href="/lab/{slug}">{esc(univ)}</a> › {esc(l['dept'])}</div>
+<section class="lp-hero"><div><div class="u">{esc(univ)} {esc(l['dept'])} · {esc(prof)} 교수</div><h1>{esc(l['name']) if named else esc(prof) + ' 교수 연구실'}</h1>
+<div class="lp-tags">{''.join(f"<span>{esc(t['name'])}</span>" for t in tp[:4])}</div>
+<div class="lp-cta"><a href="/?open=vote#lab-{i}" rel="nofollow">🍀 클로버 남기기</a><button class="sub" id="lab-save" aria-pressed="false">🔖 연구실 저장</button></div></div>
+<div class="lp-clv" id="lab-clv">{_clover(2, 56)}<b>클로버가 자라는 중이에요</b><span>n명이 모이면 인건비·지도·분위기·워라밸 평균이 공개돼요</span></div></section>
+<nav class="lp-tabs" aria-label="연구실 페이지 안에서 이동"><a href="#intro">소개</a><a href="#clover">클로버·한줄평</a><a href="#field">연구 분야</a><a href="#trend">논문 경향</a><a href="#paper">논문</a><a href="#grant">연구 과제</a></nav>
+<section class="lp-s" id="intro"><h2>연구실 소개</h2><div class="lp-in"><div class="lp-card"><p>{intro}</p></div><div class="lp-card lp-kv">{kv}</div></div></section>
+<section class="lp-s" id="clover"><h2>클로버·한줄평</h2><p class="sub">연구실을 겪어 본 사람들이 남긴 이야기예요</p><div id="lab-clv-body"><div class="clv-lab-grow">{_clover(2, 44)}<div><b>아직 공개 전이에요</b><span>n명이 모이면 클로버 평균과 한줄평이 여기에 보여요</span></div></div></div></section>
+<section class="lp-s" id="field"><h2>대표 연구 분야</h2><p class="sub">{span} 논문 {r['recent_count']}편에서 많이 나온 주제예요</p><div class="lp-3">{''.join(f'<div class="lp-card"><h3>{esc(t["name"])}</h3><span class="n">논문 {t["n"]}편</span><p><small>많이 인용된 논문</small>{esc(t["example"])}</p></div>' for t in tp[:3])}</div></section>
+<section class="lp-s" id="trend"><h2>논문 경향</h2><p class="sub">{f'{_span(before)}과 {span}을 비교했어요' if before else f'{span} 논문 기준이에요'}</p><div class="lp-2"><div class="lp-card"><div class="lp-ct">주제별 비중</div>{bars}<div class="lt-n">{f'괄호 안은 {_span(before)} 비중이에요. ' if before else ''}논문 제목과 키워드로 자동 분류했고, 한 논문이 여러 주제에 들어갈 수 있어요.</div></div>
+<div class="lp-card"><div class="lp-ct">연도별 논문 수 (편)</div><div class="lp-bars">{''.join(f'<div>{n}<i style="height:{round(n / top_n * 118)}px"></i></div>' for _, n in r['years'])}</div><div class="lp-x">{''.join(f'<span>{y}</span>' for y, _ in r['years'])}</div><div class="lt-n">이 학교 소속으로 교수님이 교신저자이거나 마지막 저자인 논문만 셌어요. 최근 논문은 늦게 집계될 수 있어요.</div></div></div></section>
+<section class="lp-s" id="paper"><h2>논문</h2><p class="sub">{span} 논문 기준이에요</p><div class="lp-seg"><button class="clv-chip on" data-papers="top">많이 인용된 논문</button><button class="clv-chip" data-papers="new">최신 논문</button></div>
+<div class="lp-l" id="lab-p-top">{''.join(_paper(p) for p in r['top'][:5])}</div><div class="lp-l" id="lab-p-new" hidden>{''.join(_paper(p) for p in r['latest'][:5])}</div><a class="lp-more" href="/#lab-{i}">논문 더 보기 →</a></section>
+<section class="lp-s" id="grant"><h2>연구 과제</h2><p class="sub">{span} 논문에 두 번 이상 적힌 국내 지원 과제예요</p>{f'<div class="lp-l">{grants}</div>' if grants else '<div class="lp-wait">논문에서 확인된 국내 과제가 아직 없어요.</div>'}</section>
+{f'<section class="lp-s"><h2>비슷한 주제를 연구하는 연구실</h2><p class="sub">최근 논문 주제가 많이 겹치는 곳이에요</p><div class="lp-3">{sim}</div></section>' if sim else ''}
+<div class="lp-ft">학과·연구실 홈페이지의 공개 정보로 등록했어요. 논문·과제번호는 <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> 공개 논문 정보에서 자동으로 모아요 ({r['updated']} 기준). 빠지거나 잘못 분류된 내용이 있을 수 있어요. 정보 수정·삭제를 원하시면 <a href="/contact">문의</a>로 알려 주세요.</div>
+</main>
+<footer class="lab-foot"><a href="/">홈</a>·<a href="/lab/">연구실 찾기</a>·<a href="/conferences">학회 일정표</a>·<a href="/guide/">연구 가이드</a>·<a href="/about">소개</a>·<a href="/contact">문의</a>·<a href="/terms">이용약관</a>·<a href="/privacy">개인정보처리방침</a><br>© {TODAY.year} My Research Calendar</footer>
+<script src="/assets/lab.js?v={ver[1]}" defer></script>
+</body>
+</html>
+"""
+    path = f"lab/{i}.html"
+    os.makedirs(os.path.join(ROOT, "lab"), exist_ok=True)
+    with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
+        f.write(doc)
+    return path, r["updated"]
 
 
 def build_labs():
@@ -408,7 +482,7 @@ def build_labs():
             common = [t for t in pct[i] if t in other]
             if j != i and common:
                 scored.append((-sum(min(pct[i][t], other[t]) for t in common), j, common[:3]))
-        return [(by_id[j], c) for _, j, c in sorted(scored)[:4]]
+        return [(by_id[j], c) for _, j, c in sorted(scored)[:3]]
 
     # 숨기거나 지운 연구실의 페이지가 남지 않게 매번 비우고 다시 만든다
     d = os.path.join(ROOT, "lab")
@@ -416,7 +490,8 @@ def build_labs():
         for name in os.listdir(d):
             if name.endswith(".html"):
                 os.remove(os.path.join(d, name))
-    out = [_lab_page(by_id[i], r, similar(i)) for i, r in sorted(research.items())]
+    ver = lab_assets()
+    out = [_lab_page(by_id[i], r, similar(i), ver) for i, r in sorted(research.items())]
 
     univs = {}
     for l in labs:
