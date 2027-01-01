@@ -612,7 +612,9 @@ def add_topic_tags(row):
 
 # ─────────────────────────── 소스 5: 국립중앙도서관 연구정보서비스(RINK) 학회/행사 ───────────────────────────
 # 국내외 학술행사 목록. 국내 학회 대부분이 여기에 올라온다. 이공계·의학 분야만 가져온다.
-RINK_URL = "https://www.nl.go.kr/rink/contents/R11101000000.do"
+# 2026년 12월 말부터 목록이 '진행중'과 '예정'으로 나뉘었다. 다가오는 학회는 대부분 '예정'에 있다.
+RINK_URLS = ["https://www.nl.go.kr/rink/contents/R11103000000.do",   # 예정
+             "https://www.nl.go.kr/rink/contents/R11101000000.do"]   # 진행중
 RINK_ROW_RE = re.compile(r'<li class="board_tr board_td">(.*?)</li>', re.S)
 HANGUL_RE = re.compile(r"[가-힣]")
 RINK_NOT_CONF_RE = re.compile(r"(교육|강좌|강의|과정)\s*$|페스티벌|박람회|전시회")
@@ -665,53 +667,54 @@ def collect_rink(cache_path=None, page_size=100, max_pages=10, delay=1.0):
         except (OSError, ValueError):
             pass
     seen, out, skipped = set(), [], collections.Counter()
-    for page in range(1, max_pages + 1):
-        url = f"{RINK_URL}?page={page}&pageSize={page_size}&ordFld=regdtASC&ordBy=asc"
-        try:
-            html_text = http_get(url, timeout=30).decode("utf-8", "replace")
-        except Exception as e:
-            print(f"[rink] {page}쪽 실패: {e}", file=sys.stderr)
-            break
-        items = [x for x in parse_rink_rows(html_text) if x["id"] not in seen]
-        if not items:
-            break
-        for x in items:
-            seen.add(x["id"])
-            field = rink_field(x["code"])
-            korean = bool(HANGUL_RE.search(x["title"])) or is_korea(x["location"]) or bool(HANGUL_RE.search(x["location"]))
-            if not field or not korean:
-                skipped["분야 밖" if not field else "해외"] += 1
-                continue
-            start, end = parse_one_date(x["start"]), parse_one_date(x["end"])
-            if not start or not end or end < TODAY:
-                continue
-            title, org = x["title"], ""
-            m = re.match(r"^\[([^\]]+)\]\s*(.*)$", title)
-            if m:
-                org, title = m.group(1).strip(), m.group(2).strip() or title
-            if RINK_NOT_CONF_RE.search(title):
-                skipped["교육·강좌"] += 1
-                continue
-            if RINK_NOT_STEM_RE.search(f"{org} {title}"):
-                skipped["이공계 아님"] += 1
-                continue
-            if field == "eng" and RINK_ENERGY_RE.search(f"{org} {title}"):
-                field = "energy"
-            # '2026 추계학술대회'처럼 학회 이름이 빠진 제목은 앞에 학회 이름을 붙인다
-            if org and org not in title and not re.search(r"[A-Z]{2,}", title):
-                title = f"{org} {title}"
-            out.append({
-                "type": "conf", "field": field, "title": clean(title, 200), "org": clean(org or x["cat"], 200),
-                "start_date": start.isoformat(), "end_date": end.isoformat(), "date": None,
-                "abstract_deadline": None, "registration_deadline": None,
-                "content": clean(f"{org} · {x['cat']}" if org else x["cat"], 300),
-                "url": "", "tags": ",".join(["국내개최" if (HANGUL_RE.search(x["location"]) or is_korea(x["location"])
-                                  or (HANGUL_RE.search(x["title"]) and "online" in x["location"].lower())) else "해외",
-                                 x["cat"].split(",")[0].strip()]),
-                "location": x["location"], "source": "rink", "external_id": f"rink:{x['id']}",
-                "_detail": f"{RINK_URL}?schM=view&recKey={x['id']}",
-            })
-        time.sleep(delay)
+    for base in RINK_URLS:
+        for page in range(1, max_pages + 1):
+            url = f"{base}?page={page}&pageSize={page_size}&ordFld=regdtASC&ordBy=asc"
+            try:
+                html_text = http_get(url, timeout=30).decode("utf-8", "replace")
+            except Exception as e:
+                print(f"[rink] {page}쪽 실패: {e}", file=sys.stderr)
+                break
+            items = [x for x in parse_rink_rows(html_text) if x["id"] not in seen]
+            if not items:
+                break
+            for x in items:
+                seen.add(x["id"])
+                field = rink_field(x["code"])
+                korean = bool(HANGUL_RE.search(x["title"])) or is_korea(x["location"]) or bool(HANGUL_RE.search(x["location"]))
+                if not field or not korean:
+                    skipped["분야 밖" if not field else "해외"] += 1
+                    continue
+                start, end = parse_one_date(x["start"]), parse_one_date(x["end"])
+                if not start or not end or end < TODAY:
+                    continue
+                title, org = x["title"], ""
+                m = re.match(r"^\[([^\]]+)\]\s*(.*)$", title)
+                if m:
+                    org, title = m.group(1).strip(), m.group(2).strip() or title
+                if RINK_NOT_CONF_RE.search(title):
+                    skipped["교육·강좌"] += 1
+                    continue
+                if RINK_NOT_STEM_RE.search(f"{org} {title}"):
+                    skipped["이공계 아님"] += 1
+                    continue
+                if field == "eng" and RINK_ENERGY_RE.search(f"{org} {title}"):
+                    field = "energy"
+                # '2026 추계학술대회'처럼 학회 이름이 빠진 제목은 앞에 학회 이름을 붙인다
+                if org and org not in title and not re.search(r"[A-Z]{2,}", title):
+                    title = f"{org} {title}"
+                out.append({
+                    "type": "conf", "field": field, "title": clean(title, 200), "org": clean(org or x["cat"], 200),
+                    "start_date": start.isoformat(), "end_date": end.isoformat(), "date": None,
+                    "abstract_deadline": None, "registration_deadline": None,
+                    "content": clean(f"{org} · {x['cat']}" if org else x["cat"], 300),
+                    "url": "", "tags": ",".join(["국내개최" if (HANGUL_RE.search(x["location"]) or is_korea(x["location"])
+                                      or (HANGUL_RE.search(x["title"]) and "online" in x["location"].lower())) else "해외",
+                                     x["cat"].split(",")[0].strip()]),
+                    "location": x["location"], "source": "rink", "external_id": f"rink:{x['id']}",
+                    "_detail": f"{base}?schM=view&recKey={x['id']}",
+                })
+            time.sleep(delay)
     # 상세 페이지의 '상세 URL'(학회 홈페이지)을 읽는다. 지난번에 읽은 것은 다시 받지 않는다.
     fetched = 0
     for r in out:
@@ -737,10 +740,16 @@ def collect_rink(cache_path=None, page_size=100, max_pages=10, delay=1.0):
 def dedupe(rows):
     """같은 ID, 또는 같은 이름과 시작일인 학회는 하나만 남긴다.
     WikiCFP는 한 학회의 세부 세션을 따로 올리기도 하고, ccfddl과 겹치기도 한다 (먼저 온 ccfddl을 남김)."""
-    seen, out = set(), []
+    seen, out, abbrs = set(), [], set()
     for r in rows:
         if not r["title"]:
             continue
+        # 직접 적어 둔 'KCS 2027 (제34회 …)'와 RINK의 '제 34회 … (KCS 2027)'처럼 약어와 시작일이 같으면 같은 학회다
+        abbr = {(a.lower(), r["start_date"]) for a in re.findall(r"\b[A-Za-z]{3,}(?= 20\d\d\b)", r["title"])}
+        if r["source"] == "rink" and abbr & abbrs:
+            continue
+        if r["source"] == "curated":
+            abbrs |= abbr
         keys = {r["external_id"], (re.sub(r"\s+", " ", r["title"]).strip().lower(), r["start_date"])}
         if keys & seen:
             continue
@@ -757,7 +766,11 @@ def main():
     ap.add_argument("--skip-wikicfp", action="store_true")
     args = ap.parse_args()
 
-    rows = collect_ccfddl(args.ccfddl_dir) + collect_curated() + collect_rink(cache_path=args.out)
+    rink = collect_rink(cache_path=args.out)
+    if not rink:
+        rink = previous_rows(args.out, "rink")
+        print(f"::warning::국내 학회(RINK)를 한 건도 받지 못해 지난 결과 {len(rink)}건을 그대로 써요. 사이트 주소나 형식이 바뀌었는지 확인해 주세요.")
+    rows = collect_ccfddl(args.ccfddl_dir) + collect_curated() + rink
     if not args.skip_wikicfp:
         wiki = collect_wikicfp()
         if not wiki:

@@ -252,6 +252,15 @@ def build_conferences():
             sections.append((f"f-{f}", FIELD_LABEL[f], lst))
     korea = sorted([c for c in confs if "국내개최" in (c.get("tags") or "").split(",")], key=lambda c: (c["_start"], c["title"]))
     years = _year_label(confs)
+    # 월별·IEEE 모음은 이름만 짧게 보여 준다. WikiCFP 는 이름에 IEEE 를 붙여 모집하는 행사가 많아 뺀다.
+    known = sorted([c for c in confs if c.get("source") != "wikicfp"], key=lambda c: (c["_start"], c["title"]))
+    ieee = [c for c in known if "IEEE" in f"{c['title']} {c.get('org') or ''}"]
+    months = {}
+    for c in known:
+        months.setdefault((c["_start"].year, c["_start"].month), []).append(c)
+
+    def brief(lst):
+        return ", ".join(f"{esc(re.sub(r' [(].*[)]$', '', c['title']))}({c['_start'].month}/{c['_start'].day})" for c in lst)
 
     def when(c):
         s = _fmt(c["_start"])
@@ -273,32 +282,35 @@ def build_conferences():
         '<a href="guide/conference-deadline-timezone">학회 마감 시간, 한국 시간으로 언제일까?</a>에 정리했어요.</p>'
         '<p>마감과 일정은 학회 사정으로 바뀔 수 있으니, 제출 전에는 꼭 학회 공식 사이트(학회 이름 링크)에서 확인하세요.</p></div>',
         '<p>필요한 분야로 바로 가기: ' + " · ".join(f'<a href="#{i}">{label} ({len(lst)})</a>' for i, label, lst in sections)
-        + f' · <a href="#korea">한국에서 열리는 학회 ({len(korea)})</a></p>',
+        + f' · <a href="#korea">국내 학회 ({len(korea)})</a> · <a href="#ieee">IEEE 학회 ({len(ieee)})</a> · <a href="#month">월별 보기</a></p>',
         f'<h2 id="soon">✍️ 120일 안에 마감되는 학회 ({len(soon)})</h2>',
         "<p>초록 마감과 논문 투고 마감 중 더 빠른 날짜 순서예요. 학회 이름 옆 CCF·CORE 표시는 컴퓨터 분야 학회 등급이에요"
         ' (<a href="guide/conference-rankings">등급 읽는 법</a>).</p>',
         '<div class="tbl conf"><table><tr><th>다음 마감</th><th>학회</th><th>분야</th><th>개최</th></tr>' + soon_rows + "</table></div>",
     ]
-    for i, label, lst in sections + [("korea", "한국에서 열리는", korea)]:
+    for i, label, lst in [("korea", "국내(한국 개최)", korea)] + sections:
         trs = "".join(
             f"<tr><td style=\"white-space:nowrap\">{when(c)}</td><td>{_name(c)} {_tags(c)}</td><td>{esc(c.get('location') or '-')}</td>"
             f"<td class=\"d{'' if c['_abs'] or c['_paper'] else ' none'}\">{'초록 마감 ' + _fmt(c['_abs']) + '<br>' if c['_abs'] else ''}{'투고 마감 ' + _fmt(c['_paper']) if c['_paper'] else ('' if c['_abs'] else '-')}</td></tr>"
             for c in lst)
         parts.append(f'<h2 id="{i}">{years} {label} 학회 일정 ({len(lst)})</h2>')
         if i == "korea":
-            parts.append("<p>서울·부산·제주 등 국내에서 열리는 국제학회와 국내 학술대회만 다시 모았어요.</p>")
+            parts.append("<p>서울·부산·제주 등 국내에서 열리는 학회의 춘계·추계·동계 학술대회와 국제학회를 모았어요.</p>")
         parts.append('<div class="tbl conf"><table><tr><th>개최일</th><th>학회</th><th>장소</th><th>마감</th></tr>' + trs + "</table></div>")
+    parts.append(f'<h2 id="ieee">{years} IEEE 학회 일정 ({len(ieee)})</h2><p>IEEE가 열거나 함께 여는 학회예요. 괄호 안은 시작하는 날이고, 마감은 위의 분야별 표에 있어요.</p><p>{brief(ieee)}</p>')
+    parts.append('<h2 id="month">월별 학회 일정</h2><p>몇 월에 어떤 학회가 열리는지 주요 학회만 모았어요. 괄호 안은 시작하는 날이에요.</p>'
+                 + "".join(f"<h3>{y}년 {m}월 학회 ({len(lst)})</h3><p>{brief(lst)}</p>" for (y, m), lst in sorted(months.items())))
     parts.append(
         '<h2>이 일정표는 어떻게 만들어지나요?</h2>'
         '<p>컴퓨터·AI 분야는 연구자들이 함께 관리하는 공개 마감 목록(ccf-deadlines), 그 밖의 분야는 WikiCFP 등 공개 학술행사 공지에서 매일 모으고, '
         '국내 학회와 빠진 학회는 운영자가 직접 확인해 넣어요. 끝난 학회는 자동으로 빠져요. '
         '빠진 학회나 틀린 날짜를 발견하면 <a href="contact">문의</a>나 홈의 “빠진 학회 알려 주기”로 알려 주세요.</p>'
         '<p><a class="cta" href="./">내 분야 학회만 모아 보고 D-day 알림 받기 →</a></p>')
-    return [(page("conferences.html", title=f"{years} 학회 일정·초록 마감 총정리", nav="conferences",
+    return [(page("conferences.html", title=f"{years} 국내·해외 학회 일정·초록 마감 총정리", nav="conferences",
                   updated=TODAY.isoformat(), body="\n".join(parts),
-                  description=f"{years} 국내외 학회 {len(confs)}개의 초록·논문 마감과 개최 일정을 매일 갱신해요."
+                  description=f"{years} 국내·해외 학회 {len(confs)}개의 초록·논문 마감과 개최 일정을 매일 갱신해요."
                               + (f" 곧 마감: {names}." if (names := _top_names(soon)) else "")
-                              + f" AI·컴퓨터, 반도체, 생명·의학, 에너지 분야와 한국 개최 학회 {len(korea)}개를 한눈에."),
+                              + f" AI·컴퓨터, 반도체, 생명·의학, 에너지 분야와 국내 학회 {len(korea)}개, IEEE 학회, 월별 일정까지 한눈에."),
              TODAY.isoformat())]
 
 
