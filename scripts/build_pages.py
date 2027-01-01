@@ -189,7 +189,8 @@ def _dday(d):
 
 
 def _tags(c):
-    keep = [t for t in (c.get("tags") or "").split(",") if t and (t.startswith(("CCF-", "CORE-")) or t in ("국내개최",))]
+    """등급·국내개최와 함께 '반도체', '인공지능' 같은 한글 주제도 보여 준다 (한글 주제어로 찾는 사람이 많다)"""
+    keep = [t for t in (c.get("tags") or "").split(",") if t and t != "해외"]
     return "".join(f'<span class="tag">{esc(t)}</span>' for t in keep)
 
 
@@ -203,6 +204,30 @@ def _name(c):
     return title + sub
 
 
+def _same_event(rows):
+    """WikiCFP 에는 같은 학회가 'IMIP 2027', 'SPIE IMIP 2027' 처럼 이름만 바꿔 두 번 올라온다.
+    정식 이름과 시작일이 같으면 짧은 이름 하나만 보여 준다."""
+    best = {}
+    for c in rows:
+        k = ((c.get("org") or c["title"]).lower(), c["start_date"]) if c.get("source") == "wikicfp" else c["external_id"]
+        if k not in best or len(c["title"]) < len(best[k]["title"]):
+            best[k] = c
+    return list(best.values())
+
+
+def _year_label(confs):
+    """제목에 쓸 연도. 다음 해 학회가 열에 하나는 돼야 '2026~2027' 처럼 함께 적는다."""
+    later = sum(c["_start"].year > TODAY.year for c in confs)
+    return f"{TODAY.year}~{TODAY.year + 1}" if later * 10 >= len(confs) else str(TODAY.year)
+
+
+def _top_names(soon):
+    """검색 결과 설명에 넣을, 마감이 가까운 대표 학회"""
+    # 구글에 저장된 설명은 며칠 늦게 바뀌므로 일주일 넘게 남은 마감만 쓴다
+    top = [c for c in soon if (c["_next"] - TODAY).days >= 7 and {"CCF-A", "CORE-A*"} <= set((c.get("tags") or "").split(","))]
+    return ", ".join(f"{re.sub(r' 20[0-9][0-9]$', '', c['title'])}({c['_next'].month}/{c['_next'].day})" for c in top[:4])
+
+
 def build_conferences():
     rows = json.load(open(os.path.join(ROOT, "data", "conferences.json"), encoding="utf-8"))
     confs = []
@@ -214,9 +239,19 @@ def build_conferences():
         c["_start"], c["_end"], c["_next"] = start, end, min(dl) if dl else None
         c["_abs"], c["_paper"] = _d(c.get("abstract_deadline")), _d(c.get("date"))
         confs.append(c)
+    confs = _same_event(confs)
 
     soon = sorted([c for c in confs if c["_next"] and (c["_next"] - TODAY).days <= 120], key=lambda c: (c["_next"], c["title"]))
-    by_field = {f: sorted([c for c in confs if c.get("field") == f], key=lambda c: (c["_start"], c["title"])) for f in FIELD_ORDER}
+    sections = []   # (주소 표시, 제목, 학회들). 공학은 많이 찾는 반도체·디스플레이를 따로 떼어 보여 준다
+    for f in FIELD_ORDER:
+        lst = sorted([c for c in confs if c.get("field") == f], key=lambda c: (c["_start"], c["title"]))
+        if f == "eng":
+            chip = [c for c in lst if {"반도체", "디스플레이"} & set((c.get("tags") or "").split(","))]
+            sections += [("f-chip", "반도체·디스플레이", chip), ("f-eng", "재료·로봇·공학", [c for c in lst if c not in chip])]
+        else:
+            sections.append((f"f-{f}", FIELD_LABEL[f], lst))
+    korea = sorted([c for c in confs if "국내개최" in (c.get("tags") or "").split(",")], key=lambda c: (c["_start"], c["title"]))
+    years = _year_label(confs)
 
     def when(c):
         s = _fmt(c["_start"])
@@ -227,35 +262,43 @@ def build_conferences():
         f"<td>{_name(c)} {_tags(c)}</td><td>{esc(FIELD_LABEL.get(c.get('field'), ''))}</td><td>{when(c)}<br><span class=\"muted\">{esc(c.get('location') or '')}</span></td></tr>"
         for c in soon)
     parts = [
+        # 휴대폰에서는 표 네 칸이 너무 좁아져 학회 하나를 한 묶음으로 쌓아 보여 준다
+        '<style>h2{scroll-margin-top:72px}.conf .d{white-space:nowrap}'
+        '@media(max-width:600px){h2{scroll-margin-top:104px}.conf table,.conf tbody,.conf tr,.conf td{display:block}.conf tr:first-child{display:none}'
+        '.conf tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.conf td{border:0;padding:2px 0}.conf td.none{display:none}}</style>',
         '<div class="lead">국내외 학회의 <b>초록·논문 투고 마감</b>과 <b>개최 일정</b>을 분야별로 한 페이지에 모았어요. '
         f'매일 새벽 자동으로 갱신되며, 지금 목록은 <b>{TODAY.year}년 {TODAY.month}월 {TODAY.day}일</b> 기준 다가오는 학회 {len(confs)}개예요.</div>',
         '<div class="tip"><p><b>마감 날짜 읽는 법</b> — 해외 학회 마감은 대부분 현지 시간이나 AoE(지구 마지막 시간대) 기준이라, '
         '한국 시간으로는 하루 늦게 끝나는 경우가 많아요. 자세한 계산법은 '
         '<a href="guide/conference-deadline-timezone">학회 마감 시간, 한국 시간으로 언제일까?</a>에 정리했어요.</p>'
         '<p>마감과 일정은 학회 사정으로 바뀔 수 있으니, 제출 전에는 꼭 학회 공식 사이트(학회 이름 링크)에서 확인하세요.</p></div>',
-        '<p>필요한 분야로 바로 가기: ' + " · ".join(f'<a href="#f-{f}">{FIELD_LABEL[f]} ({len(by_field[f])})</a>' for f in FIELD_ORDER) + "</p>",
+        '<p>필요한 분야로 바로 가기: ' + " · ".join(f'<a href="#{i}">{label} ({len(lst)})</a>' for i, label, lst in sections)
+        + f' · <a href="#korea">한국에서 열리는 학회 ({len(korea)})</a></p>',
         f'<h2 id="soon">✍️ 120일 안에 마감되는 학회 ({len(soon)})</h2>',
         "<p>초록 마감과 논문 투고 마감 중 더 빠른 날짜 순서예요. 학회 이름 옆 CCF·CORE 표시는 컴퓨터 분야 학회 등급이에요"
         ' (<a href="guide/conference-rankings">등급 읽는 법</a>).</p>',
-        '<div class="tbl"><table><tr><th>다음 마감</th><th>학회</th><th>분야</th><th>개최</th></tr>' + soon_rows + "</table></div>",
+        '<div class="tbl conf"><table><tr><th>다음 마감</th><th>학회</th><th>분야</th><th>개최</th></tr>' + soon_rows + "</table></div>",
     ]
-    for f in FIELD_ORDER:
-        lst = by_field[f]
+    for i, label, lst in sections + [("korea", "한국에서 열리는", korea)]:
         trs = "".join(
             f"<tr><td style=\"white-space:nowrap\">{when(c)}</td><td>{_name(c)} {_tags(c)}</td><td>{esc(c.get('location') or '-')}</td>"
-            f"<td>{'초록 ' + _fmt(c['_abs']) + '<br>' if c['_abs'] else ''}{'투고 ' + _fmt(c['_paper']) if c['_paper'] else ('' if c['_abs'] else '-')}</td></tr>"
+            f"<td class=\"d{'' if c['_abs'] or c['_paper'] else ' none'}\">{'초록 마감 ' + _fmt(c['_abs']) + '<br>' if c['_abs'] else ''}{'투고 마감 ' + _fmt(c['_paper']) if c['_paper'] else ('' if c['_abs'] else '-')}</td></tr>"
             for c in lst)
-        parts.append(f'<h2 id="f-{f}">{FIELD_LABEL[f]} 학회 ({len(lst)})</h2>')
-        parts.append('<div class="tbl"><table><tr><th>개최일</th><th>학회</th><th>장소</th><th>마감</th></tr>' + trs + "</table></div>")
+        parts.append(f'<h2 id="{i}">{years} {label} 학회 일정 ({len(lst)})</h2>')
+        if i == "korea":
+            parts.append("<p>서울·부산·제주 등 국내에서 열리는 국제학회와 국내 학술대회만 다시 모았어요.</p>")
+        parts.append('<div class="tbl conf"><table><tr><th>개최일</th><th>학회</th><th>장소</th><th>마감</th></tr>' + trs + "</table></div>")
     parts.append(
         '<h2>이 일정표는 어떻게 만들어지나요?</h2>'
         '<p>컴퓨터·AI 분야는 연구자들이 함께 관리하는 공개 마감 목록(ccf-deadlines), 그 밖의 분야는 WikiCFP 등 공개 학술행사 공지에서 매일 모으고, '
         '국내 학회와 빠진 학회는 운영자가 직접 확인해 넣어요. 끝난 학회는 자동으로 빠져요. '
         '빠진 학회나 틀린 날짜를 발견하면 <a href="contact">문의</a>나 홈의 “빠진 학회 알려 주기”로 알려 주세요.</p>'
         '<p><a class="cta" href="./">내 분야 학회만 모아 보고 D-day 알림 받기 →</a></p>')
-    return [(page("conferences.html", title=f"{TODAY.year}~{TODAY.year + 1} 학회 일정·초록 마감 총정리", nav="conferences",
+    return [(page("conferences.html", title=f"{years} 학회 일정·초록 마감 총정리", nav="conferences",
                   updated=TODAY.isoformat(), body="\n".join(parts),
-                  description=f"AI·컴퓨터, 반도체·공학, 생명·의학, 에너지, 양자 분야 국내외 학회 {len(confs)}개의 초록·논문 마감과 개최 일정을 매일 갱신해 한 페이지에 정리했어요."),
+                  description=f"{years} 국내외 학회 {len(confs)}개의 초록·논문 마감과 개최 일정을 매일 갱신해요."
+                              + (f" 곧 마감: {names}." if (names := _top_names(soon)) else "")
+                              + f" AI·컴퓨터, 반도체, 생명·의학, 에너지 분야와 한국 개최 학회 {len(korea)}개를 한눈에."),
              TODAY.isoformat())]
 
 

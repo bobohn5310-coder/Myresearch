@@ -433,6 +433,20 @@ METALGRASS_SITES = [
 DATE_RE = re.compile(r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+(?:19|20)\d\d")
 
 
+# metalgrass 는 개최지 바로 뒤에 행사 소개글이 붙어 나와서, 나라 이름까지만 남긴다
+PLACE_COUNTRY_RE = re.compile(
+    r"^(.{0,80}?\b(?:South Korea|Korea|Japan|China|Taiwan|Hong Kong|Singapore|Thailand|Vietnam|Malaysia|Indonesia|India|Australia|New Zealand|"
+    r"USA|US|United States|Canada|Mexico|Brazil|Colombia|Chile|Argentina|UK|United Kingdom|Ireland|Germany|France|Spain|Portugal|Italy|Greece|"
+    r"(?:The )?Netherlands|Belgium|Luxembourg|Switzerland|Austria|Denmark|Sweden|Norway|Finland|Poland|Czech Republic|Czechia|Hungary|Romania|"
+    r"Croatia|Slovenia|Estonia|Lithuania|Latvia|Turkey|Türkiye|Israel|UAE|United Arab Emirates|Saudi Arabia|Qatar|Egypt|South Africa|Morocco))"
+    r"(?=\s+[A-Z0-9])")
+
+
+def trim_place(where):
+    m = PLACE_COUNTRY_RE.match(where)
+    return m.group(1) if m else where
+
+
 def parse_metalgrass(html_text, base, field, tags):
     rows = []
     blocks = re.split(r"<h2[^>]*>", html_text)[1:]
@@ -452,6 +466,7 @@ def parse_metalgrass(html_text, base, field, tags):
             continue
         where = re.search(r"Where:(.*?)</span>", b, re.S)
         where = re.sub(r"^Where\s*:?\s*", "", clean(where.group(1), 120).strip(" :")) if where else ""
+        where = trim_place(where)
         url = href if href.startswith("http") else base + href
         rows.append({
             "type": "conf", "field": field, "title": title, "org": title,
