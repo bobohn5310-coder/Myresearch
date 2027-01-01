@@ -7,9 +7,11 @@
   content/pages/*.html   : 소개·문의 같은 고정 페이지 (맨 위 --- 사이에 제목·설명)
   content/guide/*.html   : 연구 가이드 글. 목록 페이지 guide/index.html 은 자동으로 만든다
   data/conferences.json  : 학회 일정표 conferences.html (매일 학회 수집 뒤 다시 만든다)
+  data/clover-labs/public-labs.json + data/lab-research/ : 연구실별 페이지 lab/번호.html, 학교별 목록 lab/*.html
 
 사용법
   python scripts/build_pages.py            # 전부 다시 만들고 sitemap.xml 도 갱신
+  python scripts/build_pages.py --refresh-labs   # 공개 연구실 목록을 사이트에서 새로 받은 뒤 만든다
 외부 라이브러리 없이 파이썬 표준 라이브러리만 쓴다.
 """
 from __future__ import annotations
@@ -20,6 +22,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://myresearchcal.com"
@@ -29,6 +32,7 @@ TODAY = dt.datetime.now(KST).date()
 NAV = [
     ("home", "", "홈"),
     ("conferences", "conferences", "학회 일정표"),
+    ("lab", "lab/", "연구실 찾기"),
     ("guide", "guide/", "연구 가이드"),
     ("about", "about", "소개"),
     ("contact", "contact", "문의"),
@@ -64,7 +68,7 @@ def public_path(out_path):
     return out_path[:-len(".html")] if out_path.endswith(".html") else out_path
 
 
-def page(out_path, *, title, description, body, nav, updated=None, crumb=None, article=False):
+def page(out_path, *, title, description, body, nav, updated=None, crumb=None, article=False, ads=True, ld_json=None):
     """공통 머리·메뉴·바닥을 씌워 out_path(사이트 루트 기준)에 쓴다."""
     depth = out_path.count("/")
     up = "../" * depth
@@ -84,6 +88,9 @@ def page(out_path, *, title, description, body, nav, updated=None, crumb=None, a
             "dateModified": updated, "inLanguage": "ko", "mainEntityOfPage": url,
             "publisher": {"@type": "Organization", "name": "마이리서치캘린더", "url": SITE + "/"},
         }, ensure_ascii=False) + "</script>\n"
+    if ld_json:  # 바깥에서 모은 글이 들어가므로 </script> 로 끊기지 않게 < 를 바꿔 쓴다
+        ld += '<script type="application/ld+json">' + json.dumps(ld_json, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+    ad = "<!-- 구글 애드센스 (광고) -->\n" + ADSENSE + "\n" if ads else ""
     doc = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -103,16 +110,14 @@ def page(out_path, *, title, description, body, nav, updated=None, crumb=None, a
 <link rel="icon" type="image/png" sizes="32x32" href="{up}assets/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/page.css">
-{ld}<!-- 구글 애드센스 (광고) -->
-{ADSENSE}
-</head>
+{ld}{ad}</head>
 <body>
 <header class="top"><div class="top-in"><a class="brand" href="{up or './'}">📅 마이리서치캘린더</a><nav>{nav_html}</nav></div></header>
 <main><div class="card">
 {crumb_html}<h1>{esc(title)}</h1>
 {meta_line}{body}
 </div></main>
-<footer><a href="{up or './'}">홈</a> · <a href="{up}conferences">학회 일정표</a> · <a href="{up}guide/">연구 가이드</a> · <a href="{up}about">소개</a> · <a href="{up}contact">문의</a> · <a href="{up}terms">이용약관</a> · <a href="{up}privacy">개인정보처리방침</a><br>© {TODAY.year} My Research Calendar</footer>
+<footer><a href="{up or './'}">홈</a> · <a href="{up}conferences">학회 일정표</a> · <a href="{up}lab/">연구실 찾기</a> · <a href="{up}guide/">연구 가이드</a> · <a href="{up}about">소개</a> · <a href="{up}contact">문의</a> · <a href="{up}terms">이용약관</a> · <a href="{up}privacy">개인정보처리방침</a><br>© {TODAY.year} My Research Calendar</footer>
 </body>
 </html>
 """
@@ -255,9 +260,205 @@ def build_conferences():
              TODAY.isoformat())]
 
 
+# ───────── 연구실 페이지 ─────────
+# 앱 화면(#lab-번호)은 # 뒤가 구글에 별도 주소로 잡히지 않아서, 연구실마다 진짜 주소(lab/번호)를 만든다.
+# 운영자 등록 연구실(공개 정보)만 다룬다. 회원이 만든 연구실과 클로버 점수·한줄평은 넣지 않는다.
+LAB_FILE = os.path.join(ROOT, "data", "clover-labs", "public-labs.json")
+LAB_KEYS = ["id", "univ", "dept", "name", "topic", "prof", "homepage"]
+LAB_MIN_PAPERS = 5   # 최근 논문이 이보다 적거나 주제가 없으면 내용이 얇아서 따로 페이지를 만들지 않는다
+SB_URL = "https://ryikaxrcgfrgaczmmgnh.supabase.co"
+SB_KEY = "sb_publishable_-WzxQGfWdMzjXDok_tBiNg_w5W11MMX"   # index.html 에도 있는 공개용 키
+UNIV = {  # 정식 이름: (주소, 흔히 부르는 이름)
+    "서울대학교": ("snu", "서울대"), "한국과학기술원": ("kaist", "KAIST"), "경희대학교": ("khu", "경희대"),
+    "한양대학교": ("hanyang", "한양대"), "성균관대학교": ("skku", "성균관대"), "연세대학교": ("yonsei", "연세대"),
+    "고려대학교": ("korea", "고려대"), "중앙대학교": ("cau", "중앙대"), "포항공과대학교": ("postech", "포스텍"),
+    "숭실대학교": ("ssu", "숭실대"), "울산과학기술원": ("unist", "UNIST"), "아주대학교": ("ajou", "아주대"),
+    "전북대학교": ("jbnu", "전북대"), "광주과학기술원": ("gist", "GIST"), "대구경북과학기술원": ("dgist", "DGIST"),
+    "서강대학교": ("sogang", "서강대"), "제주대학교": ("jejunu", "제주대"),
+}
+
+
+def refresh_labs():
+    """사이트에 공개된 연구실 목록을 새로 받는다. 실패하면 지난번 목록을 그대로 쓴다."""
+    rows = []
+    try:
+        while True:
+            req = urllib.request.Request(f"{SB_URL}/rest/v1/rpc/clover_board?order=id&offset={len(rows)}&limit=1000", data=b"{}",
+                                         headers={"apikey": SB_KEY, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                got = json.load(r)
+            if not got:
+                break
+            rows += got
+    except Exception as e:
+        print(f"::warning::연구실 목록을 새로 받지 못해 지난번 목록을 써요: {e}")
+        return
+    labs = [{k: x[k] for k in LAB_KEYS if x.get(k)} for x in rows if x.get("source") == "admin" and x.get("prof")]
+    old = json.load(open(LAB_FILE, encoding="utf-8"))
+    if len(labs) < len(old["labs"]) // 2:
+        print(f"::warning::연구실 목록이 갑자기 줄어 지난번 목록을 써요: {len(old['labs'])} → {len(labs)}곳")
+        return
+    old["labs"] = labs
+    with open(LAB_FILE, "w", encoding="utf-8") as f:
+        json.dump(old, f, ensure_ascii=False, indent=0)
+
+
+def _prof(p):
+    """이름이 같은 교수님을 구분하려고 붙여 둔 표시는 뗀다 (index.html 의 clvProf 와 같은 규칙)"""
+    return re.sub(r"([가-힣])\s*(\([A-Z]\)|[A-Z])$", r"\1", p).strip()
+
+
+def _span(a):
+    return f"{a[0]}년" if a[0] == a[1] else f"{a[0]}~{a[1]}년"
+
+
+def _short(a):
+    return f"{a[0]}년" if a[0] == a[1] else f"{a[0]}~{a[1] % 100:02d}년"   # 표 머리글용: 휴대폰에서 주제 칸이 좁아지지 않게 짧게
+
+
+def _link(url, text):
+    return f'<a href="{esc(url)}" rel="nofollow noopener" target="_blank">{text}</a>' if re.match(r"https?://", url or "", re.I) else text
+
+
+def _paper(p):
+    meta = " · ".join(x for x in (esc(p.get("venue") or ""), (p.get("date") or "")[:7].replace("-", "."),
+                                  f"인용 {p['cited']}회" if p.get("cited") else "") if x)
+    return f'<li>{_link(p.get("url"), esc(p["title"]))}<br><span class="muted">{meta}</span></li>'
+
+
+def _trend(t):
+    d = t["pct"] - t["before"]
+    return "늘었어요" if d >= 5 else "줄었어요" if d <= -5 else "비슷해요"
+
+
+def _lab_page(l, r, similar):
+    univ, short, slug, prof = l["univ"], l["short"], l["slug"], l["p"]
+    title = f"{prof} 교수 연구실 - {short} {l['dept']}"
+    names = [t["name"] for t in r["topics"]]
+    span, before = _span(r["span"]), r.get("span_before")
+    lead = f"<b>{esc(univ)} {esc(l['dept'])} {esc(prof)} 교수</b>의 연구실 정보예요. "
+    if l.get("topic"):
+        lead += f"연구 분야는 <b>{esc(l['topic'])}</b>예요. "
+    lead += f"{span} 논문 {r['recent_count']}편 가운데 <b>{esc(names[0])}</b> 관련 논문이 가장 많았어요."
+    up = [t["name"] for t in r["topics"] if before and t["pct"] - t["before"] >= 5][:2]
+    if up:
+        lead += f" {_span(before)}보다 비중이 늘어난 주제: <b>{esc(', '.join(up))}</b>."
+    info = [("지도교수", f"{esc(prof)} 교수"), ("소속", f'<a href="{slug}">{esc(univ)}</a> {esc(l["dept"])}')]
+    if l.get("name") and l["name"] != f"{l['prof']} 연구실":
+        info.insert(0, ("연구실", esc(l["name"])))
+    if l.get("topic"):
+        info.append(("연구 분야", esc(l["topic"])))
+    if re.match(r"https?://", l.get("homepage") or "", re.I):
+        info.append(("홈페이지", _link(l["homepage"], esc(re.sub(r"^https?://|/$", "", l["homepage"])))))
+    topics = "".join(f"<tr><td><b>{esc(t['name'])}</b></td><td>{t['n']}편 ({t['pct']}%)</td>"
+                     + (f"<td>{t['before']}%</td><td>{_trend(t)}</td>" if before else "") + "</tr>" for t in r["topics"])
+    years = r["years"]
+    body = [
+        f'<div class="lead">{lead}</div>',
+        '<div class="tbl"><table>' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in info) + "</table></div>",
+        f'<p><a class="cta" href="../#lab-{l["id"]}">🍀 이 연구실의 클로버·한줄평 보기 →</a></p>',
+        f"<h2>{esc(prof)} 교수 연구실은 요즘 무엇을 연구하나요?</h2>",
+        '<div class="tbl"><table><tr><th>주제</th><th>' + _short(r["span"]) + "</th>"
+        + (f"<th>{_short(before)}</th><th>변화</th>" if before else "") + "</tr>" + topics + "</table></div>",
+        '<p class="muted">괄호와 % 는 그 기간 논문에서 차지하는 비중이에요. 논문 제목과 키워드로 자동 분류했고, 한 논문이 여러 주제에 들어갈 수 있어요.</p>',
+        "<h2>연도별 논문 수</h2>",
+        '<div class="tbl"><table><tr>' + "".join(f"<th>{y}</th>" for y, _ in years) + "</tr><tr>" + "".join(f"<td>{n}편</td>" for _, n in years) + "</tr></table></div>",
+        f'<p class="muted">{esc(univ)} 소속으로 교신저자이거나 마지막 저자인 논문만 셌어요. 최근 논문은 늦게 집계될 수 있어요.</p>',
+        f"<h2>많이 인용된 최근 논문</h2><ul>{''.join(_paper(p) for p in r['top'][:3])}</ul>",
+    ]
+    seen = {p["title"] for p in r["top"][:3]}
+    latest = [p for p in r["latest"] if p["title"] not in seen][:3]
+    if latest:
+        body.append(f"<h2>새로 나온 논문</h2><ul>{''.join(_paper(p) for p in latest)}</ul>")
+    if similar:
+        body.append('<div class="related"><h2>비슷한 주제를 연구하는 연구실</h2><div class="cards">' + "".join(
+            f'<a href="{o["id"]}"><div class="t">{esc(o["p"])} 교수 연구실</div><div class="d">{esc(o["short"])} {esc(o["dept"])}<br>겹치는 주제: {esc(", ".join(c))}</div></a>'
+            for o, c in similar) + "</div></div>")
+    body.append(f'<p class="muted">학과·연구실 홈페이지의 공개 정보와 <a href="https://openalex.org" rel="noopener" target="_blank">OpenAlex</a> 공개 논문 정보로 자동 정리했어요 '
+                f'({r["updated"]} 기준). 빠지거나 잘못 연결된 내용이 있을 수 있어요. 교수님이나 연구실에서 수정·삭제를 원하시면 <a href="../contact">문의</a>로 알려 주세요.</p>')
+    path = f"lab/{l['id']}.html"
+    return page(path, title=title, nav="lab", updated=r["updated"], body="\n".join(body), ads=False,
+                description=f"{univ}({short}) {l['dept']} {prof} 교수 연구실의 연구 분야와 최근 논문 경향. 주요 주제: {', '.join(names[:3])}. {span} 논문 {r['recent_count']}편, 대표 논문과 홈페이지 정리.",
+                crumb=[("홈", ""), ("연구실 찾기", "lab/"), (univ, f"lab/{slug}"), (f"{prof} 교수 연구실", None)],
+                ld_json={"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "연구실 찾기", "item": f"{SITE}/lab/"},
+                    {"@type": "ListItem", "position": 2, "name": univ, "item": f"{SITE}/lab/{slug}"},
+                    {"@type": "ListItem", "position": 3, "name": f"{prof} 교수 연구실"}]}), r["updated"]
+
+
+def build_labs():
+    labs, research = json.load(open(LAB_FILE, encoding="utf-8"))["labs"], {}
+    for l in labs:
+        if l["univ"] not in UNIV:   # 새 학교가 들어오면 UNIV 에 주소를 정해 줄 때까지 번호로 만든다
+            print(f"::warning::UNIV 에 없는 학교예요: {l['univ']}")
+        l["slug"], l["short"] = UNIV.get(l["univ"], (f"u{l['id']}", l["univ"]))
+        UNIV.setdefault(l["univ"], (l["slug"], l["short"]))
+        l["p"] = _prof(l["prof"])
+        f = os.path.join(ROOT, "data", "lab-research", f"{l['id']}.json")
+        if os.path.exists(f):
+            r = json.load(open(f, encoding="utf-8"))
+            if r["topics"] and r["recent_count"] >= LAB_MIN_PAPERS:
+                research[l["id"]] = r
+    by_id = {l["id"]: l for l in labs}
+    pct = {i: {t["name"]: t["pct"] for t in r["topics"]} for i, r in research.items()}
+
+    def similar(i):
+        scored = []
+        for j, other in pct.items():
+            common = [t for t in pct[i] if t in other]
+            if j != i and common:
+                scored.append((-sum(min(pct[i][t], other[t]) for t in common), j, common[:3]))
+        return [(by_id[j], c) for _, j, c in sorted(scored)[:4]]
+
+    # 숨기거나 지운 연구실의 페이지가 남지 않게 매번 비우고 다시 만든다
+    d = os.path.join(ROOT, "lab")
+    if os.path.isdir(d):
+        for name in os.listdir(d):
+            if name.endswith(".html"):
+                os.remove(os.path.join(d, name))
+    out = [_lab_page(by_id[i], r, similar(i)) for i, r in sorted(research.items())]
+
+    univs = {}
+    for l in labs:
+        univs.setdefault(l["univ"], []).append(l)
+    univs = sorted(univs.items(), key=lambda x: -len(x[1]))
+    newest = max((r["updated"] for r in research.values()), default=None)
+    for univ, ls in univs:
+        slug, short = ls[0]["slug"], ls[0]["short"]
+        depts = {}
+        for l in ls:
+            depts.setdefault(l["dept"], []).append(l)
+        parts = [f'<div class="lead">{esc(univ)}({esc(short)}) 이공계 연구실 <b>{len(ls)}곳</b>의 교수님과 연구 분야를 학과별로 모았어요. '
+                 '교수님 이름을 누르면 최근 논문 주제와 대표 논문을 볼 수 있어요.</div>',
+                 "<p>" + " · ".join(f'<a href="#d{n}">{esc(k)} ({len(v)})</a>' for n, (k, v) in enumerate(depts.items(), 1)) + "</p>"]
+        for n, (dept, v) in enumerate(depts.items(), 1):
+            rows = ""
+            for l in sorted(v, key=lambda x: x["p"]):
+                name = f'{esc(l["p"])} 교수'
+                if l["id"] in research:
+                    name = f'<a href="{l["id"]}">{name}</a>'
+                sub = f'<br><span class="muted">{esc(l["name"])}</span>' if l.get("name") and l["name"] != f"{l['prof']} 연구실" else ""
+                field = l.get("topic") or ", ".join(list(pct.get(l["id"], {}))[:3]) or "-"
+                rows += f"<tr><td>{name}{sub}</td><td>{esc(field)}</td><td>{_link(l['homepage'], '홈페이지') if l.get('homepage') else '-'}</td></tr>"
+            parts.append(f'<h2 id="d{n}">{esc(short)} {esc(dept)} 연구실 ({len(v)})</h2><div class="tbl"><table><tr><th>교수님</th><th>연구 분야</th><th>링크</th></tr>{rows}</table></div>')
+        parts.append('<p class="muted">학과 홈페이지의 공개 정보로 정리했어요. 빠진 연구실이나 수정·삭제 요청은 <a href="../contact">문의</a>로 알려 주세요.</p>')
+        out.append((page(f"lab/{slug}.html", title=f"{univ} 이공계 연구실·교수님 목록 {len(ls)}곳", nav="lab", updated=newest, body="\n".join(parts), ads=False,
+                         description=f"{univ}({short}) {', '.join(list(depts)[:4])} 등 이공계 연구실 {len(ls)}곳의 교수님, 연구 분야, 홈페이지, 최근 논문 경향을 학과별로 정리했어요.",
+                         crumb=[("홈", ""), ("연구실 찾기", "lab/"), (univ, None)]), newest))
+    cards = '<div class="cards">' + "".join(
+        f'<a href="{ls[0]["slug"]}"><div class="t">{esc(u)}</div><div class="d">연구실 {len(ls)}곳</div></a>' for u, ls in univs) + "</div>"
+    out.append((page("lab/index.html", title="대학원 연구실 찾기 - 학교별 교수님·연구 분야", nav="lab", updated=newest, ads=False,
+                     body=f'<div class="lead">{len(univs)}개 대학 이공계 연구실 <b>{len(labs):,}곳</b>의 연구 분야와 최근 논문 경향을 모았어요. 가고 싶은 학교를 골라 보세요.</div>'
+                     + cards + '<p>연구실을 고르는 기준이 궁금하면 <a href="../guide/choosing-a-lab">연구실 고르는 법</a>을 먼저 읽어 보세요.</p>'
+                     '<p><a class="cta" href="../#clover">🍀 클로버 지수로 연구실 분위기 보기 →</a></p>',
+                     description=f"{', '.join(ls[0]['short'] for _, ls in univs[:6])} 등 {len(univs)}개 대학 이공계 연구실 {len(labs):,}곳의 교수님, 연구 분야, 최근 논문 경향을 한곳에서 찾아보세요.",
+                     crumb=[("홈", ""), ("연구실 찾기", None)]), newest))
+    return out
+
+
 def write_sitemap(pages):
     urls = [("", TODAY.isoformat(), "daily")] + [
-        (public_path(p), lm, "daily" if p == "conferences.html" else "monthly") for p, lm in pages
+        (public_path(p), lm, "daily" if p == "conferences.html" else "weekly" if p.startswith("lab/") else "monthly") for p, lm in pages
     ] + [("terms", None, "yearly"), ("privacy", None, "yearly")]
     body = "".join(
         f"  <url><loc>{SITE}/{u}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}<changefreq>{cf}</changefreq></url>\n" for u, lm, cf in urls)
@@ -266,10 +467,14 @@ def write_sitemap(pages):
 
 
 def main():
-    pages = build_static_pages() + build_guides() + build_conferences()
+    if "--refresh-labs" in sys.argv[1:]:
+        refresh_labs()
+    pages = build_static_pages() + build_guides() + build_conferences() + build_labs()
     write_sitemap(pages)
     for p, _ in pages:
-        print("만듦:", p)
+        if not p.startswith("lab/"):
+            print("만듦:", p)
+    print("만듦: 연구실 페이지", sum(p.startswith("lab/") for p, _ in pages), "개")
 
 
 if __name__ == "__main__":
