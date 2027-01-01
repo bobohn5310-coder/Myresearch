@@ -1,14 +1,179 @@
 [
  {
+  "org": "서울경제TV",
+  "field": "cs",
+  "tag": "컴퓨터",
+  "title": "[기획] 녹십자 뚫리자 한미도 긴장?…신약 공동개발 '보안 딜레마'",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42cHJ3N0tDaHNYQ2MxMzNfZUxpenNxMzZsRlhrcDJsaHpLa3J6LUVVV0Jyc2NoRUR5Rnl6aHNqUWlFOU1sQ2d4SnZQbUU0MlZqYkVVZEkwU0tUQ2RQQnJOeHlEdXM?oc=5",
+  "date": "2027-01-02",
+  "source": "google_news",
+  "external_id": "news:510592c7739350512430"
+ },
+ {
+  "org": "한국강사신문",
+  "field": "cs",
+  "tag": "컴퓨터",
+  "title": "인하대학교 심인욱·조영근 교수, 로봇산업 발전·공간지능 연구 성과로 잇단 수상",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE00OFhZZWF1Mk1KWGsxR2hpQjNWX0g0emk3eXctNUFCLUtuMFpZM1JIWWU0a1lyZ1NTRERkR3Myb04yWkk3S0pVXzdBU2NRVFk5N3RhTDNHN0E3Rm5SU1lYTkREMlppWldfbG1lVThfTVY?oc=5",
+  "date": "2027-01-02",
+  "source": "google_news",
+  "external_id": "news:f138bde1385ac4f6b230"
+ },
+ {
+  "org": "Vietnam.vn",
+  "field": "quantum",
+  "tag": "양자",
+  "title": "러시아가 100큐비트 양자 컴퓨터 두 대를 성공적으로 개발했습니다.",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNajB1dmZwblkyUDNieXVYS3d2aXRXLXJsZS03TklJOU00Qm55UzIxQmFDYm9wT0ZSbTNkU1JNY2FjLTdIbFNSVV9TU3lyekZYN1MxcVdTUWRTWDdRaTNPOTRoU1lZclZvNTVSYjhZQ1kwSE9SVEtVR2N0OE9JZkFWelYwSXFlYXBPUDRnc2ZCTHE?oc=5",
+  "date": "2027-01-02",
+  "source": "google_news",
+  "external_id": "news:df773c7a6342cc2c428f"
+ },
+ {
+  "org": "메디포뉴스",
+  "field": "bio",
+  "tag": "의학",
+  "title": "[신년사] 이화정 대한약학회장, 혁신 신약 연구·차세대 약학자 지원 강화",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE14X0hnSF8xMmdkU21KMS1IVi1FQ2FRNTVXQk85Q0pOZGFmSmNSeDNneElJNG93TzBIcnpBZ3RUMjhuWXJUSl9fZGFLMUNYajRRRTAzS3kxNHZXUGxhdllicmg1ajQ?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:1c7c5b9c51616450dd2f"
+ },
+ {
+  "org": "한국강사신문",
+  "field": "bio",
+  "tag": "생명과학",
+  "title": "아주대학교 박성준 교수팀, 피부 부착형 초유연 바이오전자 시스템 개발 로드맵 제시",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1dGdLbkFVYWJIYWJnNUwwRDRpa0dYYkctV2F5c2ZqOTdxU21KY0dQWVRtb1lMS3lqTHRHYW1rZFl4Q043V3l0V3NjMFhKenZ5S2l2QktKSVk3STZYUEVWdzJWTktuQUs1MU9JdnJfYXk?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:25a9ad8b752e2bcb775d"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "cs",
+  "tag": "AI",
+  "title": "동아대 천세진·전형필 교수 공동연구팀, AI 이상 탐지 논문 AAAI 2027 채택…AUPRC 최대 13.41%포인트 향상",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE84RXMxd0syWjlKWkFyVGFORmtvX2ptRW5hLTc0ejRabl9Nem5hN3F4bVpzUmFybTdSRUpucjhDamo0cXJhRkk5bWRJVHJva0ZaQ0tpeF94VXBEbDZWemZoVF9fdGh0UQ?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:600403f0dd9912e3d554"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "백석문화대, 관광사업체 근로자 416명 감정노동 유형·이직계획 분석 연구 게재",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jQzJma3RaQktxTmFSVjFqRnBhNUpYSkFPaHJ0ZGVPR29oQWs2Rk9ab2g3anVYYVVUcXNJTkpRVmptcjZmdWRaX0tueE1PQlplYTRKTkVDWDZodjktcmdaY0M0QkdpQQ?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:b9136dac9fcf678b277f"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "국립순천대 전영국 교수 회장 학술지, 한국연구재단 등재학술지 선정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5YbFRxX3lkUXk1Wnoza2E5QmhmdnVyYWRwRF9sNUJwZXV1TDFVU1h6STBJVm1SYnY4NHpGc2FWd0hWczNlMTJOY0paS1NOUHdNN3FLTTZOVTRyZVAzakhjRFN1dkJsZw?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:a9c45f97f700c7d5ec47"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "호남대, ‘인문사회과학연구’ KCI 등재학술지 지위 유지…재인증 평가 94.72점",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0yc1QyYVVYOEF2eUVXTUtma19zMldiemhZTlJKTEZqX1duTzJ0OWxTcllmLWVYQ0dBX3ZtMXdISjY5R094YjVNelJjRXRTWERvSTAxNWtjVXFFTnZfZUZDUlFrU1h0dw?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:d38b0aa75f1d8afd6079"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "동국대 김성준 교수 연구팀, 2층 강유전체 멤리스터 뉴로모픽 기술 개발…손글씨 숫자 인식률 97.54%",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE45MHVWZS01WkRmTFBhYS1yZ19CLUZublNQa3RzMWJNTHhSbkJlWXVReHZMN3BsSVZRWnZxYVM2dHFrNWJsUFdrZlM1RjZxcHdIdlJzWGo2Q1k4ZkdBbVY5UFFJRzZ1Zw?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:f36fef26eda110ada2c8"
+ },
+ {
+  "org": "전자신문",
+  "field": "eng",
+  "tag": "반도체",
+  "title": "김현재 교수 연구팀이 개발한 거대 결정립 산화물 반도체 구조. 〈사진 김현재 교수 연구팀 제공〉",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMilghBVV95cUxQR1ZqTFUwQ0M5cnRYZ2tsUFYwVkpycHB2NzktRUZ1b25ubG9LaE5nWGdDQk9VdWIzZExUUC1OMkQ1R0xOZ2FDRkZ1RHBOWDRsSGVUSDU2S0NzM0JZUTIxbWZDUHlCMkVOSGtWOEIyaGY5bmdwRGl4NzRwR3FWMmV3YWNFZ2JKT2htb1o0UXVYRXFMcl9SU192ZVFRNzlIOUFBdGxLUWRLbm1CS1oyVVZYNHNnTzVwT0RHSjRNOEJQejVHZkY3dFkyY19Ea3BoVjFabHVuS0d4VENSMEhDNkVFWDY4Y0RlUTNDMDJCbHJNNGRaWm5lSjJ0aEZtU0xqQmoxR2I3NWRMVTNkS3F6ZHRQM200UmQtTWd2cXRtTkdNbzctOHoxTTZ2RnhXbGtNdWtlU0QwczZTWmNGU3lRYm9CeEtEWkpqODgxdDBNNVlCd2dyUll1VVhmcE8xbVlmVHVJeDRDOHZ4ZXM2VXBrc3FxbzQzN2ZDZFZfNFRsODdkZDh2RVFhWjczdi1qbjBxcXZxY0Y0WFpOekFTMmdZUEFyWDdiWmJQM25BNXVDN1NWdU9RTU1xUlBPX0ZHNXBvUWp0ZlFzd2JkZXJoZFRveEFvWHJicFlkdDQ4NUpkSXdsVTJhbUhkOXRLQjBiLVVaUVAtS2lsd3l0NjFTWXZmN1YzQlhKYTUyOXo1MWI0M1BTRU1RZ3NYd0RXbjZCZklDZlEyX2NKS3hWTS1iRGQ2TEVuRnU5WXhweUJCN2phcWVnc1RoYnJoMm9wMTR1T1NuVy1zMlBNR1B1TG5sNFExOURseDlmUDY2V2t2NDllMWtNZlRkdGR2TTBsODNTUjFuenRMY0VPZ1l0N0Q1MWF3eTJnVVcxcEZ1M3JuRjR2LUFONTc4cXhHNG42Q1pKQ1phc2dQWGVycVBPV19Rdm1IWDZ0cFRTNlVVVlNQeDN1Y1N4QWJTTlFyVG1LemE0ajJuTEVQOXN0ak5vT2lOVy1FdmloRlV4VWQxS3E3a0hSemMzYUI2R1FMWHNtTnB6Z1RBcHN3c1J1THRVaVlENC11cjNKb3VBTWtDbnZWQ1Q5Y1MtSm5hcGctQ3IxenNNREMyZWNlV0JFSDIySWRaY3Z4c2FWNF9OSjFOMGQwSVY0ZmlzbEgxVVF6ZnFnd3JQTTktZ3JMSWNsMDhoSE03bGVUYVJ0Yk9tWmEzUDhuZFFTeS04ZTVUckROclFfRmJScmlWd3JCc1p5SWUtNkN4enZjaEJETkF4RENGd21nQVJqd2hpc0VBXzE0YVctX2xjV21MY2cxdktLRm10ay1GN1M3aWFXbktrSGpITnpQYnVRdEFtUldoeWY3cGlQcldMVGpaVFE3TDN2ZGNTVjVnLXhERV9FYmVYS0lDUQ?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:fc5f5b1ba5b517cdd8a4"
+ },
+ {
+  "org": "AI포스트",
+  "field": "cs",
+  "tag": "AI",
+  "title": "24년 육군 원사, 왜 AI 연구자가 됐나…'반복 행정·군수 비효율 끝내고 싶었다' [인터뷰]",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9BTkhwNjNQSnd5ME1yTGpXVVg2LTVzT0VrTWRfOFZZeV9LX0NwMHZPekxzbnh1R1Q0THRfZHA2dkNlNTNnUTlOYlRsbEtIVFNDQUw4S2RSWkpNMEcxVlNJTDRKaXFHRkdSRzU3czFn0gFyQVVfeXFMUDh5VTV0MmtpVVoweGlZcVZKRzdmTm9VNFhMelptdm9aRG9DNEg0ekxyRE44ZF8wYlIxVERweXhsOFBualVhX0FiU3RZUXJHV2lGMFVERnNiS2VQX2Z0emY5alc2WFhfUkxuQ0pXd0tlVUl3?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:fcbfb1d2b7182ee624fc"
+ },
+ {
+  "org": "https://www.2news.co.kr/",
+  "field": "energy",
+  "tag": "에너지",
+  "title": "호주산 그린수소, 가장 싸고 깨끗하게 들여오는 법 찾았다…고려아연·UNIST 최적화 기술 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5bTlSQ1J4d0s0YkNXNWRRZjdXN1NSOS1GdUdUSWhHWDcxM0otal9ISXRPUTdmNlNUX3ZxN2VtZlFzNkN6VlFNYmhpaUVsUTg5Yll6MVRhUGUwY0FlTFJjelBUMmEzM1A4?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:8b1a140ec885d5fa2b10"
+ },
+ {
+  "org": "한국강사신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "아주대학교 전용석 교수, 대한설비공학회 첫 신진우수연구자상 수상…차세대 열관리 기술 연구 성과 인정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE45VHFsVGRKLTZnT2NNSEpVbDM4eGdyeXZ4YVd6b3VWX3RXS3h6MFYwSWNVdUZWTG9fVzJqUHAyXzdOdU41VTE5TXpMUXpyZHhvRU8tQ3AwVUZoMm1UOTdRNTlrcGxVYk8tVmlaa2U2cEQ?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:11fbfadeb12a9a6b2df8"
+ },
+ {
   "org": "메디칼타임즈",
   "field": "eng",
   "tag": "연구",
   "title": "대한기관윤리심의기구협의회지 한국연구재단 등재후보지 인증",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1keTNUMmNXTFNJV1E2LVc5Mk84aHFOU2p2RFF1b0hOTHFNb1BkX29NRWpzWVZBOWc2UmlnMF9zMlpoOElDYzYxNkVUMXNzekRzWWMxR0JJbThBZDNmT0NhbkZ0b19vakxfMVJSUEdrYVA?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9jblBzVU5aZjlpejVxMVB5cU54ZWs5V3JES0ZrTkZzTlVqNUJwcXZremM3QXI0bFRIcmJzd1JYb2NPTnQ4dFB1UzlqSHV3UmVkRWowZ1RnaXQ4VU9fMXp1QTI5ZWJNWEJINlJyRDJhd2hNam8?oc=5",
   "date": "2027-01-01",
   "source": "google_news",
-  "external_id": "news:92f4a6627daf6dfe953b"
+  "external_id": "news:0fbf50a644906589966f"
+ },
+ {
+  "org": "헬스케어N",
+  "field": "cs",
+  "tag": "AI",
+  "title": "[2027 신년특집] AI 신약개발 플랫폼 경쟁 나선 국내 제약사",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1XVVF5SkZ3X196ZzBGWWhpNVVuYXJhcmx4dEpiN1J5WDBmSkZvSlhpUnNLS1pEbWlvUU5seWpnd3I3SXA3QzRtMF9weENJWFVXWUlKbnc2WTB3OEtGc1lnRDFBWVVTLXBwazZJWmx5cy1NRE5z?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:8f8bdf48fdd0f8f6e5a5"
  },
  {
   "org": "의학신문",
@@ -22,15 +187,37 @@
   "external_id": "news:fbd9234b0787069115d9"
  },
  {
+  "org": "의학신문",
+  "field": "cs",
+  "tag": "AI",
+  "title": "[2027 신년특집]AI로 신약개발 판 바꾸는 다국적제약사, 국내제약에게 기회가 될까?",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pUXdvQVJBQjFjNHEwOFF1T3FnMFE5aHRoSm1RU0RIdFVMa20teVhkYnVacUNaalYxVnZtUnVxcktseElCVTFLTEh1cEJ2MHZPeGt6ekJPRkNISWhvUTBqYlJwSTA0REZoMFE?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:e49d3e86ab57b879c770"
+ },
+ {
   "org": "동아일보",
   "field": "cs",
   "tag": "AI",
   "title": "GIST 김선동 교수, ‘에이전트 AI’ 아마존 연구상",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5kY0RWbk1uWmxBU1V4VE96UnlBdVdQb3B0UmpMNWVfalZPOXBtV1I4R3M1VDByVDBxWnhzejV0TUtEdzBPek5KN1dvOEFfSGdPUXd1RDZMMWJNSjFvejZ3UEpTYkpHZktwYmM5Nnc1dTdCY2hCQ2l2ZlJDWHlOZ9IBZkFVX3lxTE16T040dmVvTGlpTjNrNEQybjB4TVBOWFZST1pDTHVpY1Y2SXR1a2FieHlYUi1PTnNxcU5iNzFEZWNkZGNhd3UyT1gwTUN5bGtNNFJSb0RSRTVNRzdNTzIzVE9OcmQwdw?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9SbmdPWnc1VkdTZldlSXc5NXBFWjR6azk1a3FuUkxlZlA1YTlpd3QydDdCd0VUczFPWU1VSFQxcGdqc3loelVWTklSbFlhWk53TlBIVjZtV3c0emlkT3gyM1JITVRUX3d0S2hOb2VrZVRfVkYyR0lKWDc4Wmczd9IBZkFVX3lxTE16T040dmVvTGlpTjNrNEQybjB4TVBOWFZST1pDTHVpY1Y2SXR1a2FieHlYUi1PTnNxcU5iNzFEZWNkZGNhd3UyT1gwTUN5bGtNNFJSb0RSRTVNRzdNTzIzVE9OcmQwdw?oc=5",
   "date": "2027-01-01",
   "source": "google_news",
-  "external_id": "news:5ffed07526ff93b17416"
+  "external_id": "news:6a2689922e4f46a42122"
+ },
+ {
+  "org": "매일경제 마켓",
+  "field": "energy",
+  "tag": "이차전지",
+  "title": "폐배터리, 환경오염 차단 재활용 기술 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBVeGxvQkRSamtmcGlicHpuSl9MU0lfVWQtT2t3aGRiY1pWdFA2SVN5WFM5V3ZQbThCekdPbFJzTlcwNHZ4VW9vdkNRaVkyc2FqS3c?oc=5",
+  "date": "2027-01-01",
+  "source": "google_news",
+  "external_id": "news:199eee82766cf8830292"
  },
  {
   "org": "뉴스티앤티",
@@ -55,15 +242,15 @@
   "external_id": "news:3dc4a289ead290d60479"
  },
  {
-  "org": "의약뉴스",
-  "field": "bio",
-  "tag": "의학",
-  "title": "고대의대 발행 의학사연구, KCI 등재후보학술지 선정 外",
+  "org": "뉴스핌",
+  "field": "eng",
+  "tag": "연구",
+  "title": "신한대학교, '경계연구' 2026년 등재학술지 선정…4년 만에 성과",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5NNjdhN2VkM3BXbEFKNlJzUVY4YUxPRmlqTG02Sk55MHI4ck82OTBqV1pUTEp6aF9EaUxTOWZGVkZVcDhuWENuYlRXcnBOeW80NG9DYUNJRnA2Rk9qZEFTRno5QTVNSU0?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UamxEMzAyY1d0LUFvWnNpZkNhTmVuUEVSQjJLUERqWUs4TTlkWVUyN3ZCUlBBdkZ5QnhGWW9ya3FQU2RQSlNmbTRsQzhDOHh5YW9XOUREcjBoNVpI?oc=5",
   "date": "2026-12-31",
   "source": "google_news",
-  "external_id": "news:e1a5a11a59cb976347ee"
+  "external_id": "news:bc80696db4123dc1c82b"
  },
  {
   "org": "메가경제",
@@ -82,10 +269,21 @@
   "tag": "연구",
   "title": "한기대 심영석 교수 연구팀, 드론 활용 위험지역 공기질 감시 기술 개발",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBrZGMyejdLNTJmemhiSDBUb0ZFTnE3THpDVHNfZXhCVExSWjMzRDA0emVMVUJpRlpadk5lMk5Xa21ycVFHZjd5LVFramd2Wm42ZWEyeWlFOTF1Y0t1NUxod1ZzTzg?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSLVFncmhxeXFZaUR3RjBIM3VKZzZpNkZWdEkzaG5YZUtWRE5oWDFlNE1wM0x3SmpBM0RIVjR4Q1U2dWVNbjFLMmJzeUNmd1pNcmd1eGJYcnRPTkVOQ0JBSVpmZDJoeTg4UVNDeQ?oc=5",
   "date": "2026-12-31",
   "source": "google_news",
-  "external_id": "news:77302f8665237d4521ab"
+  "external_id": "news:ba206c8bf9f90fa486a7"
+ },
+ {
+  "org": "국제i저널",
+  "field": "cs",
+  "tag": "AI",
+  "title": "국립금오공대 배근열 교수팀, AI 전해질 설계로 시냅스 난제 해결",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qTTduV1JqUFV6dTUtNnAxS1EybkRad3MyeUNEUzdncGZHN0I0N2NXdWRFUFU2cS1rX0JTSEx4UkVQeHh4TFpxY3JrQWpHa19IdEdXUmR3RHhWakVpR3NIT3ppbDlESWs?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:b2e6b70efacea2940172"
  },
  {
   "org": "로이슈",
@@ -97,6 +295,17 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:7c654b1d6dc520508443"
+ },
+ {
+  "org": "블로터",
+  "field": "cs",
+  "tag": "AI",
+  "title": "[NOW AI] K-문샷 본격화…韓 연구개발 체계 바뀔까",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1aWMzTXRZZlZqXzRpWS1qb2Z2NWFmczJCWkQ4WjJBNVZOV3lOYWFZWDNmSmdfLWNNSk5CUjRRWDl0Ym1WNngwQ0w0al9SWG1CVWxRQUFzX2VsNjFiMDZweXg2MTZwejBl0gFsQVVfeXFMTlhHTkZrNFFGOTlnS0JZek5VSWlKR3V6c0pvWHY2NG9LdUFTcGVib1FlYk04d1V5ZUViU19XY3o1WUJxY3VQSDhXRWZOWVYxRzVDRkdmM3FmTmxKZS11V29WZnBoZUo5RWpCdWpE?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:4587198b5fd1c0d7c4c4"
  },
  {
   "org": "한국경제",
@@ -174,6 +383,17 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:b90b86375e03a54be039"
+ },
+ {
+  "org": "사이언스타임즈",
+  "field": "cs",
+  "tag": "컴퓨터",
+  "title": "한국공학대 '반도체 데이터 10년 이상 보유 가능 기술 개발'",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOREY4SlA0OXN2NmY5MndvS1FqbG16aGhmNUlaci0zVm1lTXhEUWxEaG9tdXlIYkswRXNTdElycmZWZW41bjk4eEVnTF81VkNuNG01Q1lXVHRCQ0F5SGU5cWVreEJ4UDYxMnJjelVsZTRGajBpTHpKdHZRX1BtSHRZZlhaNWFUY1piSlJ4aW11RQ?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:6534769c8a6ed9b9453e"
  },
  {
   "org": "한국강사신문",
@@ -341,6 +561,17 @@
   "external_id": "news:ba973d2954b7d7a8fd7d"
  },
  {
+  "org": "국제뉴스",
+  "field": "quantum",
+  "tag": "통신",
+  "title": "인하대·연세대 연구팀, 로봇 3대 지도 정합 통신기술 시연",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SRkx1Yy1fMTEzc09KM0VzdlJLYWJlWHFrYjNRVldNanR1MkEwR3RieFdBZGxONHJBcmhSdzQ0Mzd0LXpHRmhtOUZscGxPaXNKN2VtVFl5cENrRDRpWGp6N1JOQ0VkUTJmNmR5N3dR?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:cb37a5eee01813a7b351"
+ },
+ {
   "org": "한국정경신문",
   "field": "eng",
   "tag": "반도체",
@@ -350,6 +581,17 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:e6bd865fea80fc6ecc05"
+ },
+ {
+  "org": "뉴스라운드",
+  "field": "eng",
+  "tag": "연구",
+  "title": "조선대 기성환 교수팀, 간섬유증 진행 촉진하는 핵심 효소 ‘NNMT’ 역할 규명",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vdkwza1J0Y1VvTDAzRTZzajlZMWNIWDRrMzB4Q0dJMnJqYVpjNmJrQjIybUlqZjNiRnprcWVjNU55OUFUTm9jVXdwc0w1Z21kM1pyQkFueDRGREkxckZ3MnlIbk1vNURlX0VPONIBcEFVX3lxTE94YnBaNi16NUFwQV9tQkFxa1BhVU9Vc00wZWNrbmZqc2NxX05XUXgwdW1zYXgxTEZrWEpxV2pMb0EwLVRtY1VNc1RqM1pKREVvdjRZUUJ1eTg2WmxSS2I4RTVab0M5Z0VNaE82LWZDWE8?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:6f981598525002ac4959"
  },
  {
   "org": "메디포뉴스",
@@ -363,6 +605,17 @@
   "external_id": "news:edde0b5a282f3fc1a2ba"
  },
  {
+  "org": "아이뉴스24",
+  "field": "bio",
+  "tag": "의학",
+  "title": "고려대 의대 ‘의학사연구’, KCI 등재후보학술지 선정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBJcExoWjhQNHYwZkZMSmlUY21KTGZLeTUwWmNKekRDMUlPbDQyb3BNZ3Fsd0Q5dEtSRFlHRHYwQm9taTF1UmdVdDJKM0Q?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:5de886d6c898c43e0095"
+ },
+ {
   "org": "헬스미디어뉴스",
   "field": "bio",
   "tag": "의학",
@@ -372,6 +625,28 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:cf1376a7c75ee8594591"
+ },
+ {
+  "org": "중앙일보",
+  "field": "eng",
+  "tag": "연구",
+  "title": "한국기술교육대 공동 연구팀, 드론으로 공기질 감시한다",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0tTEJhbGUxWkpwYW80NlRFaHdqd0ZaUzMxYncxcFVwMFFuWDJjSXZQazdWTlRRUURLUkF6T01IeUJ2QjJKSHBlSk80RHNkSnY3OENJQXlB?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:1d4d4cf1a8cbd32bff1e"
+ },
+ {
+  "org": "한국강사신문",
+  "field": "cs",
+  "tag": "AI",
+  "title": "경상국립대학교 부석중 교수팀, 아주대와 AI 공동연구 성과 공유…장기기억 인공지능 개발 협력 강화",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSeWswUkF4S0hRYnJwVUNrNmdsOHcxSXBYcUMzaDdaVnF1ellMa2RUN0RIUEFmTEx0SG11SGw4aGpnZTNhX0l6SjFrTzN5aVBqczJHcldEZWRQTmpfdEVmYmhLQ3ZQTDhOWk9tSjB5NXA?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:3d1540ec0e6265ac3238"
  },
  {
   "org": "현대경제",
@@ -451,6 +726,17 @@
   "external_id": "news:e413c22c7eee4e513993"
  },
  {
+  "org": "IndexBox",
+  "field": "energy",
+  "tag": "이차전지",
+  "title": "전고체 배터리 개발이 뒷받침하는 불화이트륨 나노입자 시장, 2035년까지 성장",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZlBiSGdmUkZtVnVjTHMxMjd2Qy1VSUM5TEVOWFFKdEwxRmI4ZjdpLUgwczVERUhQTWtSY21ITU41V2h1Y1F2dEloRTBzLTdsb3VIVTZTS20zTmQ4YV9jWEN2X3pGZmQ2NUk3OWs5Q0dELTRlRXRSOTZlaG5CdmRzQVdESkhMb05sX3A2dHhwT2Y0aUY3WGJXLTVhZEE5TmVIRFpfTDJob2d4bWppOHplNTZZandyc1dVSkNuWnM1Z3BLM0VMTjAzT3owQklXa1dZNGc?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:07d188484b06e5f15973"
+ },
+ {
   "org": "한국강사신문",
   "field": "cs",
   "tag": "AI",
@@ -471,17 +757,6 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:003c703fe9a769be9aec"
- },
- {
-  "org": "데일리한국",
-  "field": "eng",
-  "tag": "연구",
-  "title": "동의대 '교양교육실천연구', KCI 등재학술지 재인증",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9RVVRaTmRtMUNsNHpyYjZoZERMRklnWjBUUjNUVmlJS2ltbmY1dVJfSnZrcjJ3ZXFJY2Z2V2JwclIzMThFZXl0WTBRZ0xXUmhPWU5zTWRKNEhkczVBcEVLM0RCYVpqRm81UkVOY0dTa9IBc0FVX3lxTE1pU0tXRVRCNy1LLXh5UmFidmRCdDlSN1p4ODdsVTVVbG15dm9kYTZoZWl0WW1KR0tUcFlYZ1BTU2kyNDNiZTl1ajZPWGhYWGI2RUhJMXZlYUx1UWJVY3ZVMXR1dHJybk5iSG1RVDBibW83bU0?oc=5",
-  "date": "2026-12-31",
-  "source": "google_news",
-  "external_id": "news:db97a0f72dda4e8ed87b"
  },
  {
   "org": "바이오타임즈",
@@ -506,6 +781,17 @@
   "external_id": "news:bbbe602f87679eaafe54"
  },
  {
+  "org": "Radio Seoul",
+  "field": "bio",
+  "tag": "의학",
+  "title": "살만 빠지는 줄 알았는데 “노화까지 늦춘다고?”…비만치료제 뜻밖의 연구 결과 보니",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YMVNOX3B4MEk0VVhvbnB0alRXN1VlVTBpck5mWDJlX3A3YW5Sc3pUTThGTk5YWnZiU05wS19oRjVWdG40WjNXU3phbW1YLXZCRE1xNUpTeUlTUQ?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:918d2fc5c8b7115bcc29"
+ },
+ {
   "org": "헬로디디",
   "field": "cs",
   "tag": "AI",
@@ -526,6 +812,17 @@
   "date": "2026-12-31",
   "source": "rss",
   "external_id": "news:385474401ad70ff462be"
+ },
+ {
+  "org": "팝콘뉴스",
+  "field": "eng",
+  "tag": "소재",
+  "title": "“폐차 플라스틱 선별 없이 ‘나프타’로”…고려대 연구팀, 정유 폐촉매 적용 실험서 최대 65.3% 수율",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0wUTBGbVZ4dzBnb1A4TW5ZUEVlOXRmcl9vWG8ydmYtVTI3eF9CYVlSMEU0eV9zS0g4azVWOFlGLURpaFFPMlFPa3VDR21IUW94X2I3Yzdnd2IwRDAzdlFnNFMwRXRXX0tHTU5IUHFjb9IBckFVX3lxTE5nWW1nei1ISlEwWF9SNTdpVnNHNVFtNkhsQ1R0SUhXcVRNNXBGSk04bG9NTUZUUXppYmJDMVgwcHZfV0dTdjE2RUxhZU9jbFpVQ3FwZVI5N0xBSTF1czVpcTYzZDZ1UEQ3UWNPQ2pSQUpUQQ?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:7aac6c76eb254da998eb"
  },
  {
   "org": "헤럴드경제",
@@ -561,17 +858,6 @@
   "external_id": "news:6920a69b8319fb488aac"
  },
  {
-  "org": "인디포커스",
-  "field": "eng",
-  "tag": "연구",
-  "title": "“7만 교원의 연구가 학교를 깨운다” 서울교육, 2027년‘연구하는 학교’본격화",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5YYkxtVWtpYzNPdWdERnd0aFBmbDE1ektkVUlFOWRYQmtNOXdGV2tmRktXN25ocEZPZS0wY0wydjlwSlBQTy1GN2Y3LU5Pa00?oc=5",
-  "date": "2026-12-31",
-  "source": "google_news",
-  "external_id": "news:e9703586519be8275e75"
- },
- {
   "org": "팜이데일리",
   "field": "eng",
   "tag": "연구",
@@ -594,6 +880,17 @@
   "external_id": "news:b9aa4aaead86508d0b5e"
  },
  {
+  "org": "한국강사신문",
+  "field": "eng",
+  "tag": "반도체",
+  "title": "카이스트 홍승범 교수팀, 현미경 측정 오차에서 원자 속 전기 흐름의 비밀 찾았다…차세대 반도체 소재 분석 새 길",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9xYXU2TkpSdmFuVnJwcGtudjVzSWxOS3oxS09COU9JWlJpXzZteC1NXzFIQU1yd2s2aW16TTVYTVBaSk1uTEpDSWVTT0t1UmlfVEM5Q1dCY2xmRUZ5bnVoMFEwSXdVczZGdm5jTVVIek8?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:0df4d3a3cd97e35091f5"
+ },
+ {
   "org": "사이언스타임즈",
   "field": "energy",
   "tag": "이차전지",
@@ -603,6 +900,17 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:ebd70a75223404e7c674"
+ },
+ {
+  "org": "미디어투데이",
+  "field": "eng",
+  "tag": "연구",
+  "title": "“7만 교원의 연구가 학교를 깨운다” 서울교육, 2027년‘연구하는 학교’본격화",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1lcjhfcUFGMzV5NEttNmJFR0I3ZnZGWUViMENJRk5ycFphMUF3OXkzRFFSTHNLclJoTF9kMllVcmF0dmxraVdyWS1B?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:8058ad2acddfca0326eb"
  },
  {
   "org": "블루밍비트",
@@ -616,6 +924,17 @@
   "external_id": "news:3b3b05ec958805d121d1"
  },
  {
+  "org": "헤럴드경제",
+  "field": "eng",
+  "tag": "연구",
+  "title": "서울교육청, 교원 연구 역량으로 학교 변화 이끈다",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE50RkVXOUs3RDhmNmtSLTk5WjFqRjdzaGhEakpLMU9NT1hlR094WWJ0WEpyUnV5aHg2aUZNaENxaXNfaUhrMGJEa3NQTjVldTIyRFBGTWpB?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:de185a50966d455e49c5"
+ },
+ {
   "org": "뉴스투데이",
   "field": "eng",
   "tag": "연구",
@@ -625,6 +944,17 @@
   "date": "2026-12-31",
   "source": "google_news",
   "external_id": "news:4bf91ab90da7b9962b11"
+ },
+ {
+  "org": "사이언스타임즈",
+  "field": "eng",
+  "tag": "연구",
+  "title": "값싼 실리콘으로 적외선까지 본다…KIST, 이미지센서 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdEc5N3MwQThfV0xZMFlwcGxSaGo1cmtobWFaSFBDYkFkcmVrUzhXS1ppbGJBSjRpRTJ0Q1hhNV84UXA5MndPRURPV0ZfNHhIYmJSY004WkRZcVltQlFNRmR3anJNbnlFYVJ2aVBIODBUVm9zUGxXOVprQzlBZEZtVUJqbVB4N09lRGRGajhPcw?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:defbc03a668a58b6b10c"
  },
  {
   "org": "remio",
@@ -650,14 +980,25 @@
  },
  {
   "org": "강원일보",
-  "field": "bio",
-  "tag": "생명과학",
-  "title": "허우명 강원대 교수 창업 바이오엑스피, 알츠하이머 논문 국제학술지 잇따라 게재",
+  "field": "eng",
+  "tag": "연구",
+  "title": "이재은 상지대 교수, HUSS 융합교육 수기 공모전 한국연구재단 이사장상",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9XSmJnZjRvWjd2cTQ4eHA3emJ3ckllTWxLdE1ySnBKNi0wVGNYaHRQYU5tLXVmSV9FM2RXbGFuNkp4WTBJM3hyaXJ6a2FRZ1dQeHZ5RTJuSDZuRVk?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBpd0Z5NGdBbDQxMFhwRWN6Y2MzQmVFWVY0SHRSeGdsQVpqclVJZFpFdHRoR2pCeVRXYWx2c3NpWVE1eFlmQ1JuYlJsdDFTbUl6THRIc01LZkQyQTA?oc=5",
   "date": "2026-12-31",
   "source": "google_news",
-  "external_id": "news:cd564e39c64e8d1bf57d"
+  "external_id": "news:73a4c4d843dfde0cbcac"
+ },
+ {
+  "org": "울산일보",
+  "field": "energy",
+  "tag": "에너지",
+  "title": "고려아연, 그린수소 공급망 최적화 기술 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qdzFnSmNmbDd4X1VWWDRPSkx2MDhmaVZuMjhUZDNlX1ZadmF5dDd6MFA4dVE5ZG9tTzc0MGlCbWhGVGlqT0J0TW5oMlNxcF9xMm5reFFrRlZhUEl3ck5OelpuRUxzbXV6QWFBZ1ln?oc=5",
+  "date": "2026-12-31",
+  "source": "google_news",
+  "external_id": "news:7f8f638d1aca80668fa1"
  },
  {
   "org": "강원도민일보",
@@ -748,6 +1089,39 @@
   "external_id": "news:070d1209d67440c397c5"
  },
  {
+  "org": "산학뉴스",
+  "field": "eng",
+  "tag": "연구",
+  "title": "과제 아닌 연구자에 5년간 최대 5억원…국가과학기술자 17명 첫 선정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1heDN3bFVzSVVvdmxWOXBmV1VRQ0RvaGt1VUw2Z0ZKU1hlZDVxQ1dlQ0l2dVAyLVBmclY4d1V4VlFzcTBSTzVLOWhLQXlYclhTdjdLU2R6RGIzRTF6M0Z1VTFMZXZDTGNVUGJR?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:cbc9c80c5ad8836e4318"
+ },
+ {
+  "org": "위즈뉴스",
+  "field": "cs",
+  "tag": "AI",
+  "title": "'AI가 지어낸 가짜 논문, 1년 새 12만 8천 건 인용'... 해외 연구진, 'AI 환각' 경고 논문 발표",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mNVN4dUpLTUJ4WC1YME96MllZWmtaZUZ3NEQyMUFueDI1THZJbGx6Y2syNmJfTlhETmo4SjZBZm1idTRnOWIzMjNyQ1hGOFZXTTVYSlVfcUNha0FHYV9WU3Y0cHRySHBnVFdr?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:928557106009b91882cb"
+ },
+ {
+  "org": "시장경제신문",
+  "field": "energy",
+  "tag": "에너지",
+  "title": "고려아연, UNIST와 청정수소 공급망 최적화 기술 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oY0I2NE1DU3JsYTVMT296T1JFdmY2Vk9yZHI5NTl5VFhYZzBvNEVPT3JMV3FOQ3FMbUx4TTlDX3hsZmFKTXJNU0UtTjlHV3ZjajJQdUx1MnF6X2dvUVNuem1zTE41WHdQQ2EzdWV3amM?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:08952c08e65e84edc5df"
+ },
+ {
   "org": "Vietnam.vn",
   "field": "eng",
   "tag": "연구",
@@ -770,15 +1144,26 @@
   "external_id": "news:4f56d91984adea31023e"
  },
  {
-  "org": "포인트데일리",
+  "org": "메디컬투데이",
   "field": "cs",
   "tag": "AI",
-  "title": "고려대 오학주 교수, 아마존 연구상 수상… AI 기반 보안 패치 검증 연구",
+  "title": "뇌 구조와 활동 함께 분석하는 AI 개발…우울증 판별 성능 높였다",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBsYWNiWUQ3WlpMODFDOFRIeWh1VC1KYmlzVXJFY3BMNFZPaU9iRXdqZXR5cWN4Y1dDZVlSWTZLU18xdV9ldU5qdG5tY2JJMHZ3VmxKQWVaVi1FUEVTTktScDZqRll0ZjFoZUJXb2Z2MHnSAXRBVV95cUxNWUZKdDRZY3FGbUxSQWJ2RkdVamRCZ2JETGhndmgzM1d2WU1IMGMyclYxRlFELWVFYl9yYVJFTG9pTGQyQmtNV1k1V3lfbGJGazJvYXRYa2dmdzA0d2FETUNDZWxUNEtfLXp4Z3VzbFU1Vmc1OQ?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE56Uk9ydUduUVZXNDQwc2RPRHp5M1ZRdlFCN1BpdDVEOUxIc0FFem5oWXpPaTdSbHhXVHdVWlpnb19KQkFWejhfdzVuWUg5cUZ6M1BFRWhjVVN4SERxNDd6bk9MejFPQlI4Yi04cA?oc=5",
   "date": "2026-12-30",
   "source": "google_news",
-  "external_id": "news:f876f753de433a9a2c4e"
+  "external_id": "news:e658c250be1b1227a674"
+ },
+ {
+  "org": "국제i저널",
+  "field": "eng",
+  "tag": "연구",
+  "title": "경북농업기술원, 농업연구상 18점 시상… 최우수 연구팀에 성주참외과채류연구소",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1EWGpZcnFQUGtXemJaZHNQSzlKUTUtQlNmVVIyVjNkQjRSNlQyekZrYW9IOEpOSFRTMjlmc0FvRHR6bFRuMHRMOURpUUxWVEY2MGtwYkdoUUM5Q0dtQUxqcnB2VU1NZTQ?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:295808fd817ae8cf29c8"
  },
  {
   "org": "다나와 자동차",
@@ -825,15 +1210,15 @@
   "external_id": "news:7d644e5fd3f7f814bd3c"
  },
  {
-  "org": "경북신문",
+  "org": "대전시티저널",
   "field": "eng",
   "tag": "연구",
-  "title": "경북농기원 최우수 연구팀 성주참외과채류연구소",
+  "title": "KAIST, 3배 늘려도 전기 잘 통하는 금 전극 개발…움직이는 장기 이상까지 감지",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBRbkNXbDFtMXNIRGFoSmx4ZC03QlNxTmhMRGo0NUt5YnBmbWtuOGZYZzdBSi1DY2NabXVmdkNFdU5jclRncW5DdVFtenVLQmw4SFFUSnk2TE4?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9hdUp0dFhRZlJlYXpWZGJIWDdsbE1VZVJLaUdxVXZMS0hJXzBaUzVDdjU0ZHFhUXB2bG9jWDFHdU9KV3hqLVFBQWRIYldobHFBOFVuVmxCSWlNRzdnN0k3QVhlUG1FUQ?oc=5",
   "date": "2026-12-30",
   "source": "google_news",
-  "external_id": "news:89fb0f7099149b782819"
+  "external_id": "news:ba3e224bdc41dd36cc00"
  },
  {
   "org": "현대경제",
@@ -847,6 +1232,39 @@
   "external_id": "news:58653adfc7016a9952ac"
  },
  {
+  "org": "경북매일",
+  "field": "eng",
+  "tag": "연구",
+  "title": "성주참외과채류연구소, 경북 최우수 농업연구팀 선정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VR29TakJWVkdsenJpQ3ZEcm11WEw3UGF2RkZhR21GYm9EM01fUVdKYlRsb0ZlcWFibGZnaTZVV1RGNjU2dkN6R1Q5aHJWQXlCRkJ2TUd1endldw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:180839d1c222669d7280"
+ },
+ {
+  "org": "한겨레",
+  "field": "eng",
+  "tag": "연구",
+  "title": "덕성여대 김건희 석좌교수, 교육 ODA 유공 교육부장관 표창",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sTjR3MzhTS2FwM3BNUnRDOHdVdEU0cXNZQUMxSUowLUNJbWhERWpCZ2t3b2VaQ3NVaVlvMHFQWldpeS02LWdfN1kyb0lLdXkwZ2d5djU5WHJCNG93c2ZObkhhWGtvX2c?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:673bc5d4f5902bf1458f"
+ },
+ {
+  "org": "데일리대구경북뉴스",
+  "field": "eng",
+  "tag": "연구",
+  "title": "경북농업기술원, 농업연구상 18점 시상… 최우수 농업연구팀에 성주참외과채류연구소 선정",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MYjZRUHZDNFNmdVB0OEtKSVJmYmpzWnJ3RlNvbTRmcXlsVWVYeHQxdEJEWVp6Wmw1ZjVzYUJPWVZyR1gxTVNHbkJDS1NzZDBEaC11dkxFVi1CZ09LVXBVVFhQbFh2dw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:32436962fa02368e03c7"
+ },
+ {
   "org": "마일드경제",
   "field": "energy",
   "tag": "에너지",
@@ -856,6 +1274,28 @@
   "date": "2026-12-30",
   "source": "google_news",
   "external_id": "news:ba94ff406c6b697df11b"
+ },
+ {
+  "org": "한국대학신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "동의대, 『교양교육실천연구』 KCI 등재학술지 재인증…2026년도 학술지인증 평가",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5leHVMTVFCdnVMdFFZbmpBcHpQTXlpVE1EZ25IcjBqZDFRdDNIZGdkc2FGeHdYU2FHTXRRY2pjNUJWUGxqZzNwRlRzdEtLbHBLeVg4akhUR2hFQXVZM3ZFRXFWenQwUQ?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:a8968b43ed1d9a3a40f3"
+ },
+ {
+  "org": "전자신문",
+  "field": "cs",
+  "tag": "AI",
+  "title": "추가 연산·외부 라벨 없이 AI 실수 잡는다…경북대, 'CFL' 학습 기법 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5XZDFXajJMdjlJbUhmenpQSUJSTmRaaHd2bVJwci01WW5hTnJXaXowd2ZhQWkwOEVHdEJFcmc4bWVJVGMxc0ZBUmtsdGFUQQ?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:20ad3002c4978f610d9e"
  },
  {
   "org": "더나은미래",
@@ -869,15 +1309,15 @@
   "external_id": "news:1eedb47928727a35c065"
  },
  {
-  "org": "아시아뉴스전북",
-  "field": "cs",
-  "tag": "AI",
-  "title": "전북대 박주영 대학원생, AI 정치 메시지 수용 연구 ‘우수’",
+  "org": "교수신문",
+  "field": "eng",
+  "tag": "연구",
+  "title": "교수는 줄고 있는데 ‘논문·저술’은 늘었다… 연구비는 '상위 20곳’으로 더 쏠려",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0tZXMtRUtXcWRGWEJxSUQ3UmJySEY3OEMtZlNPMjRPQXVFU2oxRGExUjVzRGhJVUFTVUFnMFBkWV9pZ0hJb0JmS2N1M2ZmWmNyaFJyNV8yNGFIaFBzejdQTlNVU2h0cWdpSEHSAW5BVV95cUxOT2ctQ3lFZGFjd3A2RGVoR2lsbnRCN29qYWdUTVF3WV9VNHJITk1xUVNMMnJGVU5Cbm9CeUlFc3dxdUJHckhvZHp0cDlvQUhXeWdFbUNVVENfN2lBYzBMaFBNRVZqcTU3dnI0OERQdw?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1aZzJTaXZuYlE1VTBUWFg0R1hodzl2Nm1oazNsNmVBQUpjNm1YYWpkUXJHZzhGd2NrZllDQWNUYlc5R3JRU0tsNWNob2wwLUxLeXU3RWhIQmRXN0t2LWNHdmVoa0VhZlE?oc=5",
   "date": "2026-12-30",
   "source": "google_news",
-  "external_id": "news:edcdab5f908509318ae5"
+  "external_id": "news:54b267e39f2abd3b07e2"
  },
  {
   "org": "교수신문",
@@ -891,15 +1331,15 @@
   "external_id": "news:091ea5d264e369df48de"
  },
  {
-  "org": "스포츠한국",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 청정수소 공급망 최적화 기술 개발",
+  "org": "프레시안",
+  "field": "eng",
+  "tag": "반도체",
+  "title": "'반도체 생산기지 넘어 연구·기술혁신 거점으로'…이천시, 49만㎡ 연구단지 조성 시동",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5IRHBzbXFOcDVQa2lJNVdLYTVBOWhsSTAxVklEby16WHZ5RG5BVkZwNWp3NXYyOGJxQi1aVUpmOG5kNEpuLVN6NXpCalg1VzZXTUZyN1lkYy1DSVpPbC1XandsMzYzNFBjdDFiQXBnaDDSAXRBVV95cUxOYVhINl9oeGZVaFNTaE5OZFpTenU2UDktelVRNTBkai00NldVbjF0RkxKM1JxMEJZMFpqMW5jVVk1Q3VQWWZFblpyZ3BZM3FaUWl5V1JXTFFzcTY5dkNURE5KRGM2SDRScmdsODJiaUhVbk9Rbg?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1lN2Zja2l6RUdnSFp4UF9KcGZzYmxNX2lZN3JVbEp5azZuUmpSNTJ3NXBLMEphV1llYXRSREVTOWxiQkZjeHpOTDY5M21GTjQxbTc4N2ZXd0VfYXJURWxrUG1HQmowQmxjeGlz?oc=5",
   "date": "2026-12-30",
   "source": "google_news",
-  "external_id": "news:04f226c660dab506d42b"
+  "external_id": "news:c6424c5d67559cff6761"
  },
  {
   "org": "헬로디디",
@@ -946,6 +1386,17 @@
   "external_id": "news:34c1386842bf6dc9017e"
  },
  {
+  "org": "전자신문",
+  "field": "cs",
+  "tag": "AI",
+  "title": "박주영 전북대 대학원생, AI 정치 메시지 수용 연구 '우수'",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5LVFMwSXV3R1VXLV9qODEzUkVzNUVMd3pEbDhScFU1M01vYUVlalZPcHpwYkNRck94WXNDNlpVSXZQRWZtc0JMbG5fUkdOZw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:41174ecea1d4dd7e8983"
+ },
+ {
   "org": "중앙일보",
   "field": "cs",
   "tag": "AI",
@@ -955,17 +1406,6 @@
   "date": "2026-12-30",
   "source": "google_news",
   "external_id": "news:ad7ae18e721db042fc8b"
- },
- {
-  "org": "뉴시스",
-  "field": "eng",
-  "tag": "연구",
-  "title": "동국대-홍콩이공대, 단기·장기 기억 갖춘 초박막 소자 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBqRW9CUndsV0QxVDExcGYzOTVVenBRaGU5bFpmaXYtTjJFTDR1LUpKWE9VWkV0bHloNEtNendwTW1hUkQ1TTh1a2lSaUZFZ1lXN3ZkNm55NXVvbGxrWm1iSVV4RVRfQVQ5YXQtZTF0blFtckt3ZEJ0WtIBeEFVX3lxTFBqRW9CUndsV0QxVDExcGYzOTVVenBRaGU5bFpmaXYtTjJFTDR1LUpKWE9VWkV0bHloNEtNendwTW1hUkQ1TTh1a2lSaUZFZ1lXN3ZkNm55NXVvbGxrWm1iSVV4RVRfQVQ5YXQtZTF0blFtckt3ZEJ0Wg?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:e635cd2136a9b4bca33e"
  },
  {
   "org": "국제신문",
@@ -990,37 +1430,15 @@
   "external_id": "news:0b542cd333beb5a04cad"
  },
  {
-  "org": "정보통신신문",
-  "field": "energy",
-  "tag": "이차전지",
-  "title": "GIST, 리튬-황 전지 수명 늘리는 촉매층 개발",
+  "org": "이뉴스투데이",
+  "field": "cs",
+  "tag": "AI",
+  "title": "동국대, 사람의 뇌처럼 기억하고 학습하는 차세대 AI 반도체 기술 개발",
   "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1mcllPY1NERkNXYWdCUlhNN0d1TWx1OFFHcmRPOHdoS3E0S1JWSk5HNHlKWnU5bzB4UHQwLWgyaUV3OW9Qa2ExalNYeWx2Z1lvenRvUlBuYWc2MGJRV0ZjTWNwSDRvWF900gFsQVVfeXFMTWdDRDRXNGszSWVQV1dPVFMxYTEtbXB0ZDIxT2twYUc1WWYwU0s5ZEhaNGZ5OXlPOUtldmsyVDgyVVJqcGs1cW8zQ29Fa01OSG5NOHZkZGNfdGQ5UEFSTWxpNmF6VUQ1RTF0LU53?oc=5",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE44dUU3ZV9QeTZLUllZRGlQcWYwbmtDUFEzbmtYZnVtU2IzdUVKdF95SnNIcVpfeG1KTE13d1NHVnN6VU1TUGxyNHVQdGd2Zm9zZlRXdG9KU3g5OHp3NFg3dUFKOHpFSHZaZ0NKa2VRWFnSAXRBVV95cUxOb2pzbWRma1hWbGpIM0FDZGxTSTlqMDQ2YjNBRFVfZUJFMlVvcDJWMTVsZ2tEdV9MdkIwSk5TcnlXMHdYNU1RaElQS3RUcmxnbFM3UVBNZndfdjdJTFJTNlJNeXVWWWp6Z1VOZjFnVF9DSHFkSA?oc=5",
   "date": "2026-12-30",
   "source": "google_news",
-  "external_id": "news:f12c082b7539636a0df1"
- },
- {
-  "org": "한국항공대학교",
-  "field": "eng",
-  "tag": "연구",
-  "title": "연구성과 홍동준 박사과정생, BK21 우수 참여인력 한국연구재단 이사장상 수상",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0QklyS0hHSk42YW5CZE9hRzl1XzYwajItU0t6amNFdDFHRnlWalJORDEwaU4yWkZTM2I3bXk1SDdZT0o4ZXhPYmVLYXhHU0l3SVRXaTBETUYzcllDcG96U2YzeWJEbHVybm1tc0x6M2s?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:d048aae44e53562824a4"
- },
- {
-  "org": "한국항공대학교",
-  "field": "eng",
-  "tag": "연구",
-  "title": "연구성과 김재곤 교수 연구팀, 3D 공간 영상 압축 기술 국제표준 후보 채택",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5aVE1TRGtiZjZpOFdwcFpwYXFwUVNuczVYNFlBWlR0ZU9qTU4yTXItcWZfaUpqTmhfdVhhQXRpazNWWGhMMEs3ZHdlYlpOOG90YkVBb3VDb2tzVUx0cVAwZC1sM0pqcm1IYzVxWnYyYlk?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:ae83107744a79695ccb8"
+  "external_id": "news:ea19ba38303dd1dc226d"
  },
  {
   "org": "베리타스알파",
@@ -1056,17 +1474,6 @@
   "external_id": "news:484023d1d697e7592642"
  },
  {
-  "org": "얼리어답터뉴스",
-  "field": "bio",
-  "tag": "의학",
-  "title": "삼중음성유방암 신약 연구…‘sac-TMT’, 무진행생존기간 12.1개월",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE0zcGJldDBnYlVocFNRT1pWUU4xR0d2cXFoTmlxemNWaFR6Yk5BdmZtOVFMWTVtRGJZSW9KQ2ZyVml5dXBNWmx2V1dR?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:b6fe780ac94eca07972c"
- },
- {
   "org": "Usline(유스라인)",
   "field": "quantum",
   "tag": "통신",
@@ -1078,17 +1485,6 @@
   "external_id": "news:dcc9a05f0bdd35866564"
  },
  {
-  "org": "소셜밸류",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, 자체 AI 신약개발 플랫폼 ‘유니버스’ 내년 상반기 구축 완료 목표…내부 연구개발 역량 강화",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1tT0VmRTQtM3dIbVcwVUx3cWtrNVNZYTM4N3pnOExqdmhLNEdBVGpHQVJybm0weW5FOU14NExiM2FWSFpoUzRGeDRwRWZ3NmZ3b1hQZnBrMkVObmxuSUwycE10WdIBbEFVX3lxTE14QWxiYW1VcVI5VERXT3lDNk50eU5qOE5abVBaSzVuVGtLS1BNSU9FM3RBd1BoQUVGdlF2S2IzS3R4U0lHSFc0ZkFMU3VNS28wZDBHaHdBaWd1Ry1kWGlQdkUtRTcyLXdtVkRvcg?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:dfb70a3071992d93d619"
- },
- {
   "org": "뉴시스",
   "field": "eng",
   "tag": "연구",
@@ -1098,6 +1494,17 @@
   "date": "2026-12-30",
   "source": "google_news",
   "external_id": "news:c513526b92defc150eb1"
+ },
+ {
+  "org": "로컬세계",
+  "field": "bio",
+  "tag": "의학",
+  "title": "분당서울대병원 재활의학과 양은주 교수 연구팀 유방암 재활로 좋아진 ‘움직임의 질’, 일반 카메라 영상으로 잡았다",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBQRjd6MDBySGVmZTZLcTdyM1htNm5YeXBDSzhGUDNBZXBSMDFuSnIzVXB1Yk9CeTJIRzlNUjcybk1KZFNDVzkzYzd3d2FLTmJUbTZpOFRSNFVRMkY1cWthTdIBWEFVX3lxTE9nZTU3S3BjTWFsTEwyQ1hyN0NnNGpsbjFoSEozWWVEWWM4d3hyN2RXQ3JXaXgwdnhuS3lrcFR2MDkzdWtHemozVDFuNmV2NGdSekpSTzU3bjM?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:98b0a98fac7762f517e7"
  },
  {
   "org": "간호사신문",
@@ -1144,6 +1551,28 @@
   "external_id": "news:8e9aee7c65a0ab05a268"
  },
  {
+  "org": "전자신문",
+  "field": "energy",
+  "tag": "에너지",
+  "title": "고려아연, UNIST와 '호주산 그린수소' 국내 도입 기술 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5JR3J4VU5VVmVUeVBUNmUxV2pfMWExRmliVEppbUt4M3cySGthZzJoenQtbElpUkE5RzZ1aEJOUnRMeThGUUcxLXJiU2VQdw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:51202afef03e99679d0a"
+ },
+ {
+  "org": "특허뉴스",
+  "field": "eng",
+  "tag": "연구",
+  "title": "“3배 늘려도 전기저항 그대로”... KAIST·POSTECH, 움직이는 장기 이상 감지하는 금 전극 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAyd1BPZ09NbGp3UXhpZTd5N0xSWFhjZzlVQnBiZ3o4Sms2ZFI5UDRaVU1uSWplSExqWVhBT2k3TTMxVFZ0SnY0ZA?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:e9e6a3f495a54efdaf22"
+ },
+ {
   "org": "경상투데이",
   "field": "cs",
   "tag": "AI",
@@ -1153,6 +1582,17 @@
   "date": "2026-12-30",
   "source": "google_news",
   "external_id": "news:9cfa5c802346ba4d23f9"
+ },
+ {
+  "org": "Usline(유스라인)",
+  "field": "cs",
+  "tag": "AI",
+  "title": "고려대 오학주 교수, AI 보안 기술로 美 아마존 연구상 수상",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5QUE9MOVR5Ym51OGFRd0ZDMUR1bFBEX2dOQlFZejVTRVNlYjJ1S04tbzFDQV9paDBBWGZGOTlQdk01djhqNmxCVDBvNXJsR3Z3OXpBSVhfeUlpem02RzJXYzVQWEZyUdIBaEFVX3lxTE9iOHExaDlpNHpGQzJlZDYxcE9VbUFQVGI4dExkeEJUNGFOeVBoNlBOVDlXQm5jRGNjV2JXbFpXY1JWbnU2X01KZm15anA4QlFlVERSQW9DbVpaakliZ0JheURHWE9objRw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:3b56869280b61a69c62a"
  },
  {
   "org": "유니메이트 알파",
@@ -1177,6 +1617,17 @@
   "external_id": "news:75f772834029702ffe22"
  },
  {
+  "org": "뉴시스",
+  "field": "eng",
+  "tag": "연구",
+  "title": "KAIST, 장기 움직임 따라 늘어나는 '금 전극' 개발",
+  "content": "",
+  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8tMU1xSHV5M2EwU2N4M1ZUOFR3ZFRCYkpXLWx1d1MxdHd6VV9lZElyYk9QX3J5QjAzRWRvRU1SdWlQLUNOSE9seFBfYlo1LVBQd3V4UlNCX3htT3NoVDNfV9IBeEFVX3lxTFBFeFVHekJBTzcxUlVFU2JqdnlBVEg0ajhIVGFVWHUtUXptNFkwRHEybWJvU1dUZ1IwN0x5OE1jRVRTMVpDQUt1XzNIdHlNNkwwSHU1V0QyUTBJSHE4OFZ6WG84Tm1ieEFnZ1NxbnVWNmFON0UyV3NwUw?oc=5",
+  "date": "2026-12-30",
+  "source": "google_news",
+  "external_id": "news:4f5f97f9b1ba4eba724f"
+ },
+ {
   "org": "헬로디디",
   "field": "energy",
   "tag": "에너지",
@@ -1197,456 +1648,5 @@
   "date": "2026-12-30",
   "source": "rss",
   "external_id": "news:c68c536944a653f548e0"
- },
- {
-  "org": "기호일보",
-  "field": "eng",
-  "tag": "반도체",
-  "title": "이천시, 반도체 연구개발 거점 조성… 대학·연구기관과 협력체계 구축",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1wU1dSOFB3MVhKbUhLOFgzLUZZbE9HTmZ6QnQ2U0RXckxFVTIzdllVeTlXM09OTWVrSmxqcGhnbnkxYVFRMUJTZHNONFAycU9EdjJCTHpWUjJjZTRmV3dFS1hZRWpzRXJCdllvTGZpYw?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:4dc5d594eb561a7109f2"
- },
- {
-  "org": "인사이트N파워",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "임윤묵 원자력硏 첨단방사선연구소장, 방사선산업학회장 선출",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41aUhNcndyM0RHOHp2eVB6MmpRTGR2TkF5ZC1nR1dBdW11Z2dFLXAtZ180c0pwLVVDbFVfWHdlMzFKXzNoZjdtcmctcWo2eF96QUl0aEhqRV9xR0psNm9tblk1NFNodw?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:5e2d2969bc1f1e5935d4"
- },
- {
-  "org": "경북매일",
-  "field": "cs",
-  "tag": "AI",
-  "title": "‘초록 사과’ 주문에 빨간 사과 그리던 AI…경북대 연구팀, 오류 줄였다",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1sWERuM2xJeVpDTFNJWTBUb3FoV1JHX0d4d2hiQnZ0QTMxcHJPSXJHcGtveXJXMFNnQ0JIbGhZN0x0ZFh4VjNvUlZUY2FPTFVTSUhTckdNTndkQQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:2f58f71ebe75d222fc3e"
- },
- {
-  "org": "기계설비신문",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "박병용 국립한밭대 교수, 대전시장 표창…건물에너지 절약 기술개발 공로",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNZXVDT1ltV253LU4zMWQxX0VUbkM0dXdIT3VRcnd3cUZ4RVlndl9SUV9fbklsdUdsRHRkWUcxSGZJODNjMDVIYm8zY3d6YWxRbkNIamc4aGVscmJyaUdyWUpPVlNVaFZtU20zNQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:b7eda901e2eb35b75366"
- },
- {
-  "org": "강원신문",
-  "field": "eng",
-  "tag": "연구",
-  "title": "상지대 이재은 교수, 한국연구재단 이사장상 수상",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3cU9XTFJidWZIbjFLeGNWcjBPNlJfZVZXWm9zRkVUdWFQLWtFdU5VZFNuYVVlYlJ0NnlCbkhvc3prMjZnUkNUQlRqSVZLWlhUYmRZYTYyaDlYV1lCVEVnbzlnYXRjZktm?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:e39d83be8f8af0b9e500"
- },
- {
-  "org": "여성신문",
-  "field": "cs",
-  "tag": "AI",
-  "title": "신약 개발부터 AI 에이전트까지…연구문화의 새 길 찾다",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9zNHZSWWRZQjd1NmE3NVZIMmN6SVlpNTZzSVQ0UDIxd0djbXRlRzhXTklVOF9QUnRDWktnNndDSU5fQmhsMDh4LVpsMmVRZmNfT2t6N18xZjFEdkFKcUs2TnYxVHFUdTZMVmh4RDVjQdIBc0FVX3lxTFAwS3JVdUZteWxQOXZqYTdFLTI3Vk9YZ3BRamVDbWRES0VMd2ZSLUJPWkdPTTE1b05QaEhwMkFELVBqeWdlQVl6S2JZZFd5dGw2WHZyOW1tRmtYbVQ4eFBXcThKcTJydi0tVTZteDlqY1R6YWc?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:1c7756976b06139fcbdd"
- },
- {
-  "org": "쿠키메디",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, AI 신약개발 플랫폼 구축 속도…내년 상반기 완료 목표",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE13UFQ2enZObmVCNlpvSlpwYXdGY1FpX3Z5V2lXdUJzYTVfbGdOUXctWnN5aFY4dE1GYUE4Slc4SmRLLU1iVUFIb2d5VjNqd0t3WkJ1anZyaTh5WDB0ZXpHV2dJcw?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:8c5c38001963f84d5af9"
- },
- {
-  "org": "머니투데이",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, 해외 그린수소 '국내 도입 공급망' 최적화 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBnZllseFV4b1NmaUlIeHkwNmNPc3BOb3NQaHlEX1JndVFmUFNabG9qQjhqbzROUTVicUZmWjd0OEM2dXhQSXhVeVlpaFRRTlFKVTlkWmFJYjdmUGlNNVFXZU1IMi1XWVJlYnQ0QtIBckFVX3lxTFBydVdSM192VVZ2bERhNlBFYnZmWHhfN1JBd3J5VGdVSGNBVVBqblpGb1ItTzRjTDhjcU0yZlpBU1Z5b2JubVZoVXY5R3g1VWw2ZWpWTjZua2xGSjRONVhhUkdEd3BlRllSMlN0XzRXblhSQQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:4e5059415fc6462a1ba0"
- },
- {
-  "org": "뉴스투데이",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, AI 신약개발 플랫폼 ‘유니버스’ 구축...2027년 상반기 완료 목표",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nWGVqRU0xWE5HVC1ORV9oeGlyTUNsc0FQeklQRFFFcFhxa2RnSUhPdGJFamdZUWtTQmMwc2Jab2lXRzEzTFREbU5yT2wxSjNrd1M2UEhNMHY2YWFnaFE?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:e9abb1316b59c2bbfc2f"
- },
- {
-  "org": "중앙일보",
-  "field": "eng",
-  "tag": "소재",
-  "title": "중앙대 연구팀, 방열·전자파 차폐 기능 갖춘 유연 복합소재 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1S2VOcS14OE11TEJZMl9OVTJ5dDItNExRMEYxbUVFX3oxc05LT3VqMzB6V29lOE91WmdRZndDX19ydm91WDN0SXdlOEtwQnRka0VCNERR?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:01baa4ec0f8f8be07987"
- },
- {
-  "org": "데일리안",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 '호주산 그린수소' 국내 도입 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPNWp2SFF0Mm45UXotenllTXFidHNBT2NmOERCRkU3RGF3TkZTVEk5cVlWdE5jUjhMR1NMd19nZ0Z2TEpkcktHdHF5bm9Cd0VBZlpWdUttY3kwZ0laQzdjS2laY245UWpUcHpKNmZGSktMZHhNZlNRZ2E1cVRTdEFxenY2SzI1cnlTRkw0Sk9LYlNIeF9tam9HdzJwbHdkN0lNdmZ4MDRGOGhESlJIaTdicE1uVmRuZGVaY3hfNGhMTFEwTTNkR2NFbERKU1lBekJSbEhvbHB3X1NkeXJCRHU1M1VYaGZBMGZDVjZGWA?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:46744b63627e21fb2509"
- },
- {
-  "org": "헬로디디",
-  "field": "eng",
-  "tag": "연구",
-  "title": "[인사] 한국전기연구원",
-  "content": "한국전기연구원(KERI·원장 강상희)은 1월 1일 자로 본부장, 센터장, 실장급 인사를 다음과 같이 실시한다.◇ 본부장△ 대전력평가본부장 이정기△ 적합성운영본부장 최익순◇ 센터장△ 전력ICT연구센터장 오휘명△ 분산전력시스템연구센터장 김경훈△ 차세대전지연구센터장 이유진◇ 실장△ 기술창업실…",
-  "url": "http://www.hellodd.com/news/articleView.html?idxno=114397",
-  "date": "2026-12-30",
-  "source": "rss",
-  "external_id": "news:39acd2e23efebf698ff7"
- },
- {
-  "org": "아시아투데이",
-  "field": "eng",
-  "tag": "반도체",
-  "title": "“반도체 연구단지 조성, 잘해봅시다”…이천시, 경기대·융기원과 협력 맞손",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjOHlnbmJjQkFyRXJ3ZExsQnRybllUMnRwTUVwdXZUSDA4ZGtCWkRfcWQ5TG5qcnpjUlcwUFBRNzY2LXJaZkRteXYxNFdLUWhnRjRfQXNlYjlaZFNIczN3TC1HaE56UW9qeGwxdUZ3?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:16e0654c2e04aec9e6a3"
- },
- {
-  "org": "헬로디디",
-  "field": "cs",
-  "tag": "AI",
-  "title": "페블러스, 32억원 투자 유치···피지컬 AI '데이터 경쟁력' 주목",
-  "content": "로봇과 자율주행차 등 피지컬 인공지능(AI)의 학습에 필요한 데이터의 품질을 진단하고 부족한 데이터를 생성하는 기술 기업 페블러스가 투자 유치에 성공했다.페블러스(대표 이주행)는 32억원 규모의 브리지 투자를 유치했다고 30일 밝혔다. 누적 투자 유치액은 약 63억원이다.이번 투자는 딥…",
-  "url": "http://www.hellodd.com/news/articleView.html?idxno=114398",
-  "date": "2026-12-30",
-  "source": "rss",
-  "external_id": "news:77fe634ed2b0fd5acea5"
- },
- {
-  "org": "헬로디디",
-  "field": "bio",
-  "tag": "의학",
-  "title": "큐로셀 치료제 '림카토' 실제 환자 투여···국산 CAR-T 상용화 본격화",
-  "content": "국내 독자 기술로 개발한 CAR-T(키메라 항원 수용체 T세포) 치료제가 건강보험 급여를 기반으로 실제 환자 치료에 쓰이기 시작했다.큐로셀(대표 김건수)은 자체 개발한 CAR-T 치료제 '림카토(RIMQARTO)'를 지난 29일 건강보험 급여 적용 이후 첫 상업 처방 환자에게 투여했다고…",
-  "url": "http://www.hellodd.com/news/articleView.html?idxno=114402",
-  "date": "2026-12-30",
-  "source": "rss",
-  "external_id": "news:6294645f86f1bd27582b"
- },
- {
-  "org": "워크투데이",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 해외 그린수소 국내 도입 공급망 최적화 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVmZ2ODAzdnF5MVZJVzlVd2RsUko3SUt5LUxSSFlOdVBRak9vaXhyaVhhcWlzU21zVFpnc3lCTFdPa2hDUHQwTk5TTW05YzlFYTZkV0hEem5iUkRUSXM3YU03bGVMUG5JVWM1ZA?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:c85eb22faa4b4ebca730"
- },
- {
-  "org": "글로벌이코노믹",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 해외 그린수소 공급망 최적화 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSDY4NG5EWjZackppVGljVjNyWTlPbi13OG9DbHhBNzB3ZVpEand4S1RxS3NwWGVMVkZ1Tnp2ZV9YZkRiaHc5UzFBT2RUSE5pWWFyU0hvcWd1N3VHNzc0a0F1VnFfR3doWDM2QVUydnNaQWhUMnk0dXFSY1B6SldKeFR2YzI?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:1b2e7e331397e112b767"
- },
- {
-  "org": "생생비즈플러스",
-  "field": "bio",
-  "tag": "의학",
-  "title": "유한양행, 신약개발 '유니버스' 내년 상반기 구축…약효 예측 등 연구 전반 적용",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DY25qNmNIQk1hMTJvaXU2WjBXY3h6cGhTdHhtNDRwbHV0d1gzLW9jV1BOQlNxMlVkVS1jUDRIejAtcmJzUndVblhKTlg4YmdoU2J4eHBiU0d0UUYwS2NIQ05TUFE3SnVFOC1sZQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:1b7b43d461a9c36e5368"
- },
- {
-  "org": "한국사회복지저널",
-  "field": "cs",
-  "tag": "AI",
-  "title": "부산대 연구팀, 원형 RNA 결합 위치 예측 AI 모델 circMAC 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wS2JtMUQxeXJQM1NMWkFNTXVTLXdYZWNDd0JtRVJTSVgtaUVENHdGWW0yd1NtSWJMbDZRdHROaFBEVzZROUpuTGZTek1SdzRBTmI3VkRnOXNJdVRUZDFDMEhHcy15S2YtQUhleQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:00b2e73fe72a98f1552b"
- },
- {
-  "org": "서울경제",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, AI 신약개발 플랫폼 ‘유니버스’ 내년 상반기 구축 목표",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBlSkRMeUIycXRMVlItMTdCZGl2SUtsazNDdFNNU1VVb3B1eXhqdUVVa0R3c0NiaFlaUEhsU1ViNGMyTHNYTEs4OGF2Nm92VlR3RzRJ0gFTQVVfeXFMUGVKREx5QjJxdExWUi0xN0JkaXZJS2xrM0N0U01TVVVvcHV5eGp1RVVrRHdzQ2JoWVpQSGxTVWI0YzJMc1hMSzg4YXY2b3ZWVHdHNEk?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:22d5c2188f569cab9b00"
- },
- {
-  "org": "연합뉴스",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 호주산 그린수소 국내 도입 최적화 기술개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aMW5uQkNOSlVXUFp0UzBNU3BMT1N4d2JHa04zdVdiVEk4NXNfbFVCS3VYTWdGLXVodVVnVllQWHhzajIxcms3MktFZ1F1ZUY3MDhZM3A1XzRVYlnSAWBBVV95cUxNTC1mcTBzdWdNczc2WVJ3cHExS0xlUFBuR1VRendWNldsLWxnTkVzb0wxTmVKSkI1VDVqNEtnajJodVFOSXZSUTQ4VEN5U2VfV1BFYUNLSWZUaHJfUjBlZGg?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:849b2ac6a700d2e63634"
- },
- {
-  "org": "뉴스;트리",
-  "field": "energy",
-  "tag": "이차전지",
-  "title": "‘리튬-황 전지’ 수명 41% 높이는 촉매층 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1YMFcwbm0yZmF1djVvcVdmdXBXTUM1Q1pOa0prcHdhWTdzaU1uUXNjTGtjLVNrZnVfSFBKU1F4eDB5dFotaExPNkRheDFPbVhiOGMwWHEzU2RUZGRFRmpmbG9B?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:2fb307bd43dd1def6a2f"
- },
- {
-  "org": "스포트라이트유",
-  "field": "energy",
-  "tag": "이차전지",
-  "title": "GIST·독일항공우주연구소, 리튬-황 전지 용량 저하 줄이는 촉매층 개발… 충·방전당 감소율 41% 낮춰",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPWXdtbTRPWlFkLTlfd3dGODNBVU9QeEpNeUpSUkdEVTNFdGdRZG4xNDJybXRYQ3F3QlhGTGdyX09SblhrVEZESU85S3RqLXRCN0NoNG1jcWhtcFRsVVhxUkV3S1RvVmNvZzdmNjNsT1hVSGtJVWotdS1QQzNFM2V4bVBaM196UGNYZENSVFl6TkJISEp1Nk54RmU2NFhvNDVWRFoyaFBoNXhrMkY5elRoVmQtcFFUbkFackRlOE5YX1lwRGlrZkVTLWdTZWo0eWpuY2hHNDlGbnlxMVlrREpxMVpCdGdZUUVlMTloMGNYeU9jRGp0Rl92aHJKRnRDOG5XUHVtN3RKaVNNSHAyOVk1alN1S1NKRkNTc05pbjh2UGhQV1BLZGgzRVpveVo2NTZKeXJoT3dSQ29ZQ0NxRmdZOGZNOEtHWE9TdVZv?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:047cf9f508671735e1dd"
- },
- {
-  "org": "서울파이낸스",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연-UNIST, '호주산 그린수소' 국내 도입 기술 개발···공급망 효율화 검토",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ldDZZUWRFWm1XSzVwZmg4bDFlTkJhc0VPX0h4VGVKYnR5c0ZvRVhlYzFKUURBYldDaUR6UVNxaG9RUWlSc3d4aXp2SXBVeEZDU0hmOGYtT2lNcGR5cVpCQnJQVUJvVHp6LWc?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:34e973fa97eb8c99bce6"
- },
- {
-  "org": "유니메이트 알파",
-  "field": "eng",
-  "tag": "소재",
-  "title": "중앙대 김주헌 교수 연구팀, 열 확산·전자파 차폐 겸비한 유연 고방열 복합소재 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9qeF9TQlNPUGlWdzd5bkJSQUQ2b2lTUnd3bXRsWHpDVXJ6TEdwNWlnRXFHSjR1d1ZkbnhOOTBzR0RwYTk2UWw3RUpKUjhDSWhza1V4OGJGUnpaUXgteU5CNWpEV25zQmxvUFZPSw?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:3c6326936647666c669f"
- },
- {
-  "org": "지디넷코리아",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, 호주 '그린수소' 국내 도입 공급망 최적화 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3cl96V3hCM0tUVlFkZ1FHdmZxYkZCQVZzanRSTEZrdHB6b0NrWFFfZEU2UzN1Zkk5NUtNWk5scDhFUkFlaEtIY2R3a2N3NVhzenoybDF3?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:00f07b239577960a6fad"
- },
- {
-  "org": "한국대학신문",
-  "field": "eng",
-  "tag": "연구",
-  "title": "경희대 최동휘 교수 연구팀, 정전기로 쓰고 지우는 투명 코드 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9DOHRsN3FscUFnZTRCS04tUDZ0SE9ZVnBMN2E0WkdhMnJxS1RQRi1hSUFHX3R5bUVKQTBXd3c0Ul9UcjUwa012LVZpM2JDZEtLWklUVkxGcnNDVXlyVER2aUQ4X2lOUQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:bd7615047866fb94dcb3"
- },
- {
-  "org": "e-의료정보",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, AI 신약개발 플랫폼 ‘유니버스’ 구축 박차 - e-의료정보",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnTnlWQnFpNlc2ai0zQ05XMVp0OWhIaUV2bW82ek5JRURsdHJpM1VNM3dIUlplYVdQWmlFZHp5N2ViY1hGV3hreWFUUkUxdy16d21TbVBEVWd2VFRWZzcyOFVVRXZXeTZuWVlN0gFvQVVfeXFMTlZJbTVTMUdzSlNyLU9vdGpiM3RtMjVXYjU4M1BidHJTc2haV3RpamNsR2lPLWZIMmVTTVFWS3NXTFZFQzhDa2ZqLWI3SmowcjZqRWZwdVlfa2NqNWJvSlVKWU1tNTZ4d0dDTzFLSDUw?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:e0cc1e541726f56506ae"
- },
- {
-  "org": "뉴시스",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한, AI신약개발 플랫폼 '유니버스' 구축 가속도",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oSlA5c3F4cGUwQ0VqV0MtU0pKM1lHS01oMW1sWGtEMWxOS2h2VURCeWtfYVhreGZjVUdkN0JDNWVnNnd4VUNUN3hXcVBsNlNDdHZUaGNDRklnVElIQWE3ONIBeEFVX3lxTE5mU2IzWDZrRWIwZU9HYlRwMVdpME5RR25pM1Jwczc1ZnNNZ1ctRFdyYXhZM0o4WlN6VEYwOFpYQUtWOF9Da0tTcWhWdGxPeWZnRnUtc0JKeS11RHlyb0dJRE1aY0JQXzhOX0dLblNBQVJDWmxDUnRxRg?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:a348c3d21578b8f3266d"
- },
- {
-  "org": "미주한국일보",
-  "field": "bio",
-  "tag": "의학",
-  "title": "살만 빠지는 줄 알았는데 “노화까지 늦춘다고?”…비만치료제 뜻밖의 연구 결과 보니",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRSWRTX0lXWTVWLU8yVmxUY0Z0bzRmcnZvOHh2WjRMQmJfbzBlelpTcUhnYUY0QWVWNTdLRmlaUUVlR1dfd2o0aDM3RjdRdnI0b1BmRGV3?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:7d15626d716424c3b16a"
- },
- {
-  "org": "비즈워치",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, 내년 상반기 자체 AI 신약개발 플랫폼 가동",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE51bElUU3cyUEJIS09Ec2h1aS14LUp0bDloZXJzUmNOSGREajhJVDkxaHU4TFExU0pUVV8yMVJudkd6cmwxcDUxTVk5RXFMMHBtTnRXYVBmZzBxUEd5aVFmc1haMEdGQlR6NXczbmlPUQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:567fe4c11d9c762abc9f"
- },
- {
-  "org": "기계신문",
-  "field": "eng",
-  "tag": "반도체",
-  "title": "반도체 진공 증착 기술로 부드러운 소재에 금 입힌다… 신축성 전극 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xSktlTmtxQWQzcndRZVZiMnVkYUJjRWNvV0dIUDdLMnE5M3FLU0FYX3VzQzN0OHo2S0lGRGdOTS05RWR0UVl0aVZjSHdPTElqak1VWVhqWFpkZHRfQzBIYU5KTDFfLU0?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:43fc6e05738912e150e7"
- },
- {
-  "org": "데일리한국",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행 'AI 신약 개발 '유니버스' 내년 상반기 구축 목표'",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBLcnhBOGdhU1RXZWR4R1ZWMHZGWmRKcjdicXlQbmluUWVXR2ItVXlaMl83Tk5tX1dIbXhRRTFCY1dIbTd6T1IzM3RuUUhpTDJvQXVpeWtjYmxaSXhSOFg2N2ZUeS1heDJZTUg5LVdoQdIBc0FVX3lxTE9XbExiSGkxcGZVS2FQN2tSU2FZYXUtcHNCMjNTdGlabG1MTE84bTlER0paVWs4SzN5UHlOZlJhLVJqVFVCMGFBRWZYTnZBYzNoc242ZDdEb1NMcVQ2Qmp4VTlFcmU4eEw0UC14NjZxazZScFU?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:78e390031cfb412c9c51"
- },
- {
-  "org": "메드월드뉴스",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, AI 신약개발 플랫폼 '유니버스' 구축 순항",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9jZG9GeHdaR0dUMlVoTkpDQTdsSHhfUUZjWFIzVW95VjVTUDJQNHd0VnVaem10dnllNkNGaUpNRzNiZXlhRmNsU2txSXNfVHhoLVRuZTQ2eTNuaXR3UXR5bGFlM2JmWUk?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:a568a46ac92c573fabbc"
- },
- {
-  "org": "뉴데일리 경제",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, UNIST와 '호주산 그린수소' 도입 공급망 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LM24zNGJEcmlOWUJfY1g4Z0pYWEJqcDdXU01pSDJDeE5BMzN3amtXby1HVDd6RHlta3RfZlVVbk83ZWFBWk9xWEJ0cFduaktzOUpxVDgxRGF0SjZVeHlnRG1rUUozU04xX0w1X3VYVG45VFRwY0djdklhVdIBgAFBVV95cUxOVnpXZDBPXzFsVl9tYS01eHgwQXVpV0tWYnNaT3U5WHZoTENtQ2tnQVM4cEdDc2MwN3R4dXdmMUdGdjFTZi1SZXhBT2VrR09NVlM4X2xlM1hoVFpuUm5mQWJWb3haUzY4Wk45YkI3cndsRHVzVVlERFUxMXpfY1YwZA?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:a5366848a849efb28e66"
- },
- {
-  "org": "KPI뉴스",
-  "field": "eng",
-  "tag": "연구",
-  "title": "포스텍 김경태 교수 연구팀, 방사청 ′룬샷 경진대회′ 최우수 연구과제 선정",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBvcmtoUTRBOHZwajlNZHBGZjR6cktraFlzLV9fSE1pNGgyclg3aWlvX2F6LU9lbnpVQnlTcjZLWUFIRkhrSm1tRXRmRjBHWXBDd0p6M05HONIBU0FVX3lxTFBtRVhhb0QySnpqNVZtVXN4T094emlRMl95aTBISHFZSHdiSW9paTlSNTZRbEZzQ2JLWGg3QXlKN0s4WnNmVUhJSjByVnJSVjY5VG8w?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:2f3d976f5395c62b9014"
- },
- {
-  "org": "데일리안",
-  "field": "eng",
-  "tag": "연구",
-  "title": "KAIST, 3배로 늘려도 전기 잘 통하는 금 전극 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZGN2N0x5MFJ2c2lZX3RSbnM2Q2xFbFBOX0xvRV9vVVFwYVR3TVVaYXMyQk9oT3pJQkRtdmR2RWU1elRlWF9qYmJVcW5JUW1VSDY4RkVEbFlTTkY5RmtDeGNNX0s2MnNsMU5CNnc2dzZaanVqX2I4VlRfdWFackhNUEtmMmhrUGVFNFNibDBJbzVid1BkNUZCT3FPeXJNTWpWclZQM24za1dBZVhRMFdZaFhKdjJSY1AyU1V5cW9ub0xOMGNQd25xU05yZGhKVnZlcHRZUjN2ajE?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:8f02f8f9caf0ba601fd3"
- },
- {
-  "org": "뉴시스",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, 호주산 그린수소 도입 최적화 기술 개발…울산과학기술원과 공동연구 성과",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BelNMa2VRQjhhd1NVWDdqWERxQ0JEZ2J4LUxoWGpmRUwxZE9UWVNoMGl5R0NrY2JxQXp1cE1rb1VpS3pMeFo0b3M2Z0dXbm41Rm9FeXAtTVN5TGRtLUFNRdIBeEFVX3lxTFBtSlBDOGQ4T3VBS21BWVd5RlpMUlluM0dmNVJCYjR2MVdRTzhsU0xxaTFnUlowNnNyZVhmMDlPbk5sMlhlTDJYM3ZKRm5wTHFDNnNOVG02VzhYZWhWdDhzUlJtcFNCc3UyNk90U0FYYTJuTUxzQ0p1YQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:909912e40d24cce42d67"
- },
- {
-  "org": "소비자경제",
-  "field": "cs",
-  "tag": "AI",
-  "title": "유한양행, 신약개발의 새로운 길 연다...독자 AI 플랫폼 '유니버스' 구축 순항",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9vckdPUU1XYlQ1eXViNVVjU0h1SzVJNlE0YlJFMjRnNXEtVjN3UWZ0eUNWTndYZ2VneDZrWHU1WXJ6cE5JUE55akJPcTRNVnlmcDRiRTNENHpyMTRNQlFKTDZsYWpjbG05SmxR?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:ba2d684698eb16ba2f46"
- },
- {
-  "org": "뉴스락",
-  "field": "energy",
-  "tag": "에너지",
-  "title": "고려아연, 울산과학기술원과 해외 그린수소 도입 기술 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4endETmRwZDhjWUc2RTI5SExjY1VYcEdHWVVNMlZNWjdkcWV6eVJsemE0QU9qdVNOTDhQLTdORUdzWEotQlNtNHY1S2tTOHdWM0pCMk9FZ09HUHVoN3pOZHZqZ2dnVGdKU3JNcQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:1908fe0d3968274d39e8"
- },
- {
-  "org": "재경일보",
-  "field": "eng",
-  "tag": "연구",
-  "title": "박성민 교수 공동연구팀, 늘어나도 성능 유지하는 금 전극 개발",
-  "content": "",
-  "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBxc1F5cXc5MlBrejhsaFByYTZsYkpMN3VaVUdWQWx2NDBWYXZyOE9LdEluU3ZWaGpNWllySmRvRGJraFphMG1ma051VQ?oc=5",
-  "date": "2026-12-30",
-  "source": "google_news",
-  "external_id": "news:6e268c13935121b05364"
  }
 ]
