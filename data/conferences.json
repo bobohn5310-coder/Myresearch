@@ -2433,23 +2433,6 @@
  {
   "type": "conf",
   "field": "cs",
-  "title": "ISPA 2026",
-  "org": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
-  "start_date": "2026-12-27",
-  "end_date": "2026-12-31",
-  "date": "2026-10-15",
-  "abstract_deadline": null,
-  "registration_deadline": null,
-  "content": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
-  "url": "https://ieee-ai-for-science.org/2026/ispa/",
-  "tags": "해외,컴퓨터구조·시스템,CCF-C,CORE-C",
-  "location": "Kuala Lumpur, Malaysia",
-  "source": "ccfddl",
-  "external_id": "ccfddl:ispa26"
- },
- {
-  "type": "conf",
-  "field": "cs",
   "title": "ISPD 2027",
   "org": "International Symposium on Physical Design",
   "start_date": "2027-03-30",
@@ -3963,6 +3946,23 @@
  {
   "type": "conf",
   "field": "cs",
+  "title": "WiSec 2027",
+  "org": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+  "start_date": "2027-06-29",
+  "end_date": "2027-07-02",
+  "date": "2027-02-15",
+  "abstract_deadline": null,
+  "registration_deadline": null,
+  "content": "ACM Conference on Security and Privacy in Wireless and Mobile Networks · 투고 마감 2027-02-15",
+  "url": "https://ntu-dtc.github.io/wisec2027/",
+  "tags": "해외,보안,CCF-C,CORE-B",
+  "location": "Singapore",
+  "source": "ccfddl",
+  "external_id": "ccfddl:wisec27"
+ },
+ {
+  "type": "conf",
+  "field": "cs",
   "title": "ASE 2027",
   "org": "International Conference on Automated Software Engineering",
   "start_date": "2027-10-24",
@@ -5329,6 +5329,8 @@
   "location": "Xi'an, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205192",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -5345,6 +5347,8 @@
   "location": "Kashi University, Xinjiang",
   "source": "wikicfp",
   "external_id": "wikicfp:205190",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -5361,6 +5365,8 @@
   "location": "Budapest, Hungary",
   "source": "wikicfp",
   "external_id": "wikicfp:205183",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -6457,6 +6463,8 @@
   "location": "Xi'an, China",
   "source": "wikicfp",
   "external_id": "wikicfp:205191",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7661,6 +7669,8 @@
   "location": "Fukuoka, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:205185",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7677,6 +7687,8 @@
   "location": "Singapore",
   "source": "wikicfp",
   "external_id": "wikicfp:205152",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -7945,6 +7957,8 @@
   "location": "Melbourne, Australia",
   "source": "wikicfp",
   "external_id": "wikicfp:205195",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8195,6 +8209,8 @@
   "location": "Kashi University, Xinjiang",
   "source": "wikicfp",
   "external_id": "wikicfp:205189",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8337,6 +8353,8 @@
   "location": "Nagoya, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:205197",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8353,6 +8371,8 @@
   "location": "Kyoto, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:205181",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8459,6 +8479,8 @@
   "location": "Nagoya, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:205198",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8475,6 +8497,8 @@
   "location": "Melbourne, Australia",
   "source": "wikicfp",
   "external_id": "wikicfp:205196",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8743,6 +8767,8 @@
   "location": "Fukuoka, Japan",
   "source": "wikicfp",
   "external_id": "wikicfp:205187",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
@@ -8759,6 +8785,8 @@
   "location": "London, UK",
   "source": "wikicfp",
   "external_id": "wikicfp:205180",
+  "abstract_deadline": null,
+  "registration_deadline": null,
   "wikicfp_checked": true
  },
  {
