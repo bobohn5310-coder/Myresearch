@@ -1007,6 +1007,79 @@ body:has(#page-home.active) .ip.open{display:block;animation:popIn .3s ease-out}
 
 
 /* ══════════════════════════
+   공모전 (ct-)
+══════════════════════════ */
+@media (min-width: 769px) and (max-width: 1440px) {
+  .nav-links { gap: 0; }
+  .nav-link { padding: 7px 9px; font-size: 13.5px; white-space: nowrap; }
+  .nav-right button { white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1360px) { .nav-link .nav-badge { display: none; } }
+@media (min-width: 769px) and (max-width: 1180px) { .navbar { padding: 0 20px; } .nav-logo-text { font-size: 15px; white-space: nowrap; } .nav-link { padding: 7px 6px; font-size: 13px; } .nav-right button { padding-left: 12px; padding-right: 12px; font-size: 12.5px; } }
+#page-contest { background: #eef4f0; color: #14261c; min-height: 80vh; }
+.ct-wrap { max-width: 1120px; margin: 0 auto; padding: 48px 32px 88px; }
+.ct-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 32px; }
+.ct-top h1 { font-size: 40px; font-weight: 900; letter-spacing: -1.6px; line-height: 1.2; }
+.ct-top h1 em { font-style: normal; color: #1f7a4a; }
+.ct-top p { font-size: 15px; color: #4d6356; margin-top: 10px; line-height: 1.6; }
+.ct-kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+.ct-kinds button { border: 0; background: #fff; color: #33493c; font: 700 14px 'Noto Sans KR', sans-serif; padding: 10px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.ct-kinds button:hover { background: #dcebe2; }
+.ct-kinds button.on { background: #14261c; color: #fff; }
+.ct-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.ct-h h2 { font-size: 21px; font-weight: 800; letter-spacing: -.5px; }
+.ct-h span { font-size: 13.5px; color: #5b7164; }
+.ct-list { display: grid; gap: 12px; margin-bottom: 56px; }
+.ct-tk { display: grid; grid-template-columns: 148px minmax(0,1fr) auto; background: #fff; border-radius: 18px; color: inherit; text-decoration: none; position: relative; transition: transform .16s; }
+.ct-tk:hover { transform: translateX(4px); }
+.ct-tk:focus-visible, .ct-row:focus-visible, .ct-kinds button:focus-visible { outline: 3px solid #1f7a4a; outline-offset: 2px; }
+.ct-dd { background: #1f7a4a; color: #fff; border-radius: 18px 0 0 18px; padding: 20px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.ct-dd::after { content: ''; position: absolute; right: -4px; top: 12px; bottom: 12px; width: 8px; background: radial-gradient(circle at 4px 6px, #fff 3.2px, transparent 3.7px) 0 0 / 8px 12px; }
+.ct-dd b { font-size: 32px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
+.ct-dd small { font-size: 12.5px; margin-top: 6px; }
+.ct-tk.soon .ct-dd { background: #c2410c; }
+.ct-bd { padding: 20px 8px 20px 26px; min-width: 0; }
+.ct-org { font-size: 13px; color: #5b7164; font-weight: 600; }
+.ct-t { font-size: 18.5px; font-weight: 800; letter-spacing: -.4px; line-height: 1.4; margin: 3px 0 5px; }
+.ct-s { font-size: 14px; color: #3d5346; line-height: 1.6; }
+.ct-m { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: 13px; color: #4d6356; }
+.ct-m b { color: #14261c; font-weight: 700; margin-right: 5px; }
+.ct-pz { align-self: center; text-align: right; padding: 0 26px 0 16px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.ct-pz small { display: block; font-size: 12.5px; font-weight: 600; color: #1f7a4a; margin-top: 6px; }
+.ct-yr { background: #fff; border-radius: 18px; padding: 20px 24px 12px; }
+.ct-mo, .ct-row { display: grid; grid-template-columns: 290px minmax(0,1fr); gap: 20px; align-items: center; }
+.ct-mo { padding-bottom: 8px; }
+.ct-mo div { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 12px; font-weight: 700; color: #5b7164; text-align: center; }
+.ct-mo i { font-style: normal; border-radius: 6px; padding: 3px 0; }
+.ct-mo i.now { background: #14261c; color: #fff; }
+.ct-row { padding: 11px 0; border-top: 1px solid #e3ece6; color: inherit; text-decoration: none; }
+.ct-row:hover .ct-rn { color: #1f7a4a; }
+.ct-rn { font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.ct-rn small { display: block; font-size: 12.5px; font-weight: 500; color: #5b7164; }
+.ct-tr { position: relative; height: 22px; background: linear-gradient(90deg, #e3ece6 1px, transparent 1px) 0 0 / calc(100% / 12) 100%; }
+.ct-tr i { position: absolute; top: 4px; height: 14px; min-width: 10px; border-radius: 7px; background: #1f7a4a; }
+.ct-note { font-size: 13px; color: #4d6356; line-height: 1.7; margin-top: 16px; }
+.ct-empty { background: #fff; border-radius: 18px; padding: 32px; text-align: center; color: #4d6356; font-size: 14.5px; }
+@media (max-width: 768px) {
+  .ct-wrap { padding: 28px 16px 64px; }
+  .ct-top { display: block; margin-bottom: 26px; }
+  .ct-top h1 { font-size: 29px; letter-spacing: -1px; }
+  .ct-kinds { flex-wrap: nowrap; overflow-x: auto; margin: 18px -16px 0; padding: 3px 16px; scrollbar-width: none; }
+  .ct-kinds::-webkit-scrollbar { display: none; }
+  .ct-h { display: block; } .ct-h span { display: block; margin-top: 3px; }
+  .ct-tk { grid-template-columns: 78px minmax(0,1fr); }
+  .ct-dd { grid-row: 1 / 3; padding: 16px 4px; } .ct-dd b { font-size: 22px; } .ct-dd small { font-size: 12px; text-align: center; } .ct-dd small span { display: block; }
+  .ct-bd { padding: 16px 16px 0 20px; } .ct-t { font-size: 16.5px; }
+  .ct-m { display: grid; gap: 3px; }
+  .ct-pz { text-align: left; padding: 10px 16px 16px 20px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; justify-self: stretch; }
+  .ct-pz small { margin: 0; }
+  .ct-yr { padding: 16px 16px 8px; }
+  .ct-mo { display: block; } .ct-mo > span { display: none; } .ct-mo div { font-size: 11px; }
+  .ct-row { display: block; } .ct-tr { margin-top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-tk, .ct-tk:hover { transition: none; transform: none; } }
+
+/* ══════════════════════════
    UNIFIED PAGE HEADER  (학술정보 & 국내연구소식 공통)
 ══════════════════════════ */
 .uph {
@@ -2772,6 +2845,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
     <div class="nav-link active" onclick="showPage('home');setNav(this)">홈</div>
     <div class="nav-link" onclick="showPage('lights');setNav(this)">🕯️ 불빛 지도 <span class="nav-badge" style="background:#f59e0b">NEW</span></div>
     <div class="nav-link" onclick="showPage('info');setNav(this)">학회정보</div>
+    <div class="nav-link" onclick="showPage('contest');setNav(this)">🏆 공모전</div>
     <div class="nav-link" onclick="goToCalendar()">연구 캘린더 <span class="nav-badge">EXCLUSIVE</span></div>
     <div class="nav-link" onclick="showPage('news');setNav(this)">국내연구소식</div>
     <div class="nav-link" onclick="showPage('clover');setNav(this);clvLoad()">🍀 클로버 지수 <span class="nav-badge" style="background:#16a34a">NEW</span></div>
@@ -2800,6 +2874,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
     <div class="nav-drawer-link active" onclick="showPage('home');setNavDrawer(this);closeDrawer()">🏠 홈</div>
     <div class="nav-drawer-link" onclick="showPage('lights');setNavDrawer(this);closeDrawer()">🕯️ 불빛 지도</div>
     <div class="nav-drawer-link" onclick="showPage('info');setNavDrawer(this);closeDrawer()">🎤 학회정보</div>
+    <div class="nav-drawer-link" onclick="showPage('contest');setNavDrawer(this);closeDrawer()">🏆 공모전</div>
     <div class="nav-drawer-link" onclick="goToCalendar();closeDrawer()">📅 연구 캘린더 ✦</div>
     <div class="nav-drawer-link" onclick="showPage('news');setNavDrawer(this);closeDrawer()">📰 국내연구소식</div>
     <div class="nav-drawer-link" onclick="showPage('clover');setNavDrawer(this);closeDrawer();clvLoad()">🍀 클로버 지수</div>
@@ -3048,6 +3123,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
           <span class="footer-link" onclick="showPage('home')">홈</span>
           <span class="footer-link" onclick="showPage('lights');setNavByName('lights')">불빛 지도</span>
           <span class="footer-link" onclick="showPage('info')">학회정보</span>
+          <span class="footer-link" onclick="showPage('contest');setNavByName('contest')">공모전</span>
           <span class="footer-link" onclick="showPage('news')">국내연구소식</span>
           <span class="footer-link" onclick="goClover()">클로버 지수</span>
           <span class="footer-link" onclick="goToCalendar()">연구 캘린더</span>
@@ -3263,6 +3339,20 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
     <!-- 학술정보 카드 목록 -->
     <div class="info-card-list" id="info-full-list"></div>
 
+  </div>
+</div>
+<!-- ══ PAGE: 공모전 ══ -->
+<div class="page" id="page-contest">
+  <div class="ct-wrap">
+    <div class="ct-top">
+      <div><h1 id="ct-title">대학원생 공모전</h1><p>이공계 대학원생이 나갈 만한 논문·연구·창업 공모전을 골라 모았어요.</p></div>
+      <div class="ct-kinds" id="ct-kinds" role="group" aria-label="공모전 종류"></div>
+    </div>
+    <div class="ct-h"><h2>지금 접수 중</h2><span>마감이 가까운 순서예요</span></div>
+    <div class="ct-list" id="ct-open"></div>
+    <div class="ct-h"><h2>한 해 접수 시기</h2><span>지난 회차의 접수 기간이에요. 다음 회차를 준비할 때 참고하세요</span></div>
+    <div class="ct-yr" id="ct-year"></div>
+    <p class="ct-note">일정과 자격은 바뀔 수 있으니 지원하기 전에 공고 원문을 꼭 확인해 주세요. 이름을 누르면 공고로 이동해요.</p>
   </div>
 </div>
 <!-- ══ PAGE: 국내연구소식 ══ -->
@@ -3773,7 +3863,7 @@ const _mailChangeHash = decodeURIComponent((location.hash || '').replace(/\+/g, 
 
 function setNavByName(name){
   document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
-  const map={'home':0,'community':1,'lights':1,'info':2,'news':4,'clover':5,'lab':5};
+  const map={'home':0,'community':1,'lights':1,'info':2,'contest':3,'news':5,'clover':6,'lab':6};
   const links=document.querySelectorAll('.nav-link');
   if(map[name]!==undefined && links[map[name]]) links[map[name]].classList.add('active');
 }
@@ -3792,6 +3882,7 @@ function showPage(name, fromHistory){
   if(name !== 'home') introClose();
   if(!fromHistory) window.scrollTo(0,0);
   if(name === 'lights' && typeof ltLoad === 'function') ltLoad();
+  if(name === 'contest') ctLoad();
 }
 
 function setNav(el){
@@ -6945,13 +7036,60 @@ function navOverlayClosed(){
   ['closeDrawer', 'closeAuth', 'closeWriteModal', 'closePostModal', 'clvClose', 'closeSuggestModal', 'closeConfReviews'].forEach(wrapClose);
 })();
 
+// ── 공모전: data/contests.json 을 읽어 그린다. 마감이 지나면 '접수 중'에서 저절로 빠지고 한 해 접수 시기에만 남는다 ──
+const CT_KINDS = { all:'전체', ai:'연구·AI', paper:'논문', idea:'아이디어', startup:'창업·특허' };
+let CT = null, CT_KIND = 'all';
+async function ctLoad(){
+  if(CT){ ctRender(); return; }
+  try {
+    const r = await fetch('data/contests.json', { cache:'no-cache' });
+    if(!r.ok) throw new Error(r.status);
+    CT = await r.json();
+    ctRender();
+  } catch(e) {
+    document.getElementById('ct-open').innerHTML = '<div class="ct-empty">공모전 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>';
+  }
+}
+function ctPick(k){ CT_KIND = k; ctRender(); }
+function ctRender(){
+  const today = kstToday(), now = Date.now(), day = s => s.slice(0, 10);
+  const end = c => new Date(c.deadline.length > 10 ? c.deadline : c.deadline + 'T23:59:59+09:00').getTime();
+  const isOpen = c => day(c.start) <= today && end(c) >= now;
+  const left = c => Math.round((Date.parse(day(c.deadline)) - Date.parse(today)) / 864e5);
+  const md = s => Number(s.slice(5, 7)) + '월 ' + Number(s.slice(8, 10)) + '일';
+  const link = c => `href="${escHtml(safeUrl(c.url))}" target="_blank" rel="noopener"`;
+  document.getElementById('ct-kinds').innerHTML = Object.entries(CT_KINDS).map(([k, t]) =>
+    `<button type="button" class="${k === CT_KIND ? 'on' : ''}" aria-pressed="${k === CT_KIND}" onclick="ctPick('${k}')">${t}</button>`).join('');
+  const allOpen = CT.filter(isOpen);
+  document.getElementById('ct-title').innerHTML = allOpen.length ? `지금 도전할 수 있는<br>공모전 <em>${allOpen.length}개</em>` : '대학원생 공모전';
+  const list = CT.filter(c => CT_KIND === 'all' || c.kind === CT_KIND);
+  const open = list.filter(isOpen).sort((a, b) => end(a) - end(b));
+  document.getElementById('ct-open').innerHTML = open.map(c => {
+    const d = left(c), time = c.deadline.length > 10 ? ' ' + c.deadline.slice(11, 16) : '';
+    return `<a class="ct-tk${d <= 7 ? ' soon' : ''}" ${link(c)}>
+      <div class="ct-dd"><b>${d === 0 ? 'D-day' : 'D-' + d}</b><small>${md(c.deadline)}<span>${time}</span></small></div>
+      <div class="ct-bd"><div class="ct-org">${escHtml(c.org)}</div><div class="ct-t">${escHtml(c.title)}</div><div class="ct-s">${escHtml(c.summary)}</div>
+        <div class="ct-m"><span><b>대상</b>${escHtml(c.who)}</span>${c.team ? `<span><b>인원</b>${escHtml(c.team)}</span>` : ''}</div></div>
+      <div class="ct-pz">${escHtml(c.prize)}<small>${c.via ? escHtml(c.via) : '공식 공고'} 보기 ↗</small></div></a>`;
+  }).join('') || '<div class="ct-empty">지금 접수 중인 공모전이 없어요. 아래에서 다음 회차 시기를 확인해 보세요.</div>';
+  // 1년을 12칸으로 보고 접수 기간을 막대로 그린다 (해를 넘기면 막대 두 개)
+  const pos = s => (Number(s.slice(5, 7)) - 1 + (Number(s.slice(8, 10)) - 1) / 31) / 12 * 100;
+  const bar = (a, b) => `<i style="left:${Math.min(a, 97).toFixed(1)}%;width:${Math.max(b - a, 1).toFixed(1)}%"></i>`;
+  const m = Number(today.slice(5, 7));
+  document.getElementById('ct-year').innerHTML = `<div class="ct-mo"><span></span><div>${Array.from({ length: 12 }, (_, i) => `<i class="${i + 1 === m ? 'now' : ''}">${i + 1}월</i>`).join('')}</div></div>`
+    + list.filter(c => end(c) < now).sort((a, b) => a.start.slice(5).localeCompare(b.start.slice(5))).map(c => {
+      const a = pos(c.start), b = pos(c.deadline) + 100 / 372;
+      return `<a class="ct-row" ${link(c)}><div class="ct-rn">${escHtml(c.title)}<small>${c.start.slice(0, 4)}년 ${md(c.start)} ~ ${md(c.deadline)}</small></div><div class="ct-tr">${a <= b ? bar(a, b) : bar(a, 100) + bar(0, b)}</div></a>`;
+    }).join('');
+}
+
 function navFromHash(){
   const h = location.hash.replace('#', '');
   if(h.startsWith('post-')) return { page: 'community' };
   if(h === 'news-detail') return { page: 'news' };
   const lab = /^lab-(\d{1,9})$/.exec(h);
   if(lab) return { page: 'lab', lab: Number(lab[1]) };
-  return { page: ['community', 'lights', 'info', 'news', 'clover'].includes(h) ? h : 'home' };
+  return { page: ['community', 'lights', 'info', 'contest', 'news', 'clover'].includes(h) ? h : 'home' };
 }
 
 // ── 오늘의 포춘쿠키 (홈 히어로 아래 위젯 + 창) ──
