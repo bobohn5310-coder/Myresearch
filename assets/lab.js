@@ -3,7 +3,9 @@
   const SB = 'https://ryikaxrcgfrgaczmmgnh.supabase.co', KEY = 'sb_publishable_-WzxQGfWdMzjXDok_tBiNg_w5W11MMX'; // index.html 과 같은 공개용 키
   const $ = id => document.getElementById(id), id = Number(document.body.dataset.lab);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+  // 홈에서 로그인해 둔 정보. 기한이 지났으면 로그인하지 않은 것으로 본다 (새로 받는 일은 홈 화면이 한다)
+  const token = (() => { try { const s = JSON.parse(localStorage.getItem('sb-ryikaxrcgfrgaczmmgnh-auth-token')); return s && s.expires_at * 1000 > Date.now() + 5000 ? s.access_token : null; } catch(e) { return null; } })();
+  const rpc = (fn, body, auth) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', ...(auth ? { Authorization: 'Bearer ' + auth } : {}) }, body: JSON.stringify(body || {}) })
     .then(r => r.ok ? r.json() : Promise.reject(r.status));
   const clover = (n, size) => {
     const L = 'M0 0C-1-2-9-4-9-9C-9-12-5-13-3-12C-1.5-11.3 0-10 0-8.5 0-10 1.5-11.3 3-12 5-13 9-12 9-9 9-4 1-2 0 0Z';
@@ -29,16 +31,35 @@
     ['top', 'new'].forEach(k => { $('lab-p-' + k).hidden = k !== b.dataset.papers; });
   });
 
-  // 클로버 평균은 서버가 6명 이상 모인 연구실만 보내 준다
+  // 한줄평: 로그인하지 않으면 최근 2개의 앞부분만 보인다 (서버의 clover_comments_public 과 같은 기준)
+  const PEEK = 2, CUT = 40;
+  const comments = (list, full) => {
+    if(!list.length) return '';
+    const all = Math.max(list.length, Number(list[0].total) || 0);
+    const show = full ? list : list.slice(0, PEEK).map(c => ({ ...c, body: [...c.body].length > CUT + 1 ? [...c.body].slice(0, CUT).join('').trim() + '…' : c.body }));
+    const more = !full && (all > show.length || show.some(c => c.body.endsWith('…')));
+    return '<div class="clv-cmts"><div class="clv-cmts-h">💬 한줄평</div>' + show.map(c =>
+      `<div class="clv-cmt"><span>${c.voter_group ? `<span class="clv-cmt-who">${esc(c.voter_group)}</span>` : ''}“${esc(c.body)}”</span></div>`).join('') + '</div>'
+      + (more ? `<div class="lab-gate"><b>한줄평 전체는 로그인하면 볼 수 있어요</b>가입은 무료예요.<br><a href="/?open=login#lab-${id}" rel="nofollow">로그인하고 전체 보기</a></div>` : '');
+  };
+  const vote = `<a class="lp-more" href="/?open=vote#lab-${id}" rel="nofollow">🍀 이 연구실 후기 남기기</a>`;
+
+  // 클로버 평균은 서버가 공개 기준을 넘긴 연구실만 보내 준다
   rpc('clover_lab_detail', { p_lab: id }).then(async rows => {
     const d = rows && rows[0];
-    if(!d || d.total == null) return;
+    if(!d || d.total == null){   // 페이지를 만든 뒤 공개 기준 아래로 내려갔으면 점수를 지운다
+      if(document.querySelector('#lab-clv .n')){
+        $('lab-clv').innerHTML = clover(2, 56) + '<b>클로버가 자라는 중이에요</b>';
+        $('lab-clv-body').innerHTML = '<div class="lp-wait">지금은 공개된 후기가 없어요.</div>' + vote;
+      }
+      return;
+    }
     const total = Number(d.total);
     $('lab-clv').innerHTML = clover(Math.round(total), 56) + `<b class="n">${total.toFixed(1)}</b><span>클로버 지수 (4점 만점)</span>`;
     const items = [['pay','인건비'], ['guide','지도'], ['mood','분위기'], ['balance','워라밸']];
-    const list = (await rpc('clover_comments_public').catch(() => [])).filter(c => c.lab_id === id);
-    $('lab-clv-body').innerHTML = '<div class="lp-card">' + items.map(([k, t]) => `<div class="clv-row"><span>${t}</span>${clover(Math.round(Number(d[k])), 20)}</div>`).join('')
-      + (list.length ? '<div class="clv-cmts"><div class="clv-cmts-h">💬 한줄평</div>' + list.map(c =>
-        `<div class="clv-cmt"><span>${c.voter_group ? `<span class="clv-cmt-who">${esc(c.voter_group)}</span>` : ''}“${esc(c.body)}”</span></div>`).join('') + '</div>' : '') + '</div>';
+    let full = !!token;
+    const got = await rpc('clover_comments_public', {}, token).catch(() => { full = false; return token ? rpc('clover_comments_public').catch(() => []) : []; });
+    $('lab-clv-body').innerHTML = '<div class="lp-card">' + items.map(([k, t]) => `<div class="clv-row"><span>${t}</span>${clover(Math.round(Number(d[k])), 20)}<b>${Number(d[k]).toFixed(1)}</b></div>`).join('')
+      + comments(got.filter(c => c.lab_id === id), full) + '</div>' + vote;
   }).catch(() => {});
 })();

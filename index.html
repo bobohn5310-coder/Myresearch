@@ -6440,6 +6440,7 @@ async function clvLoad(force){
     prof: clvProf(x.prof), find: clvFindText(x) }));
   CLV.sum = {};
   rows.forEach(x => CLV.sum[x.id] = { cnt:x.cnt||0, pay:x.pay, guide:x.guide, mood:x.mood, balance:x.balance, total:x.total });
+  CLV.cmMember = !!currentUser;   // 로그인하지 않으면 서버가 한줄평을 일부만 보내 준다
   const cm = await sbClient.rpc('clover_comments_public');
   // 두 화면이 동시에 불러와도 한줄평이 두 번 쌓이지 않게 다 받은 뒤 한 번에 바꾼다
   const cms = {};
@@ -6829,6 +6830,7 @@ async function clvSearch(el){
 }
 // 로그인하면 막혀 있던 연구실을 바로 열어 준다
 sbClient.auth.onAuthStateChange((event, session) => {
+  if(session && CLV.loaded && !CLV.cmMember) setTimeout(() => clvLoad(true), 0);   // 한줄평 전체를 다시 받는다
   if(session && LAB.state === 'lock') setTimeout(() => { if(LAB.state === 'lock') labShow(LAB.id); }, 0);
 });
 function clvOpenLab(id){ labShow(id); showPage('lab'); setNavByName('lab'); }
@@ -6910,7 +6912,7 @@ function labHtml(){
   const cta = mine === 'pending' ? '<span class="st">⏳ 내 클로버를 확인하고 있어요</span>' : mine === 'approved' ? '<span class="st">✓ 내 클로버를 남겼어요</span>'
     : elsewhere ? '' : `<button onclick="clvOpenVote(${d.id})">🍀 클로버 남기기</button>`;
   const on = labSaved().includes(d.id);
-  const tabs = [['intro','소개'], ['clover','클로버·한줄평'], ...(r ? [...(r.topics.length ? [['field','연구 분야']] : []), ['trend','논문 경향'], ['paper','논문'], ['grant','연구 과제']] : [])];
+  const tabs = [['intro','소개'], ['clover','후기'], ...(r ? [...(r.topics.length ? [['field','연구 분야']] : []), ['trend','논문 경향'], ['paper','논문'], ['grant','연구 과제']] : [])];
   const row = (k, v) => v ? `<b>${k}</b><span>${v}</span>` : '';
   const src = clvSafeUrl(d.source_url);
   // 수집 자료가 없는 연구실은 미리 확인해 둔 대표 논문이라도 보여 준다
@@ -6924,7 +6926,7 @@ function labHtml(){
     <nav class="lp-tabs" aria-label="연구실 페이지 안에서 이동">${tabs.map(([k, t], i) => `<button${i ? '' : ' class="on"'} onclick="this.parentNode.querySelector('.on')?.classList.remove('on');this.classList.add('on');labGo('${k}')">${t}</button>`).join('')}</nav>
     <section class="lp-s" id="lab-s-intro"><h2>연구실 소개</h2><div class="lp-in"${admin ? '' : ' style="grid-template-columns:1fr"'}><div class="lp-card"><p>${labIntro(d, r) || '아직 등록된 소개가 없어요.'}</p></div>
       ${admin ? `<div class="lp-card lp-kv">${row('지도교수', d.prof ? escHtml(d.prof) + ' 교수' : '')}${row('학과', escHtml(d.dept))}${row('홈페이지', home ? `<a href="${escHtml(home)}" target="_blank" rel="noopener">${escHtml(home.replace(/^https?:\/\//i,'').replace(/\/$/,''))}</a>` : '')}${row('등록 출처', src ? `<a href="${escHtml(src)}" target="_blank" rel="noopener">학과 페이지 ↗</a>` : '')}</div>` : ''}</div></section>
-    <section class="lp-s" id="lab-s-clover"><h2>클로버·한줄평</h2><p class="sub">연구실을 겪어 본 사람들이 남긴 이야기예요</p>
+    <section class="lp-s" id="lab-s-clover"><h2>연구실 후기</h2><p class="sub">연구실을 겪어 본 사람들이 남긴 클로버와 한줄평이에요</p>
       ${total != null ? `<div class="lp-card">${CLV_ITEMS.map(it => `<div class="clv-row"><span>${it.label}</span>${clvClover(Math.round(Number(d[it.k])), 20)}</div>`).join('')}${clvCommentsHtml(d.id)}</div>`
         : `<div class="clv-lab-grow">${clvClover(2, 44)}<div><b>아직 공개 전이에요</b><span>${CLV_MIN_LABEL}이 모이면 클로버 평균과 한줄평이 여기에 보여요</span></div></div>`}</section>
     ${r ? labResearchHtml(r) : admin ? `<section class="lp-s" id="lab-s-paper"><h2>논문</h2><p class="sub">${old.length ? '미리 확인해 둔 대표 논문이에요' : ''}</p>${old.length ? `<div class="lp-l">${old.map(labPaper).join('')}</div>`
@@ -6937,7 +6939,8 @@ function clvCommentsHtml(labId){
   const list = (CLV.comments || {})[labId] || [];
   if(!list.length) return '';
   return `<div class="clv-cmts"><div class="clv-cmts-h">💬 한줄평</div>${list.map(c =>
-    `<div class="clv-cmt"><span>${c.voter_group ? `<span class="clv-cmt-who">${escHtml(c.voter_group)}</span>` : ''}“${escHtml(c.body)}”</span><button class="clv-report" onclick="clvReportComment(${c.id})">신고</button></div>`).join('')}</div>`;
+    `<div class="clv-cmt"><span>${c.voter_group ? `<span class="clv-cmt-who">${escHtml(c.voter_group)}</span>` : ''}“${escHtml(c.body)}”</span><button class="clv-report" onclick="clvReportComment(${c.id})">신고</button></div>`).join('')}${!currentUser && (Number(list[0].total) > list.length || list.some(c => c.body.endsWith('…')))
+      ? `<button class="clv-link" onclick="openAuth('login')">로그인하고 한줄평 전체 보기 →</button>` : ''}</div>`;
 }
 async function clvReportComment(id){
   if(!confirm('이 한줄평을 신고할까요? 운영자가 확인한 뒤 문제가 있으면 가려요.')) return;
