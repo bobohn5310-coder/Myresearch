@@ -2500,7 +2500,7 @@ body:has(#page-home.active) .ip.open{display:block;animation:popIn .3s ease-out}
   .hcp-go { display: none; }
 }
 
-/* ══ 🕯️ 불빛 지도 (익명 고민 한 줄 → 학교에 불 켜기) ══ */
+/* ══ 🕯️ 불빛 지도 (익명 소원 한 줄 → 학교에 불 켜기) ══ */
 #page-lights { background:#070c1a; }
 .lt-night { position:relative; min-height:calc(100vh - 64px); background:radial-gradient(1200px 700px at 30% 40%,#0f1a35 0%,#070c1a 70%); overflow:hidden; color:#e2e8f0; }
 .lt-stars { position:absolute; inset:0; pointer-events:none; opacity:.6;
@@ -2902,10 +2902,10 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
       <div>
         <span class="ltb-kicker">🕯️ 오늘 밤의 불빛 지도</span>
         <h2>어두운 밤,<br><em>우리 학교에 불</em>을 켜 주세요</h2>
-        <p class="ltb-desc">고민을 한 줄 남기면 내 학교에 불이 하나 켜져요.<br>누가 남겼는지는 아무도 몰라요.</p>
+        <p class="ltb-desc">소원을 한 줄 남기면 내 학교에 불이 하나 켜져요.<br>누가 남겼는지는 아무도 몰라요.</p>
         <ol id="lt-home-top"></ol>
         <div class="ltb-actions">
-          <button type="button" class="ltb-go">🕯️ 고민 한 줄로 불 켜기</button>
+          <button type="button" class="ltb-go">🕯️ 소원 한 줄로 불 켜기</button>
           <button type="button" class="ltb-map">전국 지도 보기 →</button>
         </div>
       </div>
@@ -3372,7 +3372,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
 </div>
 
 
-<!-- ══ PAGE: 🕯️ 불빛 지도 (익명 고민 한 줄 → 우리 학교에 불 켜기) ══ -->
+<!-- ══ PAGE: 🕯️ 불빛 지도 (익명 소원 한 줄 → 우리 학교에 불 켜기) ══ -->
 <div class="page" id="page-lights">
   <div class="lt-night">
     <div class="lt-stars"></div>
@@ -3380,9 +3380,9 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
       <div>
         <span class="lt-kicker">🕯️ 오늘 밤의 불빛 지도</span>
         <h1 class="lt-h1">어두운 밤,<br> <em>우리 학교에 불</em>을 켜 주세요</h1>
-        <p class="lt-sub">고민을 한 줄 남기면 내 학교에 불이 하나 켜져요.<br> 누가 남겼는지는 아무도 몰라요. 고민이 모일수록 학교가 환해져요.</p>
+        <p class="lt-sub">소원을 한 줄 남기면 내 학교에 불이 하나 켜져요. 다짐이나 고민도 좋아요.<br> 누가 남겼는지는 아무도 몰라요. 불빛이 모일수록 학교가 환해져요.</p>
         <div class="lt-stats">
-          <div><b id="lt-st-total">0</b><span>최근 1년 남긴 고민</span></div>
+          <div><b id="lt-st-total">0</b><span>최근 1년 남긴 글</span></div>
           <div><b id="lt-st-schools">0</b><span>불 켜진 학교</span></div>
           <div><b id="lt-st-today">0</b><span>오늘 켜진 불</span></div>
         </div>
@@ -3390,7 +3390,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
           <div class="lt-mapbar" id="lt-mapbar"><button type="button" onclick="ltZoomRegion(-1)">← 전국 보기</button><b id="lt-region-name"></b><span id="lt-region-sub"></span></div>
           <svg id="lt-map" viewBox="90 0 420 560" role="img" aria-label="학교별 불빛 지도"></svg>
           <div class="lt-legend" aria-hidden="true"><span><i style="width:5px;height:5px;background:#3b4866"></i>아직 깜깜</span><span><i style="width:7px;height:7px;opacity:.5"></i>1~2</span><span><i style="width:9px;height:9px;opacity:.75"></i>3~5</span><span><i style="width:11px;height:11px;box-shadow:0 0 6px #fde68a"></i>6~14</span><span><i style="width:13px;height:13px;box-shadow:0 0 10px #fde68a"></i>15개 이상</span></div>
-          <div class="lt-hint">지역을 누르면 크게 보여요 · 학교를 누르면 고민이 보여요</div>
+          <div class="lt-hint">지역을 누르면 크게 보여요 · 학교를 누르면 남긴 글이 보여요</div>
         </div>
         <div class="lt-chips" id="lt-chips"></div>
       </div>
@@ -3406,9 +3406,9 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
   <h3 id="lt-sheet-title">🕯️ 우리 학교에 불 켜기</h3>
   <p class="who" id="lt-sheet-who">학교는 학교 메일이나 학교 인증으로 자동으로 정해져요.<br><b>이름·닉네임·정확한 시간은 누구에게도 보이지 않아요.</b></p>
   <div id="lt-sheet-pick"></div>
-  <textarea class="lt-ta" id="lt-sheet-ta" maxlength="140" placeholder="오늘 마음에 걸리는 걸 한 줄로 남겨 보세요" oninput="document.getElementById('lt-sheet-cnt').textContent=this.value.length+' / 140'"></textarea>
+  <textarea class="lt-ta" id="lt-sheet-ta" maxlength="140" placeholder="예) 올해는 꼭 졸업하게 해 주세요&#10;다짐이나 고민도 좋아요" oninput="document.getElementById('lt-sheet-cnt').textContent=this.value.length+' / 140'"></textarea>
   <div class="cnt" id="lt-sheet-cnt">0 / 140</div>
-  <ul><li>하루 3개까지 남길 수 있어요</li><li>욕설·특정인을 알아볼 수 있는 이야기는 가려져요</li><li>내가 남긴 고민은 언제든 지울 수 있어요</li></ul>
+  <ul><li>하루 3개까지 남길 수 있어요</li><li>욕설·특정인을 알아볼 수 있는 이야기는 가려져요</li><li>내가 남긴 글은 언제든 지울 수 있어요</li></ul>
   <button type="button" class="lt-btn" id="lt-sheet-btn" onclick="ltSubmit('lt-sheet-ta')">불 켜기</button>
 </div>
 
@@ -4045,8 +4045,8 @@ function renderBanners() {
     },
     {
       type: 'default',
-      title: '고민 한 줄로 우리 학교에 불을 켜 주세요',
-      subtitle: '익명으로 남긴 고민이 모일수록 어두운 지도 속 학교가 환해져요. 누가 남겼는지는 아무도 몰라요.',
+      title: '소원 한 줄로 우리 학교에 불을 켜 주세요',
+      subtitle: '익명으로 남긴 소원이 모일수록 어두운 지도 속 학교가 환해져요. 누가 남겼는지는 아무도 몰라요.',
       grad: '135deg, #070c1a 0%, #0f1a35 60%, #78350f 100%',
       cta: '불빛 지도 보기',
       ctaAction: "showPage('lights');setNavByName('lights')",
@@ -7601,8 +7601,8 @@ window.addEventListener('popstate', e => {
   navRender(st);
 });
 // ══ 🕯️ 불빛 지도 (supabase/school_lights.sql) ══
-// 익명 고민 한 줄 → 회원의 학교(학교 메일·학교 인증으로 서버가 정함)에 불이 켜진다.
-// 밝기는 최근 1년 고민 수: 1~2 / 3~5 / 6~14 / 15개 이상
+// 익명 소원 한 줄(다짐·고민 등 무엇이든) → 회원의 학교(학교 메일·학교 인증으로 서버가 정함)에 불이 켜진다.
+// 밝기는 최근 1년 글 수: 1~2 / 3~5 / 6~14 / 15개 이상
 // 학교 위치 [위도, 경도, 지도에 쓰는 짧은 이름]: 전국 4년제 대학·과학기술원·대학원대학 (supabase/school_lights_more_schools.sql 과 같은 목록)
 // 이름은 clover_univ_domains 의 정식 이름과 같아야 한다. 캠퍼스가 여럿이면 본교 위치 하나만 쓴다
 const LT_PLACES = {
@@ -7738,13 +7738,13 @@ function ltSvg(opts){
   const places = Object.entries(LT_PLACES).map(([u, p]) => ({ u, p, n: (LT_COUNTS[u] || {}).cnt || 0 })).sort((a, b) => a.n - b.n);
   const dot = (x, y, n, scale, u) => {
     const L = ltLv(n);
-    const hit = opts.labels ? '<circle class="lt-hit" data-u="' + escHtml(u) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (9 / s).toFixed(2) + '"><title>' + escHtml(u) + ' · 고민 ' + n + '개</title></circle>' : '';
+    const hit = opts.labels ? '<circle class="lt-hit" data-u="' + escHtml(u) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (9 / s).toFixed(2) + '"><title>' + escHtml(u) + ' · 글 ' + n + '개</title></circle>' : '';
     if(!L) return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (2.2 / s).toFixed(2) + '" fill="#2b3650" stroke="#3b4866" stroke-width="' + (.6 / s).toFixed(2) + '"/>' + hit;
     return '<g class="lt-tw" style="animation-delay:-' + ((x * 7 + y * 3) % 36) / 10 + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (R[L] * scale).toFixed(2) + '" fill="url(#' + opts.gid + ')" opacity="' + O[L] + '"/></g><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + ((1.4 + L * .45) / s).toFixed(2) + '" fill="#fffbea"/>' + hit;
   };
   h += places.map(({ u, p, n }) => dot(ltX(p[1]), ltY(p[0]), n, 1, u)).join('');
   if(opts.labels){
-    // 이름이 겹치면 고민이 많은 학교 이름만 보여 준다 (나머지는 눌러서 확인)
+    // 이름이 겹치면 글이 많은 학교 이름만 보여 준다 (나머지는 눌러서 확인)
     // 전국: 불빛 3개 이상인 학교만 / 시·도를 크게 볼 때: 그 화면 안의 모든 학교
     const inBox = p => { if(!box) return true; const x = ltX(p[1]), y = ltY(p[0]), vb = LT_VB; return x >= vb[0] && x <= vb[0] + vb[2] && y >= vb[1] && y <= vb[1] + vb[3]; };
     const placed = [], fs = 11 / s;
@@ -7846,8 +7846,8 @@ function ltNoteHtml(n){
                      : '<button type="button" class="lt-more" onclick="ltReport(' + n.id + ')">신고</button>';
   const reacts = n.mine
     ? '<span>🤝 ' + (n.same_cnt || 0) + '</span><span>🫶 ' + (n.cheer_cnt || 0) + '</span>'
-    : '<button type="button" class="lt-chip' + sameOn + '" onclick="ltReact(' + n.id + ',\'same\')">🤝 나도 그래요 ' + (n.same_cnt || 0) + '</button>'
-    + '<button type="button" class="lt-chip' + cheerOn + '" onclick="ltReact(' + n.id + ',\'cheer\')">🫶 힘내요 ' + (n.cheer_cnt || 0) + '</button>';
+    : '<button type="button" class="lt-chip' + sameOn + '" onclick="ltReact(' + n.id + ',\'same\')">🤝 나도요 ' + (n.same_cnt || 0) + '</button>'
+    + '<button type="button" class="lt-chip' + cheerOn + '" onclick="ltReact(' + n.id + ',\'cheer\')">🫶 응원해요 ' + (n.cheer_cnt || 0) + '</button>';
   return '<div class="lt-note"><p>' + escHtml(n.body) + '</p>'
     + '<div class="lt-m"><span>' + where + escHtml(n.at_label || '') + (n.hidden ? ' · 신고로 가려짐' : '') + '</span>' + reacts + act + '</div>'
     + (LT_HELP_RE.test(n.body) ? '<div class="lt-help">' + LT_HELP + '</div>' : '') + '</div>';
@@ -7859,22 +7859,22 @@ function ltRenderPanel(notice){
   const next = L < 4 ? (LT_LV_MIN[L + 1] - v.cnt) + '개 더 모이면 ' + (L + 1) + '단계 ✨' : '가장 환한 학교예요 ✨';
   let h = '';
   if(u){
-    h += '<div class="lt-ph"><div class="lt-bulb l' + L + '"></div><div><h2>' + escHtml(u) + '</h2><p>최근 1년 고민 ' + v.cnt + '개' + (u === LT_MY_UNIV ? ' · 내 학교' : '') + '</p></div></div>'
+    h += '<div class="lt-ph"><div class="lt-bulb l' + L + '"></div><div><h2>' + escHtml(u) + '</h2><p>최근 1년 남긴 글 ' + v.cnt + '개' + (u === LT_MY_UNIV ? ' · 내 학교' : '') + '</p></div></div>'
        + '<div class="lt-lvbar">' + [1, 2, 3, 4].map(i => '<i class="' + (i <= L ? 'on' : '') + '"></i>').join('') + '</div>'
        + '<div class="lt-lvtxt"><span>' + (L ? '불빛 ' + L + '단계 · ' : '') + LT_LV_NAME[L] + '</span><span>' + next + '</span></div>';
   } else {
-    h += '<div class="lt-ph"><div class="lt-bulb l0"></div><div><h2>학교를 골라 보세요</h2><p>지도에서 학교를 누르면 고민이 보여요</p></div></div>';
+    h += '<div class="lt-ph"><div class="lt-bulb l0"></div><div><h2>학교를 골라 보세요</h2><p>지도에서 학교를 누르면 남긴 글이 보여요</p></div></div>';
   }
   h += '<div class="lt-tabs">' + [['new', '최신'], ['hot', '공감 많은'], ['mine', '내가 남긴']].map(([k, t]) => '<button type="button" class="' + (LT_TAB === k ? 'on' : '') + '" onclick="ltTab(\'' + k + '\')">' + t + '</button>').join('') + '</div>';
   h += '<div class="lt-notes">';
   if(notice) h += '<div class="lt-empty">' + notice + '</div>';
-  else if(!LT_NOTES.length) h += '<div class="lt-empty">' + (LT_TAB === 'mine' ? '아직 남긴 고민이 없어요.' : u ? '아직 이 학교는 깜깜해요.<br>첫 번째 불을 켜 주세요 🕯️' : '') + '</div>';
+  else if(!LT_NOTES.length) h += '<div class="lt-empty">' + (LT_TAB === 'mine' ? '아직 남긴 글이 없어요.' : u ? '아직 이 학교는 깜깜해요.<br>첫 번째 불을 켜 주세요 🕯️' : '') + '</div>';
   else h += LT_NOTES.map(ltNoteHtml).join('');
   h += '</div>';
   const myU = LT_MY_UNIV;
   h += '<div class="lt-compose"><div class="t">🕯️ ' + (LT_IS_ADMIN ? '관리자 · 불 켤 학교 고르기' : myU ? '내 학교(' + escHtml(myU) + ')에 불 켜기' : '우리 학교에 불 켜기') + '</div>'
      + (LT_IS_ADMIN ? ltAdminPick('lt-univ') : '')
-     + '<textarea class="lt-ta" id="lt-ta" maxlength="140" rows="2" placeholder="' + (currentUser ? '오늘 마음에 걸리는 걸 한 줄로 남겨 보세요 (140자)' : '로그인하면 내 학교에 불을 켤 수 있어요') + '"' + (currentUser ? '' : ' onfocus="this.blur();openAuth(\'login\')"') + '></textarea>'
+     + '<textarea class="lt-ta" id="lt-ta" maxlength="140" rows="2" placeholder="' + (currentUser ? '예) 올해는 꼭 졸업하게 해 주세요&#10;다짐이나 고민도 좋아요 (140자)' : '로그인하면 내 학교에 불을 켤 수 있어요') + '"' + (currentUser ? '' : ' onfocus="this.blur();openAuth(\'login\')"') + '></textarea>'
      + '<div class="row"><span>🔒 항상 익명 · 학교만 보여요</span><button type="button" class="lt-btn" id="lt-btn" onclick="ltSubmit(\'lt-ta\')">불 켜기</button></div></div>'
      + '<div class="lt-rules">' + (LT_IS_ADMIN ? '관리자 계정은 학교 인증 없이 고른 학교에 남길 수 있어요. ' : '') + '학교 메일 확인이나 학교 인증을 마친 회원만 남길 수 있고, 하루 3개까지예요. 욕설·특정인 이야기는 신고 3번이면 바로 가려져요.</div>';
   el.innerHTML = h;
@@ -7923,7 +7923,7 @@ const LT_ERR = [
   [/bad word/, '욕설이 들어 있어요. 조금만 다듬어 주세요.'],
   [/daily limit/, '오늘은 3개를 모두 남겼어요. 내일 또 켜 주세요.'],
   [/too fast/, '조금 뒤에 다시 남겨 주세요 (1분에 1개).'],
-  [/duplicate/, '같은 고민을 이미 남겼어요.'],
+  [/duplicate/, '같은 글을 이미 남겼어요.'],
   [/suspended/, '이용이 정지된 계정은 남길 수 없어요.'],
   [/login/, '로그인이 풀렸어요. 다시 로그인해 주세요.']
 ];
@@ -7972,12 +7972,12 @@ async function ltReact(id, kind){
 }
 async function ltReport(id){
   if(!currentUser){ openAuth('login'); return; }
-  if(!confirm('이 고민을 신고할까요? 3명이 신고하면 바로 가려지고 운영자가 확인해요.')) return;
+  if(!confirm('이 글을 신고할까요? 3명이 신고하면 바로 가려지고 운영자가 확인해요.')) return;
   const { error } = await sbClient.rpc('school_light_report', { p_id: id, p_reason: null });
   ltToast(error ? '신고하지 못했어요. 잠시 뒤 다시 눌러 주세요.' : '신고했어요. 운영자가 확인할게요.');
 }
 async function ltDelete(id){
-  if(!confirm('내 고민을 지울까요? 지우면 불빛도 하나 꺼져요.')) return;
+  if(!confirm('내가 남긴 글을 지울까요? 지우면 불빛도 하나 꺼져요.')) return;
   const { error } = await sbClient.rpc('school_light_delete', { p_id: id });
   if(error){ ltToast('지우지 못했어요. 잠시 뒤 다시 눌러 주세요.'); return; }
   ltToast('지웠어요.');
