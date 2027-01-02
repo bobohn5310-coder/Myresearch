@@ -2844,12 +2844,12 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
 
   <div class="nav-links">
     <div class="nav-link active" onclick="showPage('home');setNav(this)">홈</div>
-    <div class="nav-link" onclick="showPage('lights');setNav(this)">🕯️ 불빛 지도 <span class="nav-badge" style="background:#f59e0b">NEW</span></div>
     <div class="nav-link" onclick="showPage('info');setNav(this)">학회정보</div>
-    <div class="nav-link" onclick="showPage('contest');setNav(this)">🏆 공모전</div>
     <div class="nav-link" onclick="goToCalendar()">연구 캘린더 <span class="nav-badge">EXCLUSIVE</span></div>
-    <div class="nav-link" onclick="showPage('news');setNav(this)">국내연구소식</div>
     <div class="nav-link" onclick="showPage('clover');setNav(this);clvLoad()">🍀 클로버 지수 <span class="nav-badge" style="background:#16a34a">NEW</span></div>
+    <div class="nav-link" onclick="showPage('contest');setNav(this)">🏆 공모전</div>
+    <div class="nav-link" onclick="showPage('news');setNav(this)">국내연구소식</div>
+    <div class="nav-link" onclick="showPage('lights');setNav(this)">🕯️ 불빛 지도 <span class="nav-badge" style="background:#f59e0b">NEW</span></div>
   </div>
 
   <div class="nav-right">
@@ -2873,12 +2873,12 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
   </div>
   <div class="nav-drawer-links">
     <div class="nav-drawer-link active" onclick="showPage('home');setNavDrawer(this);closeDrawer()">🏠 홈</div>
-    <div class="nav-drawer-link" onclick="showPage('lights');setNavDrawer(this);closeDrawer()">🕯️ 불빛 지도</div>
     <div class="nav-drawer-link" onclick="showPage('info');setNavDrawer(this);closeDrawer()">🎤 학회정보</div>
-    <div class="nav-drawer-link" onclick="showPage('contest');setNavDrawer(this);closeDrawer()">🏆 공모전</div>
     <div class="nav-drawer-link" onclick="goToCalendar();closeDrawer()">📅 연구 캘린더 ✦</div>
-    <div class="nav-drawer-link" onclick="showPage('news');setNavDrawer(this);closeDrawer()">📰 국내연구소식</div>
     <div class="nav-drawer-link" onclick="showPage('clover');setNavDrawer(this);closeDrawer();clvLoad()">🍀 클로버 지수</div>
+    <div class="nav-drawer-link" onclick="showPage('contest');setNavDrawer(this);closeDrawer()">🏆 공모전</div>
+    <div class="nav-drawer-link" onclick="showPage('news');setNavDrawer(this);closeDrawer()">📰 국내연구소식</div>
+    <div class="nav-drawer-link" onclick="showPage('lights');setNavDrawer(this);closeDrawer()">🕯️ 불빛 지도</div>
     <div class="nav-drawer-link" id="nav-drawer-verify" style="display:none;" onclick="closeDrawer();openVerify()">🪪 학교 인증</div>
   </div>
   <div class="nav-drawer-actions">
@@ -3070,7 +3070,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
             <div class="section-title">💬 커뮤니티 인기글</div>
             <div class="section-sub">연구자들이 가장 많이 읽은 이야기</div>
           </div>
-          <div class="see-all" onclick="showPage('community');setNav(document.querySelectorAll('.nav-link')[1])">전체보기 →</div>
+          <div class="see-all" onclick="showPage('community');setNavByName('community')">전체보기 →</div>
         </div>
 
         <!-- 글쓰기 박스 -->
@@ -3122,12 +3122,12 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
         <div>
           <div class="footer-col-title">서비스</div>
           <span class="footer-link" onclick="showPage('home')">홈</span>
-          <span class="footer-link" onclick="showPage('lights');setNavByName('lights')">불빛 지도</span>
           <span class="footer-link" onclick="showPage('info')">학회정보</span>
+          <span class="footer-link" onclick="goToCalendar()">연구 캘린더</span>
+          <span class="footer-link" onclick="goClover()">클로버 지수</span>
           <span class="footer-link" onclick="showPage('contest');setNavByName('contest')">공모전</span>
           <span class="footer-link" onclick="showPage('news')">국내연구소식</span>
-          <span class="footer-link" onclick="goClover()">클로버 지수</span>
-          <span class="footer-link" onclick="goToCalendar()">연구 캘린더</span>
+          <span class="footer-link" onclick="showPage('lights');setNavByName('lights')">불빛 지도</span>
           <a class="footer-link" href="conferences">학회 일정표 (한눈에 보기)</a>
           <a class="footer-link" href="lab/">학교별 연구실 목록</a>
         </div>
@@ -3864,9 +3864,10 @@ const _mailChangeHash = decodeURIComponent((location.hash || '').replace(/\+/g, 
 
 function setNavByName(name){
   document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
-  const map={'home':0,'community':1,'lights':1,'info':2,'contest':3,'news':5,'clover':6,'lab':6};
-  const links=document.querySelectorAll('.nav-link');
-  if(map[name]!==undefined && links[map[name]]) links[map[name]].classList.add('active');
+  // 메뉴 순서가 바뀌어도 맞게 켜지도록 자리 번호가 아니라 여는 화면 이름으로 찾는다
+  const find = n => [...document.querySelectorAll('.nav-link')].find(el => (el.getAttribute('onclick') || '').includes("showPage('" + n + "')"));
+  const el = find(name) || find({ community:'lights', lab:'clover' }[name]);
+  if(el) el.classList.add('active');
 }
 // 커뮤니티는 잠시 닫고 그 자리를 🕯️ 불빛 지도로 대신한다 (다시 열려면 false + <body> 의 cm-closed 클래스 삭제)
 const COMMUNITY_CLOSED = true;
