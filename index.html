@@ -2845,9 +2845,9 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
   <div class="nav-links">
     <div class="nav-link active" onclick="showPage('home');setNav(this)">홈</div>
     <div class="nav-link" onclick="showPage('info');setNav(this)">학회정보</div>
-    <div class="nav-link" onclick="showPage('clover');setNav(this);clvLoad()">🍀 클로버 지수 <span class="nav-badge" style="background:#16a34a">NEW</span></div>
-    <div class="nav-link" onclick="showPage('lights');setNav(this)">🕯️ 불빛 지도 <span class="nav-badge" style="background:#f59e0b">NEW</span></div>
-    <div class="nav-link" onclick="showPage('contest');setNav(this)">🏆 공모전</div>
+    <div class="nav-link" onclick="showPage('clover');setNav(this);clvLoad()">🍀 클로버 지수</div>
+    <div class="nav-link" onclick="showPage('lights');setNav(this)">불빛 지도</div>
+    <div class="nav-link" onclick="showPage('contest');setNav(this)">공모전</div>
     <div class="nav-link" onclick="showPage('news');setNav(this)">국내연구소식</div>
   </div>
 
@@ -2871,13 +2871,13 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
     <button class="nav-drawer-close" onclick="closeDrawer()">✕</button>
   </div>
   <div class="nav-drawer-links">
-    <div class="nav-drawer-link active" onclick="showPage('home');setNavDrawer(this);closeDrawer()">🏠 홈</div>
-    <div class="nav-drawer-link" onclick="showPage('info');setNavDrawer(this);closeDrawer()">🎤 학회정보</div>
+    <div class="nav-drawer-link active" onclick="showPage('home');setNavDrawer(this);closeDrawer()">홈</div>
+    <div class="nav-drawer-link" onclick="showPage('info');setNavDrawer(this);closeDrawer()">학회정보</div>
     <div class="nav-drawer-link" onclick="showPage('clover');setNavDrawer(this);closeDrawer();clvLoad()">🍀 클로버 지수</div>
-    <div class="nav-drawer-link" onclick="showPage('lights');setNavDrawer(this);closeDrawer()">🕯️ 불빛 지도</div>
-    <div class="nav-drawer-link" onclick="showPage('contest');setNavDrawer(this);closeDrawer()">🏆 공모전</div>
-    <div class="nav-drawer-link" onclick="showPage('news');setNavDrawer(this);closeDrawer()">📰 국내연구소식</div>
-    <div class="nav-drawer-link" id="nav-drawer-verify" style="display:none;" onclick="closeDrawer();openVerify()">🪪 학교 인증</div>
+    <div class="nav-drawer-link" onclick="showPage('lights');setNavDrawer(this);closeDrawer()">불빛 지도</div>
+    <div class="nav-drawer-link" onclick="showPage('contest');setNavDrawer(this);closeDrawer()">공모전</div>
+    <div class="nav-drawer-link" onclick="showPage('news');setNavDrawer(this);closeDrawer()">국내연구소식</div>
+    <div class="nav-drawer-link" id="nav-drawer-verify" style="display:none;" onclick="closeDrawer();openVerify()">학교 인증</div>
   </div>
   <div class="nav-drawer-actions">
     <div id="nav-drawer-user" style="display:none;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--text);"></div>
@@ -5320,7 +5320,7 @@ async function updateNavForAuth(knownSession) {
         ? `<span title="학교 인증 완료" style="font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;padding:4px 9px;border-radius:20px;">✅ 인증</span>`
         : `<button onclick="openVerify()" style="font-size:13px;padding:5px 12px;border-radius:8px;border:1.5px solid var(--blue);background:white;cursor:pointer;color:var(--blue);font-weight:700;">${v.last?.status==='pending' ? '⏳ 인증 확인중' : _canWrite===false ? '🔒 보기 전용 · 학교 인증' : '🪪 학교 인증'}</button>`;
       const dv = document.getElementById('nav-drawer-verify');
-      if(dv) { dv.style.display = v.verified ? 'none' : ''; dv.textContent = v.last?.status==='pending' ? '⏳ 학교 인증 확인중' : '🪪 학교 인증'; }
+      if(dv) { dv.style.display = v.verified ? 'none' : ''; dv.textContent = v.last?.status==='pending' ? '학교 인증 확인중' : '학교 인증'; }
       userArea.innerHTML = `<span data-nav-name style="font-size:14px;color:var(--text);font-weight:600;">👤 ${escHtml(name)}</span>${vBtn}${logoutBtn}`;
       userArea.dataset.uid = currentUser.id;
     }
