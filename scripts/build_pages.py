@@ -428,7 +428,7 @@ body{line-height:1.6}
 
 
 LAB_NAV = """<nav class="navbar"><a class="nav-logo" href="/"><img class="nav-logo-icon" src="/assets/logo-144.png" alt="" width="44" height="44"><span><span class="nav-logo-text" style="font-weight:700;display:block">My Research Calendar</span><span class="nav-logo-sub" style="display:block;font-size:11px;color:var(--text-muted);text-align:center">나만의 연구 캘린더</span></span></a>
-<div class="nav-links"><a class="nav-link" href="/">홈</a><a class="nav-link" href="/#lights">🕯️ 불빛 지도</a><a class="nav-link" href="/#info">학회정보</a><a class="nav-link" href="/#contest">🏆 공모전</a><a class="nav-link" href="/#news">국내연구소식</a><a class="nav-link active" href="/#clover">🍀 클로버 지수</a><a class="nav-link" href="/lab/">연구실 찾기</a></div>
+<div class="nav-links"><a class="nav-link" href="/">홈</a><a class="nav-link" href="/#info">학회정보</a><a class="nav-link active" href="/#clover">🍀 클로버 지수</a><a class="nav-link" href="/lab/">연구실 찾기</a><a class="nav-link" href="/#lights">불빛 지도</a><a class="nav-link" href="/#contest">공모전</a><a class="nav-link" href="/#news">국내연구소식</a></div>
 <div class="nav-right lab-nav-right"><a class="btn-login" href="/?open=login">로그인</a><a class="btn-cta" href="/?open=signup">무료로 시작하기 →</a></div></nav>"""
 
 
