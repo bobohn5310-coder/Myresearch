@@ -1038,6 +1038,7 @@ body:has(#page-home.active) .ip.open{display:block;animation:popIn .3s ease-out}
 .ct-dd b { font-size: 32px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
 .ct-dd small { font-size: 12.5px; margin-top: 6px; }
 .ct-tk.soon .ct-dd { background: #c2410c; }
+.ct-tk.next .ct-dd { background: #4d6356; }
 .ct-bd { padding: 20px 8px 20px 26px; min-width: 0; }
 .ct-org { font-size: 13px; color: #5b7164; font-weight: 600; }
 .ct-t { font-size: 18.5px; font-weight: 800; letter-spacing: -.4px; line-height: 1.4; margin: 3px 0 5px; }
@@ -3348,7 +3349,7 @@ body:has(#page-home.active) .btn-login{border-radius:999px!important}
       <div><h1 id="ct-title">대학원생 공모전</h1><p>이공계 대학원생이 나갈 만한 논문·연구·창업 공모전을 골라 모았어요.</p></div>
       <div class="ct-kinds" id="ct-kinds" role="group" aria-label="공모전 종류"></div>
     </div>
-    <div class="ct-h"><h2>지금 접수 중</h2><span>마감이 가까운 순서예요</span></div>
+    <div class="ct-h"><h2>접수 중·예정</h2><span>마감이 가까운 순서예요</span></div>
     <div class="ct-list" id="ct-open"></div>
     <div class="ct-h"><h2>한 해 접수 시기</h2><span>지난 회차의 접수 기간이에요. 다음 회차를 준비할 때 참고하세요</span></div>
     <div class="ct-yr" id="ct-year"></div>
@@ -7063,11 +7064,13 @@ function ctRender(){
   const allOpen = CT.filter(isOpen);
   document.getElementById('ct-title').innerHTML = allOpen.length ? `지금 도전할 수 있는<br>공모전 <em>${allOpen.length}개</em>` : '대학원생 공모전';
   const list = CT.filter(c => CT_KIND === 'all' || c.kind === CT_KIND);
-  const open = list.filter(isOpen).sort((a, b) => end(a) - end(b));
+  const isNext = c => day(c.start) > today;
+  const open = list.filter(isOpen).sort((a, b) => end(a) - end(b)).concat(list.filter(isNext).sort((a, b) => a.start.localeCompare(b.start)));
   document.getElementById('ct-open').innerHTML = open.map(c => {
     const d = left(c), time = c.deadline.length > 10 ? ' ' + c.deadline.slice(11, 16) : '';
-    return `<a class="ct-tk${d <= 7 ? ' soon' : ''}" ${link(c)}>
-      <div class="ct-dd"><b>${d === 0 ? 'D-day' : 'D-' + d}</b><small>${md(c.deadline)}<span>${time}</span></small></div>
+    const next = isNext(c);
+    return `<a class="ct-tk${next ? ' next' : d <= 7 ? ' soon' : ''}" ${link(c)}>
+      <div class="ct-dd"><b>${next ? '예정' : d === 0 ? 'D-day' : 'D-' + d}</b><small>${next ? md(c.start) + '<span> 시작</span>' : md(c.deadline) + '<span>' + time + '</span>'}</small></div>
       <div class="ct-bd"><div class="ct-org">${escHtml(c.org)}</div><div class="ct-t">${escHtml(c.title)}</div><div class="ct-s">${escHtml(c.summary)}</div>
         <div class="ct-m"><span><b>대상</b>${escHtml(c.who)}</span>${c.team ? `<span><b>인원</b>${escHtml(c.team)}</span>` : ''}</div></div>
       <div class="ct-pz">${escHtml(c.prize)}<small>${c.via ? escHtml(c.via) : '공식 공고'} 보기 ↗</small></div></a>`;
